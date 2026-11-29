@@ -249,7 +249,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">e2e/item-configs/types.ts:18</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">e2e/item-configs/types.ts:22</a></div>
                                 </td>
                             </tr>
 
@@ -311,7 +311,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">e2e/item-configs/types.ts:26</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">e2e/item-configs/types.ts:30</a></div>
                                 </td>
                             </tr>
 
@@ -360,7 +360,7 @@ only selector that reliably works here — confirmed empirically against the liv
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">e2e/item-configs/types.ts:15</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">e2e/item-configs/types.ts:19</a></div>
                                 </td>
                             </tr>
 
@@ -405,7 +405,7 @@ only selector that reliably works here — confirmed empirically against the liv
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">e2e/item-configs/types.ts:16</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">e2e/item-configs/types.ts:20</a></div>
                                 </td>
                             </tr>
 
@@ -450,7 +450,7 @@ only selector that reliably works here — confirmed empirically against the liv
                                                 <li>
                                                     <span class="io-nested-property-name"><code>formControlName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 </code></span>
-                                                        <div class="io-description"><p>formControlName on this type&#39;s create dialog that references the parent by name.</p>
+                                                        <div class="io-description"><p>formControlName on this type&#39;s create dialog that references the parent by uid.</p>
 </div>
                                                 </li>
                                         </ul>
@@ -468,7 +468,7 @@ only selector that reliably works here — confirmed empirically against the liv
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">e2e/item-configs/types.ts:28</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">e2e/item-configs/types.ts:32</a></div>
                                 </td>
                             </tr>
 
@@ -513,7 +513,7 @@ only selector that reliably works here — confirmed empirically against the liv
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">e2e/item-configs/types.ts:9</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">e2e/item-configs/types.ts:14</a></div>
                                 </td>
                             </tr>
 
@@ -558,15 +558,14 @@ only selector that reliably works here — confirmed empirically against the liv
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">e2e/item-configs/types.ts:13</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">e2e/item-configs/types.ts:17</a></div>
                                 </td>
                             </tr>
 
                     <tr>
                         <td class="col-md-4">
                             <div class="io-description"><p>XML-RPC object type used in new_<x>/modify_<x>/save_<x>/remove_<x>/get_<x>_handle calls
- — NOT always the same as the route segment (e.g. route &quot;repository&quot; is XML-RPC &quot;repo&quot;,
- route &quot;management-class&quot; is XML-RPC &quot;mgmtclass&quot;).</p>
+ — NOT always the same as the route segment (e.g. route &quot;repository&quot; is XML-RPC &quot;repo&quot;).</p>
 </div>
                         </td>
                     </tr>
@@ -579,16 +578,20 @@ only selector that reliably works here — confirmed empirically against the liv
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">export interface CreateFieldsContext {
   name: string;
-  /** Name of the prerequisite parent object, if &#x60;requiresParent&#x60; is set. */
-  parentName?: string;
+  /**
+   * Uid of the prerequisite parent object, if &#x60;requiresParent&#x60; is set. Cobbler 4.0.0&#x27;s
+   * parent-reference fields (e.g. Profile.distro, System.profile) require the referenced item&#x27;s
+   * uid, not its name - fed straight into both the direct XML-RPC create fields and the create
+   * dialog&#x27;s form control value.
+   */
+  parentUid?: string;
 }
 
 export interface ItemConfig {
   /** Route segment under /items/&lt;type&gt;. */
   type: string;
   /** XML-RPC object type used in new_&lt;x&gt;/modify_&lt;x&gt;/save_&lt;x&gt;/remove_&lt;x&gt;/get_&lt;x&gt;_handle calls
-   *  — NOT always the same as the route segment (e.g. route &quot;repository&quot; is XML-RPC &quot;repo&quot;,
-   *  route &quot;management-class&quot; is XML-RPC &quot;mgmtclass&quot;). */
+   *  — NOT always the same as the route segment (e.g. route &quot;repository&quot; is XML-RPC &quot;repo&quot;). */
   xmlrpcType: string;
   /** Human-readable label used in test titles. */
   label: string;
@@ -606,7 +609,7 @@ export interface ItemConfig {
   /** If set, a prerequisite object of this type must exist first (created via XML-RPC, not the UI). */
   requiresParent?: {
     type: string;
-    /** formControlName on this type&#x27;s create dialog that references the parent by name. */
+    /** formControlName on this type&#x27;s create dialog that references the parent by uid. */
     formControlName: string;
   };
 }

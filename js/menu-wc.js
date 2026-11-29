@@ -122,9 +122,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/DialogBoxItemRenderedComponent.html" data-type="entity-link" >DialogBoxItemRenderedComponent</a>
                             </li>
                             <li class="link">
-                                <a href="components/DialogBoxSelectComponent.html" data-type="entity-link" >DialogBoxSelectComponent</a>
-                            </li>
-                            <li class="link">
                                 <a href="components/DialogBoxTextConfirmComponent.html" data-type="entity-link" >DialogBoxTextConfirmComponent</a>
                             </li>
                             <li class="link">
@@ -146,22 +143,22 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/DistroEditComponent.html" data-type="entity-link" >DistroEditComponent</a>
                             </li>
                             <li class="link">
+                                <a href="components/DistroGroupCreateComponent.html" data-type="entity-link" >DistroGroupCreateComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/DistroGroupEditComponent.html" data-type="entity-link" >DistroGroupEditComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/DistroGroupOverviewComponent.html" data-type="entity-link" >DistroGroupOverviewComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/DistroGroupShellComponent.html" data-type="entity-link" >DistroGroupShellComponent</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/DistroShellComponent.html" data-type="entity-link" >DistroShellComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/DistrosOverviewComponent.html" data-type="entity-link" >DistrosOverviewComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/FileCreateComponent.html" data-type="entity-link" >FileCreateComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/FileEditComponent.html" data-type="entity-link" >FileEditComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/FileOverviewComponent.html" data-type="entity-link" >FileOverviewComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/FileShellComponent.html" data-type="entity-link" >FileShellComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/HardlinkComponent.html" data-type="entity-link" >HardlinkComponent</a>
@@ -185,22 +182,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/ImportDVDComponent.html" data-type="entity-link" >ImportDVDComponent</a>
                             </li>
                             <li class="link">
+                                <a href="components/ItemReferenceComponent.html" data-type="entity-link" >ItemReferenceComponent</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/KeyValueEditorComponent.html" data-type="entity-link" >KeyValueEditorComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/LogInFormComponent.html" data-type="entity-link" >LogInFormComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/ManagementClassCreateComponent.html" data-type="entity-link" >ManagementClassCreateComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/ManagementClassEditComponent.html" data-type="entity-link" >ManagementClassEditComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/ManagementClassOverviewComponent.html" data-type="entity-link" >ManagementClassOverviewComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/ManagementClassShellComponent.html" data-type="entity-link" >ManagementClassShellComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/ManageMenuComponent.html" data-type="entity-link" >ManageMenuComponent</a>
@@ -248,18 +236,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/OptionGroupComponent.html" data-type="entity-link" >OptionGroupComponent</a>
                             </li>
                             <li class="link">
-                                <a href="components/PackageCreateComponent.html" data-type="entity-link" >PackageCreateComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/PackageEditComponent.html" data-type="entity-link" >PackageEditComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/PackageOverviewComponent.html" data-type="entity-link" >PackageOverviewComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/PackageShellComponent.html" data-type="entity-link" >PackageShellComponent</a>
-                            </li>
-                            <li class="link">
                                 <a href="components/PreferencesComponent.html" data-type="entity-link" >PreferencesComponent</a>
                             </li>
                             <li class="link">
@@ -267,6 +243,18 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             </li>
                             <li class="link">
                                 <a href="components/ProfileEditComponent.html" data-type="entity-link" >ProfileEditComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/ProfileGroupCreateComponent.html" data-type="entity-link" >ProfileGroupCreateComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/ProfileGroupEditComponent.html" data-type="entity-link" >ProfileGroupEditComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/ProfileGroupOverviewComponent.html" data-type="entity-link" >ProfileGroupOverviewComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/ProfileGroupShellComponent.html" data-type="entity-link" >ProfileGroupShellComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/ProfileOverviewComponent.html" data-type="entity-link" >ProfileOverviewComponent</a>
@@ -302,18 +290,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/SignaturesComponent.html" data-type="entity-link" >SignaturesComponent</a>
                             </li>
                             <li class="link">
-                                <a href="components/SnippetCreateComponent.html" data-type="entity-link" >SnippetCreateComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/SnippetEditComponent.html" data-type="entity-link" >SnippetEditComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/SnippetOverviewComponent.html" data-type="entity-link" >SnippetOverviewComponent</a>
-                            </li>
-                            <li class="link">
-                                <a href="components/SnippetShellComponent.html" data-type="entity-link" >SnippetShellComponent</a>
-                            </li>
-                            <li class="link">
                                 <a href="components/StatusComponent.html" data-type="entity-link" >StatusComponent</a>
                             </li>
                             <li class="link">
@@ -324,6 +300,18 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             </li>
                             <li class="link">
                                 <a href="components/SystemEditComponent.html" data-type="entity-link" >SystemEditComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/SystemGroupCreateComponent.html" data-type="entity-link" >SystemGroupCreateComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/SystemGroupEditComponent.html" data-type="entity-link" >SystemGroupEditComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/SystemGroupOverviewComponent.html" data-type="entity-link" >SystemGroupOverviewComponent</a>
+                            </li>
+                            <li class="link">
+                                <a href="components/SystemGroupShellComponent.html" data-type="entity-link" >SystemGroupShellComponent</a>
                             </li>
                             <li class="link">
                                 <a href="components/SystemOverviewComponent.html" data-type="entity-link" >SystemOverviewComponent</a>
@@ -437,6 +425,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/AppConfig.html" data-type="entity-link" >AppConfig</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/AptOption.html" data-type="entity-link" >AptOption</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/BackgroundAclSetupOptions.html" data-type="entity-link" >BackgroundAclSetupOptions</a>
                             </li>
                             <li class="link">
@@ -455,6 +446,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/BackgroundReposyncOptions.html" data-type="entity-link" >BackgroundReposyncOptions</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/BaseItem.html" data-type="entity-link" >BaseItem</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/BootableItem.html" data-type="entity-link" >BootableItem</a>
                             </li>
                             <li class="link">
@@ -462,6 +456,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                             </li>
                             <li class="link">
                                 <a href="interfaces/CobblerServerConfig.html" data-type="entity-link" >CobblerServerConfig</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/ConvertServerToIpSettings.html" data-type="entity-link" >ConvertServerToIpSettings</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/CreateFieldsContext.html" data-type="entity-link" >CreateFieldsContext</a>
@@ -491,10 +488,19 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Distro.html" data-type="entity-link" >Distro</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/DistroGroup.html" data-type="entity-link" >DistroGroup</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/DistroSignatureOsVersion.html" data-type="entity-link" >DistroSignatureOsVersion</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/DistroSignatures.html" data-type="entity-link" >DistroSignatures</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/DnsInterfaceOption.html" data-type="entity-link" >DnsInterfaceOption</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/DnsOption.html" data-type="entity-link" >DnsOption</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/Event.html" data-type="entity-link" >Event</a>
@@ -506,25 +512,40 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/ExtendedVersion.html" data-type="entity-link" >ExtendedVersion</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/File.html" data-type="entity-link" >File</a>
-                            </li>
-                            <li class="link">
                                 <a href="interfaces/Fixtures.html" data-type="entity-link" >Fixtures</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/GroupedInputData.html" data-type="entity-link" >GroupedInputData</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/GroupItem.html" data-type="entity-link" >GroupItem</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/Image.html" data-type="entity-link" >Image</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/InheritableItem.html" data-type="entity-link" >InheritableItem</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/InstallationStatus.html" data-type="entity-link" >InstallationStatus</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Item.html" data-type="entity-link" >Item</a>
+                                <a href="interfaces/IpOption.html" data-type="entity-link" >IpOption</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/Ipv4Option.html" data-type="entity-link" >Ipv4Option</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/Ipv6Option.html" data-type="entity-link" >Ipv6Option</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/ItemConfig.html" data-type="entity-link" >ItemConfig</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/ItemOption.html" data-type="entity-link" >ItemOption&lt;T extends ItemType &#x3D; ItemType&gt;</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/ItemReferenceOption.html" data-type="entity-link" >ItemReferenceOption</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/LandingPageStatsCard.html" data-type="entity-link" >LandingPageStatsCard</a>
@@ -545,9 +566,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/MethodResponse.html" data-type="entity-link" >MethodResponse</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Mgmgtclass.html" data-type="entity-link" >Mgmgtclass</a>
-                            </li>
-                            <li class="link">
                                 <a href="interfaces/NetworkInterface.html" data-type="entity-link" >NetworkInterface</a>
                             </li>
                             <li class="link">
@@ -566,9 +584,6 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/OsNode.html" data-type="entity-link" >OsNode</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Package.html" data-type="entity-link" >Package</a>
-                            </li>
-                            <li class="link">
                                 <a href="interfaces/PageInfo.html" data-type="entity-link" >PageInfo</a>
                             </li>
                             <li class="link">
@@ -578,7 +593,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Param.html" data-type="entity-link" >Param</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/PowerOption.html" data-type="entity-link" >PowerOption</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/Profile.html" data-type="entity-link" >Profile</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/ProfileGroup.html" data-type="entity-link" >ProfileGroup</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/RegisterOptions.html" data-type="entity-link" >RegisterOptions</a>
@@ -602,10 +623,25 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/System.html" data-type="entity-link" >System</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/SystemGroup.html" data-type="entity-link" >SystemGroup</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/TableRow.html" data-type="entity-link" >TableRow</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/Template.html" data-type="entity-link" >Template</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/TftpOption.html" data-type="entity-link" >TftpOption</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/UriOption.html" data-type="entity-link" >UriOption</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/Version.html" data-type="entity-link" >Version</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/VirtOption.html" data-type="entity-link" >VirtOption</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/WorkerFixtures.html" data-type="entity-link" >WorkerFixtures</a>

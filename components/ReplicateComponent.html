@@ -380,8 +380,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="55"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/actions/replicate/replicate.component.ts:55</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/actions/replicate/replicate.component.ts:58</a></div>
                         </td>
                     </tr>
 
@@ -417,8 +417,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="60"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/actions/replicate/replicate.component.ts:60</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="63"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/actions/replicate/replicate.component.ts:63</a></div>
                         </td>
                     </tr>
 
@@ -597,9 +597,12 @@
     system_patterns: &#x27;&#x27;,
     repo_patterns: &#x27;&#x27;,
     image_patterns: &#x27;&#x27;,
-    mgmtclass_patterns: &#x27;&#x27;,
-    package_patterns: &#x27;&#x27;,
-    file_patterns: &#x27;&#x27;,
+    menu_patterns: &#x27;&#x27;,
+    template_patterns: &#x27;&#x27;,
+    network_interface_patterns: &#x27;&#x27;,
+    distro_group_patterns: &#x27;&#x27;,
+    profile_group_patterns: &#x27;&#x27;,
+    system_group_patterns: &#x27;&#x27;,
     prune: false,
     omit_data: false,
     sync_all: false,
@@ -698,9 +701,12 @@ export class ReplicateComponent implements OnDestroy {
     system_patterns: &#x27;&#x27;,
     repo_patterns: &#x27;&#x27;,
     image_patterns: &#x27;&#x27;,
-    mgmtclass_patterns: &#x27;&#x27;,
-    package_patterns: &#x27;&#x27;,
-    file_patterns: &#x27;&#x27;,
+    menu_patterns: &#x27;&#x27;,
+    template_patterns: &#x27;&#x27;,
+    network_interface_patterns: &#x27;&#x27;,
+    distro_group_patterns: &#x27;&#x27;,
+    profile_group_patterns: &#x27;&#x27;,
+    system_group_patterns: &#x27;&#x27;,
     prune: false,
     omit_data: false,
     sync_all: false,
@@ -721,10 +727,17 @@ export class ReplicateComponent implements OnDestroy {
       system_patterns: this.replicateFormGroup.controls.system_patterns.value,
       repo_patterns: this.replicateFormGroup.controls.repo_patterns.value,
       image_patterns: this.replicateFormGroup.controls.image_patterns.value,
-      mgmtclass_patterns:
-        this.replicateFormGroup.controls.mgmtclass_patterns.value,
-      package_patterns: this.replicateFormGroup.controls.package_patterns.value,
-      file_patterns: this.replicateFormGroup.controls.file_patterns.value,
+      menu_patterns: this.replicateFormGroup.controls.menu_patterns.value,
+      template_patterns:
+        this.replicateFormGroup.controls.template_patterns.value,
+      network_interface_patterns:
+        this.replicateFormGroup.controls.network_interface_patterns.value,
+      distro_group_patterns:
+        this.replicateFormGroup.controls.distro_group_patterns.value,
+      profile_group_patterns:
+        this.replicateFormGroup.controls.profile_group_patterns.value,
+      system_group_patterns:
+        this.replicateFormGroup.controls.system_group_patterns.value,
       prune: this.replicateFormGroup.controls.prune.value,
       omit_data: this.replicateFormGroup.controls.omit_data.value,
       sync_all: this.replicateFormGroup.controls.sync_all.value,
@@ -823,25 +836,69 @@ export class ReplicateComponent implements OnDestroy {
     /&gt;
   &lt;/mat-form-field&gt;
   &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
-    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.mgmtclass-pattern&quot;
-      &gt;Management-Class Pattern&lt;/mat-label
+    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.menu-pattern&quot;
+      &gt;Menu Pattern&lt;/mat-label
     &gt;
     &lt;input
       matInput
       type&#x3D;&quot;text&quot;
-      formControlName&#x3D;&quot;mgmtclass_patterns&quot;
-      placeholder&#x3D;&quot;example-pattern-*&quot;
+      formControlName&#x3D;&quot;menu_patterns&quot;
+      placeholder&#x3D;&quot;main-*&quot;
     /&gt;
   &lt;/mat-form-field&gt;
   &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
-    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.file-pattern&quot;
-      &gt;File Pattern&lt;/mat-label
+    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.template-pattern&quot;
+      &gt;Template Pattern&lt;/mat-label
     &gt;
     &lt;input
       matInput
       type&#x3D;&quot;text&quot;
-      formControlName&#x3D;&quot;file_patterns&quot;
-      placeholder&#x3D;&quot;ssh-configs-*&quot;
+      formControlName&#x3D;&quot;template_patterns&quot;
+      placeholder&#x3D;&quot;autoinstall-*&quot;
+    /&gt;
+  &lt;/mat-form-field&gt;
+  &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
+    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.network-interface-pattern&quot;
+      &gt;Network Interface Pattern&lt;/mat-label
+    &gt;
+    &lt;input
+      matInput
+      type&#x3D;&quot;text&quot;
+      formControlName&#x3D;&quot;network_interface_patterns&quot;
+      placeholder&#x3D;&quot;*-eth0&quot;
+    /&gt;
+  &lt;/mat-form-field&gt;
+  &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
+    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.distro-group-pattern&quot;
+      &gt;Distro Group Pattern&lt;/mat-label
+    &gt;
+    &lt;input
+      matInput
+      type&#x3D;&quot;text&quot;
+      formControlName&#x3D;&quot;distro_group_patterns&quot;
+      placeholder&#x3D;&quot;suse-*&quot;
+    /&gt;
+  &lt;/mat-form-field&gt;
+  &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
+    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.profile-group-pattern&quot;
+      &gt;Profile Group Pattern&lt;/mat-label
+    &gt;
+    &lt;input
+      matInput
+      type&#x3D;&quot;text&quot;
+      formControlName&#x3D;&quot;profile_group_patterns&quot;
+      placeholder&#x3D;&quot;suse-*&quot;
+    /&gt;
+  &lt;/mat-form-field&gt;
+  &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
+    &lt;mat-label i18n&#x3D;&quot;@@action.replicate.label.system-group-pattern&quot;
+      &gt;System Group Pattern&lt;/mat-label
+    &gt;
+    &lt;input
+      matInput
+      type&#x3D;&quot;text&quot;
+      formControlName&#x3D;&quot;system_group_patterns&quot;
+      placeholder&#x3D;&quot;staging-*&quot;
     /&gt;
   &lt;/mat-form-field&gt;
   &lt;mat-slide-toggle
@@ -922,8 +979,8 @@ export class ReplicateComponent implements OnDestroy {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><h1 i18n="@@action.replicate.title">REPLICATE</h1><form class="form-replicate" [formGroup]="replicateFormGroup">  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.master">Master</mat-label>    <input      matInput      type="text"      formControlName="master"      placeholder="cobbler-master.example.org"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.port">Port</mat-label>    <input matInput type="number" formControlName="port" placeholder="80" />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.distro-pattern"      >Distro Pattern</mat-label    >    <input      matInput      type="text"      formControlName="distro_patterns"      placeholder="leap-15-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.profile-pattern"      >Profile Pattern</mat-label    >    <input      matInput      type="text"      formControlName="profile_patterns"      placeholder="leap-15-*-autoinstall"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.system-pattern"      >System Pattern</mat-label    >    <input      matInput      type="text"      formControlName="system_patterns"      placeholder="*-staging.example.org"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.repository-pattern"      >Repository Pattern</mat-label    >    <input      matInput      type="text"      formControlName="repo_patterns"      placeholder="opensuse-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.image-pattern"      >Image Pattern</mat-label    >    <input      matInput      type="text"      formControlName="image_patterns"      placeholder="sles-15-sp*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.mgmtclass-pattern"      >Management-Class Pattern</mat-label    >    <input      matInput      type="text"      formControlName="mgmtclass_patterns"      placeholder="example-pattern-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.file-pattern"      >File Pattern</mat-label    >    <input      matInput      type="text"      formControlName="file_patterns"      placeholder="ssh-configs-*"    />  </mat-form-field>  <mat-slide-toggle    labelPosition="before"    formControlName="prune"    class="form-field-full-width"    i18n="@@action.replicate.prune"    color="primary"    >Prune</mat-slide-toggle  >  <mat-slide-toggle    labelPosition="before"    formControlName="omit_data"    class="form-field-full-width"    i18n="@@action.replicate.omit-data"    color="primary"    >Omit data</mat-slide-toggle  >  <mat-slide-toggle    labelPosition="before"    formControlName="sync_all"    class="form-field-full-width"    i18n="@@action.replicate.sync-all"    color="primary"    >Sync all</mat-slide-toggle  >  <mat-slide-toggle    labelPosition="before"    formControlName="use_ssl"    class="form-field-full-width"    i18n="@@action.replicate.use-ssl"    color="primary"    >Use SSL</mat-slide-toggle  >  <button mat-button (click)="runReplicate()" i18n="@@button.run">Run</button></form></div>'
-    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxSelectComponent', 'selector': 'cobbler-dialog-box-select'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'FileCreateComponent', 'selector': 'cobbler-file-create'},{'name': 'FileEditComponent', 'selector': 'cobbler-file-edit'},{'name': 'FileOverviewComponent', 'selector': 'cobbler-file-overview'},{'name': 'FileShellComponent', 'selector': 'cobbler-file-shell'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManagementClassCreateComponent', 'selector': 'cobbler-management-class-create'},{'name': 'ManagementClassEditComponent', 'selector': 'cobbler-management-class-edit'},{'name': 'ManagementClassOverviewComponent', 'selector': 'cobbler-management-class-overview'},{'name': 'ManagementClassShellComponent', 'selector': 'cobbler-management-class-shell'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PackageCreateComponent', 'selector': 'cobbler-package-create'},{'name': 'PackageEditComponent', 'selector': 'cobbler-package-edit'},{'name': 'PackageOverviewComponent', 'selector': 'cobbler-package-overview'},{'name': 'PackageShellComponent', 'selector': 'cobbler-package-shell'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'SnippetCreateComponent', 'selector': 'cobbler-snippet-create'},{'name': 'SnippetEditComponent', 'selector': 'cobbler-snippet-edit'},{'name': 'SnippetOverviewComponent', 'selector': 'cobbler-snippet-overview'},{'name': 'SnippetShellComponent', 'selector': 'cobbler-snippet-shell'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
+        var COMPONENT_TEMPLATE = '<div><h1 i18n="@@action.replicate.title">REPLICATE</h1><form class="form-replicate" [formGroup]="replicateFormGroup">  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.master">Master</mat-label>    <input      matInput      type="text"      formControlName="master"      placeholder="cobbler-master.example.org"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.port">Port</mat-label>    <input matInput type="number" formControlName="port" placeholder="80" />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.distro-pattern"      >Distro Pattern</mat-label    >    <input      matInput      type="text"      formControlName="distro_patterns"      placeholder="leap-15-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.profile-pattern"      >Profile Pattern</mat-label    >    <input      matInput      type="text"      formControlName="profile_patterns"      placeholder="leap-15-*-autoinstall"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.system-pattern"      >System Pattern</mat-label    >    <input      matInput      type="text"      formControlName="system_patterns"      placeholder="*-staging.example.org"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.repository-pattern"      >Repository Pattern</mat-label    >    <input      matInput      type="text"      formControlName="repo_patterns"      placeholder="opensuse-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.image-pattern"      >Image Pattern</mat-label    >    <input      matInput      type="text"      formControlName="image_patterns"      placeholder="sles-15-sp*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.menu-pattern"      >Menu Pattern</mat-label    >    <input      matInput      type="text"      formControlName="menu_patterns"      placeholder="main-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.template-pattern"      >Template Pattern</mat-label    >    <input      matInput      type="text"      formControlName="template_patterns"      placeholder="autoinstall-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.network-interface-pattern"      >Network Interface Pattern</mat-label    >    <input      matInput      type="text"      formControlName="network_interface_patterns"      placeholder="*-eth0"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.distro-group-pattern"      >Distro Group Pattern</mat-label    >    <input      matInput      type="text"      formControlName="distro_group_patterns"      placeholder="suse-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.profile-group-pattern"      >Profile Group Pattern</mat-label    >    <input      matInput      type="text"      formControlName="profile_group_patterns"      placeholder="suse-*"    />  </mat-form-field>  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@action.replicate.label.system-group-pattern"      >System Group Pattern</mat-label    >    <input      matInput      type="text"      formControlName="system_group_patterns"      placeholder="staging-*"    />  </mat-form-field>  <mat-slide-toggle    labelPosition="before"    formControlName="prune"    class="form-field-full-width"    i18n="@@action.replicate.prune"    color="primary"    >Prune</mat-slide-toggle  >  <mat-slide-toggle    labelPosition="before"    formControlName="omit_data"    class="form-field-full-width"    i18n="@@action.replicate.omit-data"    color="primary"    >Omit data</mat-slide-toggle  >  <mat-slide-toggle    labelPosition="before"    formControlName="sync_all"    class="form-field-full-width"    i18n="@@action.replicate.sync-all"    color="primary"    >Sync all</mat-slide-toggle  >  <mat-slide-toggle    labelPosition="before"    formControlName="use_ssl"    class="form-field-full-width"    i18n="@@action.replicate.use-ssl"    color="primary"    >Use SSL</mat-slide-toggle  >  <button mat-button (click)="runReplicate()" i18n="@@button.run">Run</button></form></div>'
+    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroGroupCreateComponent', 'selector': 'cobbler-distro-group-create'},{'name': 'DistroGroupEditComponent', 'selector': 'cobbler-distro-group-edit'},{'name': 'DistroGroupOverviewComponent', 'selector': 'cobbler-distro-group-overview'},{'name': 'DistroGroupShellComponent', 'selector': 'cobbler-distro-group-shell'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'ItemReferenceComponent', 'selector': 'cobbler-item-reference'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileGroupCreateComponent', 'selector': 'cobbler-profile-group-create'},{'name': 'ProfileGroupEditComponent', 'selector': 'cobbler-profile-group-edit'},{'name': 'ProfileGroupOverviewComponent', 'selector': 'cobbler-profile-group-overview'},{'name': 'ProfileGroupShellComponent', 'selector': 'cobbler-profile-group-shell'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemGroupCreateComponent', 'selector': 'cobbler-system-group-create'},{'name': 'SystemGroupEditComponent', 'selector': 'cobbler-system-group-edit'},{'name': 'SystemGroupOverviewComponent', 'selector': 'cobbler-system-group-overview'},{'name': 'SystemGroupShellComponent', 'selector': 'cobbler-system-group-shell'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'ReplicateComponent'};
 </script>

@@ -209,6 +209,9 @@
                             <a href="#e2eName" title="e2e/fixtures/naming.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>e2eName</b>&nbsp;&nbsp;&nbsp;(e2e/.../naming.ts)</span></a>
                         </li>
                         <li>
+                            <a href="#expectSaveArguments" title="projects/cobbler-frontend/src/app/items/save-arguments.testing.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>expectSaveArguments</b>&nbsp;&nbsp;&nbsp;(projects/.../save-arguments.testing.ts)</span></a>
+                        </li>
+                        <li>
                             <a href="#globalTeardown" title="e2e/global-teardown.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>globalTeardown</b>&nbsp;&nbsp;&nbsp;(e2e/.../global-teardown.ts)</span></a>
                         </li>
                         <li>
@@ -1852,8 +1855,8 @@ converted to <code>0</code>.</p>
                 <td class="col-md-4">
                         <div class="io-description"><p>Creates the full prerequisite chain for <code>config</code> via direct XML-RPC calls (root-first, e.g.
 Distro before Profile before System), bypassing the UI entirely. Returns the created chain
-(for cleanup, in creation order) and the immediate parent&#39;s name (to feed the UI create-dialog
-of the type actually under test).</p>
+(for cleanup, in creation order) and the immediate parent&#39;s uid and name (the uid feeds XML-RPC
+creates, the name is what the UI create dialog&#39;s parent mat-select shows as option label).</p>
 </div>
 
                             <div class="io-description">
@@ -1908,7 +1911,7 @@ of the type actually under test).</p>
                                 </table>
                             </div>
                         <div class="io-description">
-                            <b>Returns : </b>        <code><a href="../interfaces/AncestorRecord.html" target="_self" >Promise&lt;{ chain: AncestorRecord[]; immediateParentName: string | undefined }&gt;</a></code>
+                            <b>Returns : </b>        <code><a href="../interfaces/AncestorRecord.html" target="_self" >Promise&lt;{ chain: AncestorRecord[]; immediateParentUid: string | undefined; immediateParentName: string | undefined }&gt;</a></code>
 
                         </div>
                             <div class="io-description">
@@ -2054,7 +2057,10 @@ of the type actually under test).</p>
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Generates a unique, human-traceable name for an e2e-created object.
-Unique per worker + call, so fully-parallel tests never collide on the shared backend.</p>
+Unique per worker + call, so fully-parallel tests never collide on the shared backend.
+Uses crypto.randomInt (not Math.random) - purely to avoid CodeQL&#39;s insecure-randomness
+flag on this value flowing into object names, not because uniqueness here is
+security-sensitive.</p>
 </div>
 
                             <div class="io-description">
@@ -2159,6 +2165,84 @@ Unique per worker + call, so fully-parallel tests never collide on the shared ba
                             </div>
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <h3>projects/cobbler-frontend/src/app/items/save-arguments.testing.ts</h3>
+    <section data-compodoc="block-methods">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="expectSaveArguments"></a>
+                    <span class="name">
+                        <span ><b>expectSaveArguments</b></span>
+                        <a href="#expectSaveArguments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>expectSaveArguments(body: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, editMode)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Asserts that a serialized <code>save_&lt;type&gt;</code> XML-RPC request enables triggers and sync (both <code>true</code>) and uses the given
+editmode. <code>new</code> is required when creating an item (duplicate-name check), <code>bypass</code> when editing one.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>body</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>editMode</td>
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
                             <div class="io-description">

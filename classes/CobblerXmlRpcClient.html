@@ -222,11 +222,6 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Async</span>
-                                <a href="#getAutoinstallTemplates" >getAutoinstallTemplates</a>
-                            </li>
-                            <li>
-                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                    <span class="modifier">Async</span>
                                 <a href="#getItem" >getItem</a>
                             </li>
                             <li>
@@ -258,11 +253,6 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Async</span>
                                 <a href="#newItem" >newItem</a>
-                            </li>
-                            <li>
-                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                    <span class="modifier">Async</span>
-                                <a href="#removeAutoinstallTemplate" >removeAutoinstallTemplate</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -434,8 +424,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="110"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:110</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:132</a></div>
                         </td>
                     </tr>
 
@@ -564,15 +554,17 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="75"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:75</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="90"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:90</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Creates an item directly via XML-RPC (new -&gt; modify each field -&gt; save), bypassing the UI.</p>
+                        <div class="io-description"><p>Creates an item directly via XML-RPC (new -&gt; modify each field -&gt; save), bypassing the UI.
+Returns the created item&#39;s uid (not its name) - Cobbler 4.0.0&#39;s parent-reference fields
+(e.g. Profile.distro, System.profile) require the referenced item&#39;s uid, not its name.</p>
 </div>
 
                             <div class="io-description">
@@ -629,45 +621,6 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="getAutoinstallTemplates"></a>
-                    <span class="name">
-                            <span class="modifier">Async</span>
-                        <span ><b>getAutoinstallTemplates</b></span>
-                        <a href="#getAutoinstallTemplates"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>getAutoinstallTemplates()</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="154"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:154</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-
-                        <div class="io-description">
-                            <b>Returns : </b>    <code>Promise&lt;string[]&gt;</code>
-
-                        </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
                     <a name="getItem"></a>
                     <span class="name">
                             <span class="modifier">Async</span>
@@ -686,8 +639,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="87"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:87</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:102</a></div>
                         </td>
                     </tr>
 
@@ -848,8 +801,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="105"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:105</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:127</a></div>
                         </td>
                     </tr>
 
@@ -917,8 +870,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="118"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:118</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="140"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:140</a></div>
                         </td>
                     </tr>
 
@@ -1069,8 +1022,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="56"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:56</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="58"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:58</a></div>
                         </td>
                     </tr>
 
@@ -1174,8 +1127,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="52"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:52</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="54"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:54</a></div>
                         </td>
                     </tr>
 
@@ -1225,77 +1178,6 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="removeAutoinstallTemplate"></a>
-                    <span class="name">
-                            <span class="modifier">Async</span>
-                        <span ><b>removeAutoinstallTemplate</b></span>
-                        <a href="#removeAutoinstallTemplate"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>removeAutoinstallTemplate(filePath: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="147"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:147</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-                        <div class="io-description"><p>Templates/Snippets aren&#39;t Item objects — they&#39;re plain file-content RPCs.</p>
-</div>
-
-                            <div class="io-description">
-                                <b>Parameters :</b>
-                                
-                                <table class="params">
-                                    <thead>
-                                        <tr>
-                                            <td>Name</td>
-                                                <td>Type</td>
-                                            <td>Optional</td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                                <td>filePath</td>
-                                            <td>
-                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <div class="io-description">
-                            <b>Returns : </b>    <code>Promise&lt;boolean&gt;</code>
-
-                        </div>
-                            <div class="io-description">
-                                
-                            </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
                     <a name="removeItem"></a>
                     <span class="name">
                             <span class="modifier">Async</span>
@@ -1314,8 +1196,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="93"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:93</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:112</a></div>
                         </td>
                     </tr>
 
@@ -1454,8 +1336,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="70"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:70</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="73"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:73</a></div>
                         </td>
                     </tr>
 
@@ -1535,8 +1417,8 @@ and can&#39;t run standalone in Playwright&#39;s Node process.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="127"
-                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:127</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="149"
+                                    class="link-to-prism">e2e/fixtures/xmlrpc-client.ts:149</a></div>
                         </td>
                     </tr>
 
@@ -1661,7 +1543,9 @@ export class CobblerXmlRpcClient {
   }
 
   async getItemHandle(type: string, name: string): Promise&lt;string&gt; {
-    return this.call&lt;string&gt;(&#x60;get_${type}_handle&#x60;, [name, this.requireToken()]);
+    // Unlike every other mutating call in this class, the per-type get_&lt;type&gt;_handle RPCs take
+    // no token - only the generic get_item_handle(what, name, token) does.
+    return this.call&lt;string&gt;(&#x60;get_${type}_handle&#x60;, [name]);
   }
 
   async newItem(type: string): Promise&lt;string&gt; {
@@ -1674,19 +1558,32 @@ export class CobblerXmlRpcClient {
     field: string,
     value: unknown,
   ): Promise&lt;boolean&gt; {
+    // modify_&lt;type&gt; takes the attribute as a single-segment path (a list), not a bare string.
     return this.call&lt;boolean&gt;(&#x60;modify_${type}&#x60;, [
       handle,
-      field,
+      [field],
       value,
       this.requireToken(),
     ]);
   }
 
   async saveItem(type: string, handle: string): Promise&lt;boolean&gt; {
-    return this.call&lt;boolean&gt;(&#x60;save_${type}&#x60;, [handle, this.requireToken()]);
+    // save_&lt;type&gt;(objectId, withTriggers, withSync, editMode, token) - the three middle params
+    // are required positionally; omitting them silently shifts token out of position server-side.
+    return this.call&lt;boolean&gt;(&#x60;save_${type}&#x60;, [
+      handle,
+      true,
+      true,
+      &#x27;bypass&#x27;,
+      this.requireToken(),
+    ]);
   }
 
-  /** Creates an item directly via XML-RPC (new -&gt; modify each field -&gt; save), bypassing the UI. */
+  /**
+   * Creates an item directly via XML-RPC (new -&gt; modify each field -&gt; save), bypassing the UI.
+   * Returns the created item&#x27;s uid (not its name) - Cobbler 4.0.0&#x27;s parent-reference fields
+   * (e.g. Profile.distro, System.profile) require the referenced item&#x27;s uid, not its name.
+   */
   async createItem(
     type: string,
     fields: Record&lt;string, unknown&gt;,
@@ -1696,13 +1593,17 @@ export class CobblerXmlRpcClient {
       await this.modifyItem(type, handle, field, value);
     }
     await this.saveItem(type, handle);
-    return fields[&#x27;name&#x27;] as string;
+    return handle;
   }
 
   async getItem(type: string, name: string): Promise&lt;Record&lt;string, unknown&gt;&gt; {
-    // get_&lt;type&gt; on 3.3.x takes the item&#x27;s name directly, not a handle (unlike get_&lt;type&gt;_handle,
-    // which resolves a name to a handle only for new_/modify_/save_/remove_ calls).
-    return this.call(&#x60;get_${type}&#x60;, [name, false, false, this.requireToken()]);
+    const handle &#x3D; await this.getItemHandle(type, name);
+    return this.call(&#x60;get_${type}&#x60;, [
+      handle,
+      false,
+      false,
+      this.requireToken(),
+    ]);
   }
 
   async removeItem(
@@ -1710,8 +1611,11 @@ export class CobblerXmlRpcClient {
     name: string,
     recursive &#x3D; false,
   ): Promise&lt;boolean&gt; {
+    // remove_&lt;type&gt; takes an object uid, not a name (Cobbler 4.0.0) - resolve it first via
+    // the still name-based get_&lt;type&gt;_handle, same as every other mutating call in this class.
+    const handle &#x3D; await this.getItemHandle(type, name);
     return this.call&lt;boolean&gt;(&#x60;remove_${type}&#x60;, [
-      name,
+      handle,
       this.requireToken(),
       recursive,
     ]);
@@ -1756,20 +1660,6 @@ export class CobblerXmlRpcClient {
       }
       await new Promise((resolve) &#x3D;&gt; setTimeout(resolve, 200));
     }
-  }
-
-  /** Templates/Snippets aren&#x27;t Item objects — they&#x27;re plain file-content RPCs. */
-  async removeAutoinstallTemplate(filePath: string): Promise&lt;boolean&gt; {
-    return this.call&lt;boolean&gt;(&#x27;remove_autoinstall_template&#x27;, [
-      filePath,
-      this.requireToken(),
-    ]);
-  }
-
-  async getAutoinstallTemplates(): Promise&lt;string[]&gt; {
-    return this.call&lt;string[]&gt;(&#x27;get_autoinstall_templates&#x27;, [
-      this.requireToken(),
-    ]);
   }
 }
 </code></pre>

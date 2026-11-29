@@ -157,7 +157,7 @@
             </p>
             <p class="comment">
                 <p>Generic, config-driven page object covering the CRUD flow shared by every &quot;standard&quot;
-item type (distro/profile/system/repository/image/management-class/package/file/menu):
+item type (distro/profile/system/repository/image/menu):
 overview list -&gt; create dialog -&gt; edit page -&gt; rename -&gt; delete. All of these types follow
 the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</p>
 
@@ -180,6 +180,11 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
                     </td>
                     <td class="col-md-9">
                         <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#clone" >clone</a>
+                            </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Async</span>
@@ -319,6 +324,90 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="clone"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>clone</b></span>
+                        <a href="#clone"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clone(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, newName: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Clones an item via the edit page&#39;s &quot;Copy&quot; icon button (content_copy), shared verbatim across
+every item type&#39;s edit template, and waits for the nav to the clone&#39;s own edit page.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>newName</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="create"></a>
                     <span class="name">
                             <span class="modifier">Async</span>
@@ -330,22 +419,24 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>create(fields: Record<string, string>)</code>
+                    <code>create(fields: Record<string, string>, parentName?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="21"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:21</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:25</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Opens the create dialog, fills the given fields, submits, and waits for the edit-page nav.</p>
+                        <div class="io-description"><p>Opens the create dialog, fills the given fields, submits, and waits for the edit-page nav.
+The parent-reference field (<code>config.requiresParent.formControlName</code>) is a mat-select whose
+options are labelled by item name, so it is picked by <code>parentName</code> rather than filled.</p>
 </div>
 
                             <div class="io-description">
@@ -368,6 +459,18 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                                             <td>
                                                     No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>parentName</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
                                             </td>
 
 
@@ -408,8 +511,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="72"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:72</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:112</a></div>
                         </td>
                     </tr>
 
@@ -477,8 +580,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="43"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:43</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:64</a></div>
                         </td>
                     </tr>
 
@@ -546,8 +649,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="55"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:55</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="76"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:76</a></div>
                         </td>
                     </tr>
 
@@ -627,8 +730,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="95"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:95</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:135</a></div>
                         </td>
                     </tr>
 
@@ -696,8 +799,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="89"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:89</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:129</a></div>
                         </td>
                     </tr>
 
@@ -765,8 +868,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="34"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:34</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="55"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:55</a></div>
                         </td>
                     </tr>
 
@@ -874,8 +977,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="59"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:59</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="80"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:80</a></div>
                         </td>
                     </tr>
 
@@ -943,8 +1046,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:85</a></div>
                         </td>
                     </tr>
 
@@ -1024,8 +1127,8 @@ the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.</
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="84"
-                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:84</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="124"
+                                    class="link-to-prism">e2e/page-objects/item-crud.page.ts:124</a></div>
                         </td>
                     </tr>
 
@@ -1092,7 +1195,7 @@ import { ItemConfig } from &#x27;../item-configs/types&#x27;;
 
 /**
  * Generic, config-driven page object covering the CRUD flow shared by every &quot;standard&quot;
- * item type (distro/profile/system/repository/image/management-class/package/file/menu):
+ * item type (distro/profile/system/repository/image/menu):
  * overview list -&gt; create dialog -&gt; edit page -&gt; rename -&gt; delete. All of these types follow
  * the identical dialog.open(XCreate)/isEditMode/mat-menu(Rename/Delete) pattern.
  */
@@ -1106,13 +1209,34 @@ export class ItemCrudPage {
     await this.page.goto(this.config.overviewRoute);
   }
 
-  /** Opens the create dialog, fills the given fields, submits, and waits for the edit-page nav. */
-  async create(fields: Record&lt;string, string&gt;): Promise&lt;void&gt; {
+  /**
+   * Opens the create dialog, fills the given fields, submits, and waits for the edit-page nav.
+   * The parent-reference field (&#x60;config.requiresParent.formControlName&#x60;) is a mat-select whose
+   * options are labelled by item name, so it is picked by &#x60;parentName&#x60; rather than filled.
+   */
+  async create(
+    fields: Record&lt;string, string&gt;,
+    parentName?: string,
+  ): Promise&lt;void&gt; {
     await this.page.locator(&#x27;[data-testid&#x3D;&quot;item-add-button&quot;]&#x27;).click();
+    const parentField &#x3D; this.config.requiresParent?.formControlName;
     for (const [formControlName, value] of Object.entries(fields)) {
-      await this.page
-        .locator(&#x60;[formcontrolname&#x3D;&quot;${formControlName}&quot;]&#x60;)
-        .fill(value);
+      const control &#x3D; this.page.locator(
+        &#x60;[formcontrolname&#x3D;&quot;${formControlName}&quot;]&#x60;,
+      );
+      if (formControlName &#x3D;&#x3D;&#x3D; parentField) {
+        if (!parentName) {
+          throw new Error(
+            &#x60;parentName is required to pick &quot;${formControlName}&quot; in the create dialog&#x60;,
+          );
+        }
+        await control.click();
+        await this.page
+          .getByRole(&#x27;option&#x27;, { name: parentName, exact: true })
+          .click();
+      } else {
+        await control.fill(value);
+      }
     }
     await this.page.locator(&#x27;[data-testid&#x3D;&quot;item-create-submit&quot;]&#x27;).click();
     await expect(this.page).toHaveURL(
@@ -1156,6 +1280,25 @@ export class ItemCrudPage {
     await this.page.getByRole(&#x27;menuitem&#x27;, { name: &#x27;Rename&#x27; }).click();
     await this.page.getByLabel(&#x27;New name&#x27;).fill(newName);
     await this.page.getByRole(&#x27;button&#x27;, { name: &#x27;Rename&#x27; }).click();
+  }
+
+  /**
+   * Clones an item via the edit page&#x27;s &quot;Copy&quot; icon button (content_copy), shared verbatim across
+   * every item type&#x27;s edit template, and waits for the nav to the clone&#x27;s own edit page.
+   */
+  async clone(name: string, newName: string): Promise&lt;void&gt; {
+    await this.gotoEdit(name);
+    await this.page
+      .locator(&#x27;button&#x27;)
+      .filter({
+        has: this.page.locator(&#x27;mat-icon&#x27;, { hasText: &#x27;content_copy&#x27; }),
+      })
+      .click();
+    await this.page.getByLabel(&#x27;New name&#x27;).fill(newName);
+    await this.page.getByRole(&#x27;button&#x27;, { name: &#x27;Copy&#x27;, exact: true }).click();
+    await expect(this.page).toHaveURL(
+      new RegExp(&#x60;${this.config.overviewRoute}/${newName}&#x60;),
+    );
   }
 
   async delete(name: string): Promise&lt;void&gt; {

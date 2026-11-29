@@ -248,7 +248,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="120" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:120</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="133" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:133</a></div>
                                 </td>
                             </tr>
 
@@ -287,7 +287,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="121" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:121</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="134" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:134</a></div>
                                 </td>
                             </tr>
 
@@ -326,7 +326,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="122" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:122</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="135" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:135</a></div>
                                 </td>
                             </tr>
 
@@ -365,7 +365,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="123" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:123</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="136" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:136</a></div>
                                 </td>
                             </tr>
 
@@ -404,7 +404,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="124" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:124</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="137" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:137</a></div>
                                 </td>
                             </tr>
 
@@ -443,7 +443,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:125</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="138" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:138</a></div>
                                 </td>
                             </tr>
 
@@ -482,7 +482,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="126" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:126</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="139" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/misc.ts:139</a></div>
                                 </td>
                             </tr>
 
@@ -508,69 +508,82 @@ export interface ExtendedVersion {
 }
 
 export interface BackgroundBuildisoOptions {
-  iso: string;
-  profiles: string;
-  systems: string;
-  buildisodir: string;
+  // Omitted when empty, the server then uses its generated.iso path.
+  iso?: string;
+  // Cobbler &gt;&#x3D;4.0.0: must be profile/system uids, not names.
+  profiles?: Array&lt;string&gt;;
+  systems?: Array&lt;string&gt;;
+  buildisodir?: string;
+  // Cobbler &gt;&#x3D;4.0.0: must be a distro uid, not a name.
   distro: string;
-  standalone: boolean;
-  airgapped: boolean;
-  source: string;
-  excludeDNS: boolean;
-  xorrisofsOpts: string;
+  standalone?: boolean;
+  airgapped?: boolean;
+  source?: string;
+  exclude_dns?: boolean;
+  exclude_systems?: boolean;
+  xorrisofs_opts?: string;
+  // Omitted when empty.
+  esp?: string;
 }
 
 export interface BackgroundAclSetupOptions {
-  adduser: string;
-  addgroup: string;
-  removeuser: string;
-  removegroup: string;
+  adduser?: string;
+  addgroup?: string;
+  removeuser?: string;
+  removegroup?: string;
 }
 
 export interface SyncOptions {
-  dhcp: boolean;
-  dns: boolean;
-  verbose: boolean;
+  dhcp?: boolean;
+  dns?: boolean;
+  verbose?: boolean;
 }
 
 export interface SyncSystemsOptions {
-  systems: Array&lt;string&gt;;
-  verbose: boolean;
+  // Cobbler &gt;&#x3D;4.0.0: must be system uids, not names.
+  systems?: Array&lt;string&gt;;
+  verbose?: boolean;
 }
 
 export interface BackgroundReplicateOptions {
   master: string;
-  port: string;
-  distro_patterns: string;
-  profile_patterns: string;
-  system_patterns: string;
-  repo_patterns: string;
-  image_patterns: string;
-  mgmtclass_patterns: string;
-  package_patterns: string;
-  file_patterns: string;
-  prune: boolean;
-  omit_data: boolean;
-  sync_all: boolean;
-  use_ssl: boolean;
+  port?: string;
+  distro_patterns?: string;
+  profile_patterns?: string;
+  system_patterns?: string;
+  repo_patterns?: string;
+  image_patterns?: string;
+  // Cobbler &gt;&#x3D;4.0.0
+  menu_patterns?: string;
+  template_patterns?: string;
+  network_interface_patterns?: string;
+  distro_group_patterns?: string;
+  profile_group_patterns?: string;
+  system_group_patterns?: string;
+  prune?: boolean;
+  omit_data?: boolean;
+  sync_all?: boolean;
+  use_ssl?: boolean;
 }
 
 export interface BackgroundImportOptions {
   path: string;
   name: string;
-  available_as: string;
-  autoinstall_file: string;
-  rsync_flags: string;
-  arch: string;
-  breed: string;
-  os_version: string;
+  available_as?: string;
+  autoinstall_file?: string;
+  rsync_flags?: string;
+  arch?: string;
+  breed?: string;
+  os_version?: string;
 }
 
 export interface BackgroundReposyncOptions {
+  // Cobbler &gt;&#x3D;4.0.0: must be repo uids, not names.
   repos: Array&lt;string&gt;;
-  only: string;
-  nofail: boolean;
-  tries: number;
+  // Omitted when empty: an empty value would make the server sync nothing.
+  only?: string;
+  nofail?: boolean;
+  tries?: number;
 }
 
 export interface BackgroundPowerSystem {

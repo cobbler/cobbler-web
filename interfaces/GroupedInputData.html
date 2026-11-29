@@ -223,7 +223,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">projects/cobbler-frontend/src/app/utils.ts:33</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">projects/cobbler-frontend/src/app/utils.ts:41</a></div>
                                 </td>
                             </tr>
 
@@ -262,7 +262,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">projects/cobbler-frontend/src/app/utils.ts:32</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">projects/cobbler-frontend/src/app/utils.ts:40</a></div>
                                 </td>
                             </tr>
 
@@ -274,6 +274,9 @@
 
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { FormControl, FormGroup } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute } from &#x27;@angular/router&#x27;;
+import { concat, defer, Observable, of } from &#x27;rxjs&#x27;;
+import { distinctUntilChanged, map, toArray } from &#x27;rxjs/operators&#x27;;
 
 export enum CobblerInputChoices {
   TEXT &#x3D; &#x27;text&#x27;,
@@ -284,6 +287,7 @@ export enum CobblerInputChoices {
   MULTI_SELECT_STRICT_CARD &#x3D; &#x27;multi-select-strict-card&#x27;,
   MULTI_SELECT_STRICT_DROPDOWN &#x3D; &#x27;multi-select-strict-dropdown&#x27;,
   KEY_VALUE &#x3D; &#x27;key-value&#x27;,
+  ITEM_REFERENCE &#x3D; &#x27;item-reference&#x27;,
 }
 
 export interface CobblerInputData {
@@ -294,13 +298,17 @@ export interface CobblerInputData {
   readonly: boolean;
   defaultValue: any;
   inherited: boolean;
-  options?: string | Array&lt;any&gt;; // only for strict multi select
+  // Only for strict multi select. Either a list of plain strings (value and label are identical) or a list of
+  // &#x60;{ value, label }&#x60; objects (e.g. store an item uid but display the item name).
+  options?: string | Array&lt;any&gt;;
   hint?: string;
   // If set, this field is rendered inside a &#x60;cobbler-option-group&#x60; card with this text as its
   // heading, alongside every other field sharing the same group name, instead of inline in the
-  // form. A display-only grouping of related flat fields (Power, Virt, DNS, TFTP, URI, ...) —
-  // Cobbler 3.3.x has no backend &quot;Option&quot; sub-object backing them.
+  // form. Used for fields backed by a backend &quot;ItemOption&quot; (Power, Virt, DNS, TFTP, URI, ...).
   group?: string;
+  // Only for ITEM_REFERENCE fields: the base route to the referenced item&#x27;s edit page, e.g.
+  // [&#x27;/items&#x27;, &#x27;distro&#x27;] — the resolved item&#x27;s name is appended to build the routerLink.
+  itemRoute?: Array&lt;string&gt;;
 }
 
 export interface GroupedInputData {
@@ -381,8 +389,93 @@ export default class Utils {
     return result;
   }
 
+  /**
+   * Runs one modify call per dirty value strictly one after another and emits once after the last one completed.
+   *
+   * The Cobbler XML-RPC server handles requests in parallel threads and several setters validate against other
+   * attributes of the same item (e.g. a distro&#x27;s &#x60;os_version&#x60; against its &#x60;breed&#x60;), so firing all modify calls at
+   * once makes the outcome depend on the order in which they happen to arrive.
+   *
+   * @param dirtyValues The attribute names and values to modify, e.g. from {@link deduplicateDirtyValues}.
+   * @param modify Creates the modify call for one attribute. It is only invoked after the previous call completed.
+   * @param priority Attribute names that must be modified before all other ones, in this order. All remaining
+   *                 attributes keep the order of &#x60;dirtyValues&#x60;.
+   * @returns An observable that emits once - immediately if there is nothing to modify - after every modify call
+   *          completed, or errors with the first failing modify call (the remaining ones are not sent).
+   */
+  static modifySequentially(
+    dirtyValues: Map&lt;string, any&gt;,
+    modify: (attribute: string, value: any) &#x3D;&gt; Observable&lt;unknown&gt;,
+    priority: ReadonlyArray&lt;string&gt; &#x3D; [],
+  ): Observable&lt;void&gt; {
+    if (dirtyValues.size &#x3D;&#x3D;&#x3D; 0) {
+      return of(undefined);
+    }
+    const rank &#x3D; (attribute: string): number &#x3D;&gt; {
+      const index &#x3D; priority.indexOf(attribute);
+      return index &#x3D;&#x3D;&#x3D; -1 ? priority.length : index;
+    };
+    const orderedEntries &#x3D; [...dirtyValues.entries()].sort(
+      ([a], [b]) &#x3D;&gt; rank(a) - rank(b),
+    );
+    return concat(
+      ...orderedEntries.map(([attribute, value]) &#x3D;&gt;
+        defer(() &#x3D;&gt; modify(attribute, value)),
+      ),
+    ).pipe(
+      toArray(),
+      map(() &#x3D;&gt; undefined),
+    );
+  }
+
+  /**
+   * Emits the given route parameter now and every time it changes.
+   *
+   * Angular reuses a routed component when only the parameters of its route change, e.g. when an edit page navigates
+   * to the edit page of the copy it just created. Edit pages must therefore reload on every emission instead of
+   * reading the route snapshot once.
+   *
+   * @param route The route of the component.
+   * @param name The name of the route parameter.
+   */
+  static routeParamChanges(
+    route: ActivatedRoute,
+    name: string,
+  ): Observable&lt;string&gt; {
+    return route.paramMap.pipe(
+      map((params) &#x3D;&gt; params.get(name)),
+      distinctUntilChanged(),
+    );
+  }
+
   static floatToDate(value: number): Date {
     return new Date(value * 1000);
+  }
+
+  /**
+   * Whether a value returned by Cobbler marks an attribute as inherited. Scalar attributes come back as the
+   * string &quot;&lt;&lt;inherit&gt;&gt;&quot;, list attributes (e.g. boot_loaders) as the one-element list [&quot;&lt;&lt;inherit&gt;&gt;&quot;].
+   */
+  static isInherited(value: unknown): boolean {
+    if (Array.isArray(value)) {
+      return value.length &#x3D;&#x3D;&#x3D; 1 &amp;&amp; value[0] &#x3D;&#x3D;&#x3D; &#x27;&lt;&lt;inherit&gt;&gt;&#x27;;
+    }
+    return value &#x3D;&#x3D;&#x3D; &#x27;&lt;&lt;inherit&gt;&gt;&#x27;;
+  }
+
+  /**
+   * Builds the reference options for an &quot;autoinstall&quot; field. Cobbler stores the name for built-in templates and the
+   * uid for all other templates (see cobbler.validate.validate_template), so the option value follows that.
+   */
+  static templateReferenceOptions(
+    templates: Array&lt;{ uid: string; name: string }&gt;,
+  ): Array&lt;{ value: string; label: string }&gt; {
+    return templates.map((template) &#x3D;&gt; ({
+      value: template.name.startsWith(&#x27;built-in&#x27;)
+        ? template.name
+        : template.uid,
+      label: template.name,
+    }));
   }
 
   // Method to patch a FormGroup for an inherited attribute. This is used on the item details pages.
@@ -392,7 +485,7 @@ export default class Utils {
     attributeName: string,
     defaultValue: Type,
   ): void {
-    if (typeof attribute &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+    if (Utils.isInherited(attribute)) {
       formGroup.patchValue({
         [&#x60;${attributeName}&#x60;]: defaultValue,
         [&#x60;${attributeName}_inherited&#x60;]: true,

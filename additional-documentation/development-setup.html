@@ -145,11 +145,12 @@
 <li>Clone Cobbler: <code>git clone git@github.com:cobbler/cobbler.git</code></li>
 <li>Clone Cobbler Web: <code>git clone git@github.com:cobbler/cobbler-web.git</code></li>
 <li>Go into the <code>cobbler</code> directory and execute the following steps:<ul>
-<li>Build the Docker image: <code>docker build -f docker/develop/develop.dockerfile -t cobbler-dev .</code></li>
-<li>Run the built image: <code>docker run -it --rm --name cobbler-dev -p 80:80 -p 443:443 -v ${PWD}:/code cobbler-dev</code></li>
-<li>Execute the setup script in the running container: <code>./docker/develop/scripts/setup-supervisor.sh</code></li>
-<li>Let the container run in the foreground! You may want to tail the Cobbler log:
-<code>tail -f /var/log/cobbler/cobbler.log</code></li>
+<li>Cobbler&#39;s <code>main</code> branch is natively containerized: build and start the development Compose stack
+(<code>cobblerd</code>, <code>http-api</code>, Traefik, ...) with <code>docker compose -f compose.dev.yml up --build -d</code>.</li>
+<li>This exposes the XML-RPC API at <code>http://localhost/cobbler_api</code>, which is what this project&#39;s
+<code>proxy.conf.json</code> already points at, so no frontend-side configuration is needed.</li>
+<li>The stack runs detached; follow the daemon&#39;s log with: <code>docker compose -f compose.dev.yml logs -f cobblerd</code></li>
+<li>See <code>docs/user-guide/docker-deployment.rst</code> in the <code>cobbler</code> repository for the full reference on this stack.</li>
 </ul>
 </li>
 <li>Go into the <code>cobbler-web</code> directory and follow these steps:<ul>
@@ -172,14 +173,18 @@
 <blockquote>
 <p>This assumes that you are in the root folder of the backend repository.</p>
 </blockquote>
+<p>Cobbler&#39;s <code>main</code> branch runs as a set of natively containerized services instead of the single supervisord-managed
+container used on older codestreams:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-none">git checkout main
-docker build -f docker/develop/develop.dockerfile -t cobbler-dev .
-docker run -it --rm --name cobbler-dev -p 80:80 -p 443:443 -v ${PWD}:/code cobbler-dev
-make clean
-./docker/develop/scripts/setup-supervisor.sh</code></pre></div><h3>release33</h3>
+docker compose -f compose.dev.yml up --build -d</code></pre></div><p>Tear it down again with <code>docker compose -f compose.dev.yml down</code>. See <code>docs/user-guide/docker-deployment.rst</code> for
+the full reference on this stack.</p>
+<h3>release33</h3>
 <blockquote>
 <p>This assumes that you are in the root folder of the backend repository.</p>
 </blockquote>
+<p>Cobbler 3.3.x predates the native-container stack above and still uses the old supervisord-managed development
+container. Pair it with the <code>1.x.x</code> release series of Cobbler Web -- later Cobbler Web releases target Cobbler&#39;s
+natively containerized <code>main</code> branch and are not guaranteed to work against 3.3.x.</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-none">git checkout release33
 docker build -f docker/develop/develop.dockerfile -t cobbler-dev:release33 .
 docker run -it --rm --name cobbler-dev -p 80:80 -p 443:443 -v ${PWD}:/code cobbler-dev:release33

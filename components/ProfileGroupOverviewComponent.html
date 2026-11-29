@@ -114,12 +114,12 @@
   <li class="breadcrumb-item">Components</li>
   <li class="breadcrumb-item"
   >
-  PackageOverviewComponent</li>
+  ProfileGroupOverviewComponent</li>
 </ol>
 
 <div class="io-file io-file-path" data-compodoc="entity-file-path">
     <span class="icon ion-ios-document" aria-hidden="true"></span>
-    <code>projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts</code>
+    <code>projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts</code>
 </div>
 
 <ul class="nav nav-tabs" role="tablist">
@@ -181,7 +181,7 @@
 
             <tr>
                 <td class="col-md-3">selector</td>
-                <td class="col-md-9"><code>cobbler-package-overview</code></td>
+                <td class="col-md-9"><code>cobbler-profile-group-overview</code></td>
             </tr>
 
             <tr>
@@ -210,12 +210,14 @@
 </div>
                         <div>    <code>MatFormFieldModule</code>
 </div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
                 </td>
             </tr>
 
             <tr>
                 <td class="col-md-3">styleUrls</td>
-                <td class="col-md-9"><code>./package-overview.component.scss</code></td>
+                <td class="col-md-9"><code>./profile-group-overview.component.scss</code></td>
             </tr>
 
 
@@ -223,14 +225,14 @@
 
             <tr>
                 <td class="col-md-3">templateUrl</td>
-                <td class="col-md-9"><code>./package-overview.component.html</code></td>
+                <td class="col-md-9"><code>./profile-group-overview.component.html</code></td>
             </tr>
 
 
 
             <tr>
                 <td class="col-md-3">styleUrl</td>
-                <td class="col-md-9"><code>./package-overview.component.scss</code></td>
+                <td class="col-md-9"><code>./profile-group-overview.component.scss</code></td>
             </tr>
 
 
@@ -279,6 +281,9 @@
                                 </li>
                                 <li>
                                         <code>MatFormFieldModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
                                 </li>
                                 <li>
                                             <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
@@ -330,6 +335,10 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#memberNameByUid" >memberNameByUid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#ngUnsubscribe" >ngUnsubscribe</a>
                             </li>
@@ -373,7 +382,7 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#addPackage" >addPackage</a>
+                                <a href="#addProfileGroup" >addProfileGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -381,7 +390,7 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#deletePackage" >deletePackage</a>
+                                <a href="#deleteProfileGroup" >deleteProfileGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -397,16 +406,16 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#renamePackage" >renamePackage</a>
+                                <a href="#renameProfileGroup" >renameProfileGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                     <span class="modifier">Private</span>
-                                <a href="#retrievePackages" >retrievePackages</a>
+                                <a href="#retrieveProfileGroups" >retrieveProfileGroups</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#showPackage" >showPackage</a>
+                                <a href="#showProfileGroup" >showProfileGroup</a>
                             </li>
                         </ul>
                     </td>
@@ -434,24 +443,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="addPackage"></a>
+                    <a name="addProfileGroup"></a>
                     <span class="name">
-                        <span ><b>addPackage</b></span>
-                        <a href="#addPackage"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>addProfileGroup</b></span>
+                        <a href="#addProfileGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>addPackage()</code>
+<code>addProfileGroup()</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="110"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:110</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:118</a></div>
                         </td>
                     </tr>
 
@@ -487,8 +496,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="83"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:83</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="86"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:86</a></div>
                         </td>
                     </tr>
 
@@ -538,24 +547,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="deletePackage"></a>
+                    <a name="deleteProfileGroup"></a>
                     <span class="name">
-                        <span ><b>deletePackage</b></span>
-                        <a href="#deletePackage"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>deleteProfileGroup</b></span>
+                        <a href="#deleteProfileGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>deletePackage(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>deleteProfileGroup(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="175"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:175</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="183"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:183</a></div>
                         </td>
                     </tr>
 
@@ -633,8 +642,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="73"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:73</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="76"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:76</a></div>
                         </td>
                     </tr>
 
@@ -670,8 +679,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="78"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:78</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="81"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:81</a></div>
                         </td>
                     </tr>
 
@@ -707,8 +716,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="69"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:69</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="72"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:72</a></div>
                         </td>
                     </tr>
 
@@ -728,24 +737,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="renamePackage"></a>
+                    <a name="renameProfileGroup"></a>
                     <span class="name">
-                        <span ><b>renamePackage</b></span>
-                        <a href="#renamePackage"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>renameProfileGroup</b></span>
+                        <a href="#renameProfileGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>renamePackage(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>renameProfileGroup(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="125"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:125</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:133</a></div>
                         </td>
                     </tr>
 
@@ -807,26 +816,26 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="retrievePackages"></a>
+                    <a name="retrieveProfileGroups"></a>
                     <span class="name">
                             <span class="modifier">Private</span>
-                        <span ><b>retrievePackages</b></span>
-                        <a href="#retrievePackages"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>retrieveProfileGroups</b></span>
+                        <a href="#retrieveProfileGroups"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
                         <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>retrievePackages()</code>
+                    <code>retrieveProfileGroups()</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="92"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:92</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:95</a></div>
                         </td>
                     </tr>
 
@@ -846,24 +855,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="showPackage"></a>
+                    <a name="showProfileGroup"></a>
                     <span class="name">
-                        <span ><b>showPackage</b></span>
-                        <a href="#showPackage"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>showProfileGroup</b></span>
+                        <a href="#showProfileGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>showPackage(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>showProfileGroup(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="121"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:121</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:129</a></div>
                         </td>
                     </tr>
 
@@ -883,18 +892,6 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                                <td>uid</td>
-                                            <td>
-                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                        </tr>
                                         <tr>
                                                 <td>name</td>
                                             <td>
@@ -953,7 +950,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:54</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:55</a></div>
                         </td>
                     </tr>
 
@@ -985,7 +982,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:53</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:54</a></div>
                         </td>
                     </tr>
 
@@ -1011,12 +1008,12 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>new MatTableDataSource&lt;Package&gt;([])</code>
+                        <i>Default value : </i><code>new MatTableDataSource&lt;ProfileGroup&gt;([])</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:63</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:64</a></div>
                         </td>
                     </tr>
 
@@ -1048,7 +1045,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:56</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:57</a></div>
                         </td>
                     </tr>
 
@@ -1074,12 +1071,43 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>[&#x27;name&#x27;, &#x27;installer&#x27;, &#x27;version&#x27;, &#x27;actions&#x27;]</code>
+                        <i>Default value : </i><code>[&#x27;name&#x27;, &#x27;members&#x27;, &#x27;actions&#x27;]</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:62</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="memberNameByUid"></a>
+                    <span class="name">
+                        <span ><b>memberNameByUid</b></span>
+                        <a href="#memberNameByUid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Map&lt;string, string&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:66</a></div>
                         </td>
                     </tr>
 
@@ -1111,7 +1139,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:59</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:60</a></div>
                         </td>
                     </tr>
 
@@ -1147,7 +1175,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:66</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:69</a></div>
                         </td>
                     </tr>
 
@@ -1179,7 +1207,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:55</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:56</a></div>
                         </td>
                     </tr>
 
@@ -1215,7 +1243,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:67</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:70</a></div>
                         </td>
                     </tr>
 
@@ -1236,7 +1264,7 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="../interfaces/Package.html" target="_self" >MatTable&lt;Package&gt;</a></code>
+                        <i>Type : </i>    <code>MatTable&lt;ProfileGroup&gt;</code>
 
                     </td>
                 </tr>
@@ -1251,7 +1279,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:65</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:68</a></div>
                         </td>
                     </tr>
 
@@ -1282,7 +1310,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">projects/cobbler-frontend/src/app/items/package/overview/package-overview.component.ts:52</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">projects/cobbler-frontend/src/app/items/profile-group/overview/profile-group-overview.component.ts:53</a></div>
                         </td>
                     </tr>
 
@@ -1315,20 +1343,20 @@ import {
 } from &#x27;@angular/material/table&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
 import { Router, RouterLink } from &#x27;@angular/router&#x27;;
-import { CobblerApiService, Package } from &#x27;cobbler-api&#x27;;
-import { Subject } from &#x27;rxjs&#x27;;
+import { CobblerApiService, ProfileGroup } from &#x27;cobbler-api&#x27;;
+import { forkJoin, Subject } from &#x27;rxjs&#x27;;
 import { takeUntil } from &#x27;rxjs/operators&#x27;;
 import { DialogItemRenameComponent } from &#x27;../../../common/dialog-item-rename/dialog-item-rename.component&#x27;;
 import { UserService } from &#x27;../../../services/user.service&#x27;;
 import Utils from &#x27;../../../utils&#x27;;
-import { PackageCreateComponent } from &#x27;../create/package-create.component&#x27;;
+import { ProfileGroupCreateComponent } from &#x27;../create/profile-group-create.component&#x27;;
 import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
 import { MatSort } from &#x27;@angular/material/sort&#x27;;
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
 import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
 
 @Component({
-  selector: &#x27;cobbler-package-overview&#x27;,
+  selector: &#x27;cobbler-profile-group-overview&#x27;,
   imports: [
     MatTableModule,
     MatIconModule,
@@ -1339,11 +1367,12 @@ import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
     MatSort,
     MatInputModule,
     MatFormFieldModule,
+    RouterLink,
   ],
-  templateUrl: &#x27;./package-overview.component.html&#x27;,
-  styleUrl: &#x27;./package-overview.component.scss&#x27;,
+  templateUrl: &#x27;./profile-group-overview.component.html&#x27;,
+  styleUrl: &#x27;./profile-group-overview.component.scss&#x27;,
 })
-export class PackageOverviewComponent
+export class ProfileGroupOverviewComponent
   implements OnInit, OnDestroy, AfterViewInit
 {
   userService &#x3D; inject(UserService);
@@ -1356,15 +1385,17 @@ export class PackageOverviewComponent
   private ngUnsubscribe &#x3D; new Subject&lt;void&gt;();
 
   // Table
-  displayedColumns: string[] &#x3D; [&#x27;name&#x27;, &#x27;installer&#x27;, &#x27;version&#x27;, &#x27;actions&#x27;];
-  dataSource &#x3D; new MatTableDataSource&lt;Package&gt;([]);
+  displayedColumns: string[] &#x3D; [&#x27;name&#x27;, &#x27;members&#x27;, &#x27;actions&#x27;];
+  dataSource &#x3D; new MatTableDataSource&lt;ProfileGroup&gt;([]);
+  // Resolves a member uid to the referenced profile&#x27;s name, for display + routerLink.
+  memberNameByUid &#x3D; new Map&lt;string, string&gt;();
 
-  @ViewChild(MatTable) table!: MatTable&lt;Package&gt;;
+  @ViewChild(MatTable) table!: MatTable&lt;ProfileGroup&gt;;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
   ngOnInit(): void {
-    this.retrievePackages();
+    this.retrieveProfileGroups();
   }
 
   ngAfterViewInit(): void {
@@ -1386,13 +1417,18 @@ export class PackageOverviewComponent
     }
   }
 
-  private retrievePackages(): void {
-    this.cobblerApiService
-      .get_packages()
+  private retrieveProfileGroups(): void {
+    forkJoin({
+      profileGroups: this.cobblerApiService.get_profile_groups(),
+      profiles: this.cobblerApiService.get_profiles(),
+    })
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
-        next: (value) &#x3D;&gt; {
-          this.dataSource.data &#x3D; value;
+        next: ({ profileGroups, profiles }) &#x3D;&gt; {
+          this.dataSource.data &#x3D; profileGroups;
+          this.memberNameByUid &#x3D; new Map(
+            profiles.map((profile) &#x3D;&gt; [profile.uid, profile.name]),
+          );
         },
         error: (error) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML
@@ -1404,25 +1440,25 @@ export class PackageOverviewComponent
       });
   }
 
-  addPackage(): void {
-    const dialogRef &#x3D; this.dialog.open(PackageCreateComponent, {
+  addProfileGroup(): void {
+    const dialogRef &#x3D; this.dialog.open(ProfileGroupCreateComponent, {
       width: &#x27;40%&#x27;,
     });
     dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
       if (typeof result &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
-        this.router.navigate([&#x27;/items&#x27;, &#x27;package&#x27;, result]);
+        this.router.navigate([&#x27;/items&#x27;, &#x27;profile-group&#x27;, result]);
       }
     });
   }
 
-  showPackage(uid: string, name: string): void {
-    this.router.navigate([&#x27;/items&#x27;, &#x27;package&#x27;, name]);
+  showProfileGroup(name: string): void {
+    this.router.navigate([&#x27;/items&#x27;, &#x27;profile-group&#x27;, name]);
   }
 
-  renamePackage(uid: string, name: string): void {
+  renameProfileGroup(uid: string, name: string): void {
     const dialogRef &#x3D; this.dialog.open(DialogItemRenameComponent, {
       data: {
-        itemType: &#x27;Repository&#x27;,
+        itemType: &#x27;ProfileGroup&#x27;,
         itemName: name,
         itemUid: uid,
       },
@@ -1430,24 +1466,24 @@ export class PackageOverviewComponent
 
     dialogRef.afterClosed().subscribe((newItemName) &#x3D;&gt; {
       if (newItemName &#x3D;&#x3D;&#x3D; undefined) {
-        // Cancel means we don&#x27;t need to rename the package
+        // Cancel means we don&#x27;t need to rename the profile group
         return;
       }
       this.cobblerApiService
-        .get_package_handle(name, this.userService.token)
+        .get_profile_group_handle(name)
         .pipe(takeUntil(this.ngUnsubscribe))
         .subscribe({
-          next: (packageHandle) &#x3D;&gt; {
+          next: (profileGroupHandle) &#x3D;&gt; {
             this.cobblerApiService
-              .rename_package(
-                packageHandle,
+              .rename_profile_group(
+                profileGroupHandle,
                 newItemName,
                 this.userService.token,
               )
               .pipe(takeUntil(this.ngUnsubscribe))
               .subscribe({
                 next: () &#x3D;&gt; {
-                  this.retrievePackages();
+                  this.retrieveProfileGroups();
                 },
                 error: (error) &#x3D;&gt; {
                   // HTML encode the error message since it originates from XML
@@ -1469,13 +1505,20 @@ export class PackageOverviewComponent
     });
   }
 
-  deletePackage(uid: string, name: string): void {
+  deleteProfileGroup(uid: string, name: string): void {
     this.cobblerApiService
-      .remove_package(name, this.userService.token, false)
+      .remove_profile_group(uid, this.userService.token, false)
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
-        next: () &#x3D;&gt; {
-          this.retrievePackages();
+        next: (value) &#x3D;&gt; {
+          if (value) {
+            this.retrieveProfileGroups();
+          } else {
+            this._snackBar.open(
+              $localize&#x60;:@@error.delete-failed:Delete failed! Check server logs for more information.&#x60;,
+              $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+            );
+          }
         },
         error: (error) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML
@@ -1493,16 +1536,16 @@ export class PackageOverviewComponent
     <div class="tab-pane fade " id="templateData">
         <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;title-table&quot;&gt;
   &lt;div class&#x3D;&quot;title-row&quot;&gt;
-    &lt;h1 class&#x3D;&quot;title title-cell-text&quot; i18n&#x3D;&quot;@@package.overview.title&quot;&gt;
-      PACKAGES
+    &lt;h1 class&#x3D;&quot;title title-cell-text&quot; i18n&#x3D;&quot;@@profile-group.overview.title&quot;&gt;
+      PROFILE GROUPS
     &lt;/h1&gt;
     &lt;span class&#x3D;&quot;title-cell-button&quot;&gt;
       &lt;button
         mat-icon-button
         data-testid&#x3D;&quot;item-add-button&quot;
-        (click)&#x3D;&quot;this.addPackage()&quot;
-        matTooltip&#x3D;&quot;Add Package&quot;
-        i18n-matTooltip&#x3D;&quot;@@package.overview.add-tooltip&quot;
+        (click)&#x3D;&quot;this.addProfileGroup()&quot;
+        matTooltip&#x3D;&quot;Add Profile Group&quot;
+        i18n-matTooltip&#x3D;&quot;@@profile-group.overview.add-tooltip&quot;
       &gt;
         &lt;mat-icon&gt;add&lt;/mat-icon&gt;
       &lt;/button&gt;&lt;/span
@@ -1514,8 +1557,8 @@ export class PackageOverviewComponent
   &lt;input
     matInput
     (keyup)&#x3D;&quot;applyFilter($event)&quot;
-    placeholder&#x3D;&quot;Ex. centriq4.arch-test.prg2.suse.org&quot;
-    i18n-placeholder&#x3D;&quot;@@package.overview.filter-placeholder&quot;
+    placeholder&#x3D;&quot;Ex. cobbler_register&quot;
+    i18n-placeholder&#x3D;&quot;@@profile-group.overview.filter-placeholder&quot;
     #input
   /&gt;
 &lt;/mat-form-field&gt;
@@ -1524,7 +1567,7 @@ export class PackageOverviewComponent
   &lt;ng-container matColumnDef&#x3D;&quot;name&quot;&gt;
     &lt;th mat-header-cell *matHeaderCellDef i18n&#x3D;&quot;@@table.col.name&quot;&gt;Name&lt;/th&gt;
     &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;
-      &lt;a (click)&#x3D;&quot;showPackage(element.uid, element.name)&quot;
+      &lt;a (click)&#x3D;&quot;showProfileGroup(element.name)&quot;
         &gt;{{ element.name }}
         &lt;mat-icon class&#x3D;&quot;link-icon&quot; aria-hidden&#x3D;&quot;true&quot;
           &gt;arrow_outward&lt;/mat-icon
@@ -1533,24 +1576,39 @@ export class PackageOverviewComponent
     &lt;/td&gt;
   &lt;/ng-container&gt;
 
-  &lt;!-- Installer Column --&gt;
-  &lt;ng-container matColumnDef&#x3D;&quot;installer&quot;&gt;
+  &lt;!-- Members Column --&gt;
+  &lt;ng-container matColumnDef&#x3D;&quot;members&quot;&gt;
     &lt;th
       mat-header-cell
       *matHeaderCellDef
-      i18n&#x3D;&quot;@@package.overview.col.installer&quot;
+      i18n&#x3D;&quot;@@profile-group.overview.col.members&quot;
     &gt;
-      Installer
+      Members
     &lt;/th&gt;
-    &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;{{ element.installer }}&lt;/td&gt;
-  &lt;/ng-container&gt;
-
-  &lt;!-- Version Column --&gt;
-  &lt;ng-container matColumnDef&#x3D;&quot;version&quot;&gt;
-    &lt;th mat-header-cell *matHeaderCellDef i18n&#x3D;&quot;@@package.overview.col.version&quot;&gt;
-      Version
-    &lt;/th&gt;
-    &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;{{ element.version }}&lt;/td&gt;
+    &lt;td mat-cell *matCellDef&#x3D;&quot;let element&quot;&gt;
+      @for (
+        memberUid of element.members;
+        track memberUid;
+        let isFirst &#x3D; $first
+      ) {
+        @if (!isFirst) {
+          &lt;span&gt;, &lt;/span&gt;
+        }
+        @if (memberNameByUid.has(memberUid)) {
+          &lt;a
+            class&#x3D;&quot;member-link&quot;
+            [routerLink]&#x3D;&quot;[&#x27;/items&#x27;, &#x27;profile&#x27;, memberNameByUid.get(memberUid)]&quot;
+            &gt;{{ memberNameByUid.get(memberUid) }}
+            &lt;mat-icon class&#x3D;&quot;link-icon&quot; aria-hidden&#x3D;&quot;true&quot;
+              &gt;arrow_outward&lt;/mat-icon
+            &gt;&lt;/a
+          &gt;
+          &lt;span class&#x3D;&quot;uid-hint&quot;&gt;({{ memberUid }})&lt;/span&gt;
+        } @else {
+          {{ memberUid }}
+        }
+      }
+    &lt;/td&gt;
   &lt;/ng-container&gt;
 
   &lt;ng-container matColumnDef&#x3D;&quot;actions&quot;&gt;
@@ -1560,20 +1618,20 @@ export class PackageOverviewComponent
         &lt;mat-icon&gt;more_vert&lt;/mat-icon&gt;
       &lt;/button&gt;
       &lt;mat-menu #menu&#x3D;&quot;matMenu&quot;&gt;
-        &lt;button mat-menu-item (click)&#x3D;&quot;showPackage(element.uid, element.name)&quot;&gt;
+        &lt;button mat-menu-item (click)&#x3D;&quot;showProfileGroup(element.name)&quot;&gt;
           &lt;mat-icon&gt;visibility&lt;/mat-icon&gt;
           &lt;span i18n&#x3D;&quot;@@item.action.show-details&quot;&gt;Show details&lt;/span&gt;
         &lt;/button&gt;
         &lt;button
           mat-menu-item
-          (click)&#x3D;&quot;renamePackage(element.uid, element.name)&quot;
+          (click)&#x3D;&quot;renameProfileGroup(element.uid, element.name)&quot;
         &gt;
           &lt;mat-icon&gt;edit&lt;/mat-icon&gt;
           &lt;span i18n&#x3D;&quot;@@item.action.rename&quot;&gt;Rename&lt;/span&gt;
         &lt;/button&gt;
         &lt;button
           mat-menu-item
-          (click)&#x3D;&quot;deletePackage(element.uid, element.name)&quot;
+          (click)&#x3D;&quot;deleteProfileGroup(element.uid, element.name)&quot;
         &gt;
           &lt;mat-icon&gt;delete&lt;/mat-icon&gt;
           &lt;span i18n&#x3D;&quot;@@item.action.delete&quot;&gt;Delete&lt;/span&gt;
@@ -1598,7 +1656,7 @@ export class PackageOverviewComponent
 
     <div class="tab-pane fade " id="styleData">
                 <p class="comment">
-                    <code>./package-overview.component.scss</code>
+                    <code>./profile-group-overview.component.scss</code>
                 </p>
                 <pre class="line-numbers"><code class="language-scss">.title-table {
   display: table;
@@ -1647,6 +1705,22 @@ a {
   color: #0000004b;
 }
 
+/* Overrides the generic &#x60;a { display: flex; width: fit-content }&#x60; above so multiple member
+   links can flow inline (comma-separated) instead of each starting on its own line. */
+.member-link {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+}
+
+.uid-hint {
+  margin-left: 2px;
+  margin-right: 4px;
+  font-size: 12px;
+  color: #0000007a;
+  font-family: monospace;
+}
+
 table.mat-mdc-table {
   border-radius: 14px 14px 0 0;
   box-shadow: none;
@@ -1654,7 +1728,7 @@ table.mat-mdc-table {
   background-color: white;
 }
 
-// Table cell
+/* Table cell */
 .mat-mdc-header-cell {
   border-bottom: 1px solid #cbcbcb;
 }
@@ -1691,6 +1765,10 @@ table.mat-mdc-table {
 :host-context(.dark-theme) .link-icon {
   color: rgba(255, 255, 255, 0.372);
 }
+
+:host-context(.dark-theme) .uid-hint {
+  color: rgba(255, 255, 255, 0.5);
+}
 </code></pre>
     </div>
 
@@ -1719,10 +1797,10 @@ table.mat-mdc-table {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="title-table">  <div class="title-row">    <h1 class="title title-cell-text" i18n="@@package.overview.title">      PACKAGES    </h1>    <span class="title-cell-button">      <button        mat-icon-button        data-testid="item-add-button"        (click)="this.addPackage()"        matTooltip="Add Package"        i18n-matTooltip="@@package.overview.add-tooltip"      >        <mat-icon>add</mat-icon>      </button></span    >  </div></div><mat-form-field appearance="fill">  <mat-label i18n="@@filter.label">Filter</mat-label>  <input    matInput    (keyup)="applyFilter($event)"    placeholder="Ex. centriq4.arch-test.prg2.suse.org"    i18n-placeholder="@@package.overview.filter-placeholder"    #input  /></mat-form-field><table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>  <!-- Name Column -->  <ng-container matColumnDef="name">    <th mat-header-cell *matHeaderCellDef i18n="@@table.col.name">Name</th>    <td mat-cell *matCellDef="let element">      <a (click)="showPackage(element.uid, element.name)"        >{{ element.name }}        <mat-icon class="link-icon" aria-hidden="true"          >arrow_outward</mat-icon        ></a      >    </td>  </ng-container>  <!-- Installer Column -->  <ng-container matColumnDef="installer">    <th      mat-header-cell      *matHeaderCellDef      i18n="@@package.overview.col.installer"    >      Installer    </th>    <td mat-cell *matCellDef="let element">{{ element.installer }}</td>  </ng-container>  <!-- Version Column -->  <ng-container matColumnDef="version">    <th mat-header-cell *matHeaderCellDef i18n="@@package.overview.col.version">      Version    </th>    <td mat-cell *matCellDef="let element">{{ element.version }}</td>  </ng-container>  <ng-container matColumnDef="actions">    <th mat-header-cell *matHeaderCellDef></th>    <td mat-cell *matCellDef="let element">      <button mat-icon-button [matMenuTriggerFor]="menu">        <mat-icon>more_vert</mat-icon>      </button>      <mat-menu #menu="matMenu">        <button mat-menu-item (click)="showPackage(element.uid, element.name)">          <mat-icon>visibility</mat-icon>          <span i18n="@@item.action.show-details">Show details</span>        </button>        <button          mat-menu-item          (click)="renamePackage(element.uid, element.name)"        >          <mat-icon>edit</mat-icon>          <span i18n="@@item.action.rename">Rename</span>        </button>        <button          mat-menu-item          (click)="deletePackage(element.uid, element.name)"        >          <mat-icon>delete</mat-icon>          <span i18n="@@item.action.delete">Delete</span>        </button>      </mat-menu>    </td>  </ng-container>  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr></table><mat-paginator  [length]="100"  [pageSize]="10"  [pageSizeOptions]="[5, 10, 25, 100]"  aria-label="Select page"  i18n-aria-label="@@paginator.select-page"></mat-paginator></div>'
-    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxSelectComponent', 'selector': 'cobbler-dialog-box-select'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'FileCreateComponent', 'selector': 'cobbler-file-create'},{'name': 'FileEditComponent', 'selector': 'cobbler-file-edit'},{'name': 'FileOverviewComponent', 'selector': 'cobbler-file-overview'},{'name': 'FileShellComponent', 'selector': 'cobbler-file-shell'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManagementClassCreateComponent', 'selector': 'cobbler-management-class-create'},{'name': 'ManagementClassEditComponent', 'selector': 'cobbler-management-class-edit'},{'name': 'ManagementClassOverviewComponent', 'selector': 'cobbler-management-class-overview'},{'name': 'ManagementClassShellComponent', 'selector': 'cobbler-management-class-shell'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PackageCreateComponent', 'selector': 'cobbler-package-create'},{'name': 'PackageEditComponent', 'selector': 'cobbler-package-edit'},{'name': 'PackageOverviewComponent', 'selector': 'cobbler-package-overview'},{'name': 'PackageShellComponent', 'selector': 'cobbler-package-shell'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'SnippetCreateComponent', 'selector': 'cobbler-snippet-create'},{'name': 'SnippetEditComponent', 'selector': 'cobbler-snippet-edit'},{'name': 'SnippetOverviewComponent', 'selector': 'cobbler-snippet-overview'},{'name': 'SnippetShellComponent', 'selector': 'cobbler-snippet-shell'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
+        var COMPONENT_TEMPLATE = '<div><div class="title-table">  <div class="title-row">    <h1 class="title title-cell-text" i18n="@@profile-group.overview.title">      PROFILE GROUPS    </h1>    <span class="title-cell-button">      <button        mat-icon-button        data-testid="item-add-button"        (click)="this.addProfileGroup()"        matTooltip="Add Profile Group"        i18n-matTooltip="@@profile-group.overview.add-tooltip"      >        <mat-icon>add</mat-icon>      </button></span    >  </div></div><mat-form-field appearance="fill">  <mat-label i18n="@@filter.label">Filter</mat-label>  <input    matInput    (keyup)="applyFilter($event)"    placeholder="Ex. cobbler_register"    i18n-placeholder="@@profile-group.overview.filter-placeholder"    #input  /></mat-form-field><table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>  <!-- Name Column -->  <ng-container matColumnDef="name">    <th mat-header-cell *matHeaderCellDef i18n="@@table.col.name">Name</th>    <td mat-cell *matCellDef="let element">      <a (click)="showProfileGroup(element.name)"        >{{ element.name }}        <mat-icon class="link-icon" aria-hidden="true"          >arrow_outward</mat-icon        ></a      >    </td>  </ng-container>  <!-- Members Column -->  <ng-container matColumnDef="members">    <th      mat-header-cell      *matHeaderCellDef      i18n="@@profile-group.overview.col.members"    >      Members    </th>    <td mat-cell *matCellDef="let element">      @for (        memberUid of element.members;        track memberUid;        let isFirst = $first      ) {        @if (!isFirst) {          <span>, </span>        }        @if (memberNameByUid.has(memberUid)) {          <a            class="member-link"            [routerLink]="[\'/items\', \'profile\', memberNameByUid.get(memberUid)]"            >{{ memberNameByUid.get(memberUid) }}            <mat-icon class="link-icon" aria-hidden="true"              >arrow_outward</mat-icon            ></a          >          <span class="uid-hint">({{ memberUid }})</span>        } @else {          {{ memberUid }}        }      }    </td>  </ng-container>  <ng-container matColumnDef="actions">    <th mat-header-cell *matHeaderCellDef></th>    <td mat-cell *matCellDef="let element">      <button mat-icon-button [matMenuTriggerFor]="menu">        <mat-icon>more_vert</mat-icon>      </button>      <mat-menu #menu="matMenu">        <button mat-menu-item (click)="showProfileGroup(element.name)">          <mat-icon>visibility</mat-icon>          <span i18n="@@item.action.show-details">Show details</span>        </button>        <button          mat-menu-item          (click)="renameProfileGroup(element.uid, element.name)"        >          <mat-icon>edit</mat-icon>          <span i18n="@@item.action.rename">Rename</span>        </button>        <button          mat-menu-item          (click)="deleteProfileGroup(element.uid, element.name)"        >          <mat-icon>delete</mat-icon>          <span i18n="@@item.action.delete">Delete</span>        </button>      </mat-menu>    </td>  </ng-container>  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr></table><mat-paginator  [length]="100"  [pageSize]="10"  [pageSizeOptions]="[5, 10, 25, 100]"  aria-label="Select page"  i18n-aria-label="@@paginator.select-page"></mat-paginator></div>'
+    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroGroupCreateComponent', 'selector': 'cobbler-distro-group-create'},{'name': 'DistroGroupEditComponent', 'selector': 'cobbler-distro-group-edit'},{'name': 'DistroGroupOverviewComponent', 'selector': 'cobbler-distro-group-overview'},{'name': 'DistroGroupShellComponent', 'selector': 'cobbler-distro-group-shell'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'ItemReferenceComponent', 'selector': 'cobbler-item-reference'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileGroupCreateComponent', 'selector': 'cobbler-profile-group-create'},{'name': 'ProfileGroupEditComponent', 'selector': 'cobbler-profile-group-edit'},{'name': 'ProfileGroupOverviewComponent', 'selector': 'cobbler-profile-group-overview'},{'name': 'ProfileGroupShellComponent', 'selector': 'cobbler-profile-group-shell'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemGroupCreateComponent', 'selector': 'cobbler-system-group-create'},{'name': 'SystemGroupEditComponent', 'selector': 'cobbler-system-group-edit'},{'name': 'SystemGroupOverviewComponent', 'selector': 'cobbler-system-group-overview'},{'name': 'SystemGroupShellComponent', 'selector': 'cobbler-system-group-shell'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
     var DIRECTIVES = [];
-    var ACTUAL_COMPONENT = {'name': 'PackageOverviewComponent'};
+    var ACTUAL_COMPONENT = {'name': 'ProfileGroupOverviewComponent'};
 </script>
 <script src="../js/tree.js"></script>
 
@@ -1768,7 +1846,7 @@ table.mat-mdc-table {
        <script>
             var COMPODOC_CURRENT_PAGE_DEPTH = 1;
             var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
-            var COMPODOC_CURRENT_PAGE_URL = 'PackageOverviewComponent.html';
+            var COMPODOC_CURRENT_PAGE_URL = 'ProfileGroupOverviewComponent.html';
             var MAX_SEARCH_RESULTS = 15;
        </script>
 

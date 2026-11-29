@@ -223,7 +223,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">projects/cobbler-frontend/src/app/app-manage/app-manage.component.ts:14</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">projects/cobbler-frontend/src/app/app-manage/app-manage.component.ts:13</a></div>
                                 </td>
                             </tr>
 
@@ -262,7 +262,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">projects/cobbler-frontend/src/app/app-manage/app-manage.component.ts:13</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">projects/cobbler-frontend/src/app/app-manage/app-manage.component.ts:12</a></div>
                                 </td>
                             </tr>
 
@@ -281,7 +281,6 @@ import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
 import { CobblerApiService } from &#x27;cobbler-api&#x27;;
 import { BehaviorSubject, Subject } from &#x27;rxjs&#x27;;
 import { takeUntil } from &#x27;rxjs/operators&#x27;;
-import { UserService } from &#x27;../services/user.service&#x27;;
 import Utils from &#x27;../utils&#x27;;
 
 interface LandingPageStatsCard {
@@ -296,7 +295,6 @@ interface LandingPageStatsCard {
   imports: [MatGridListModule, MatCardModule, AsyncPipe],
 })
 export class AppManageComponent implements OnInit, OnDestroy {
-  private userService &#x3D; inject(UserService);
   private cobblerApiService &#x3D; inject(CobblerApiService);
   private _snackBar &#x3D; inject(MatSnackBar);
 
@@ -324,28 +322,26 @@ export class AppManageComponent implements OnInit, OnDestroy {
     cardTitle: &#x27;Image count&#x27;,
     cardData: new BehaviorSubject(&#x27;&#x27;),
   };
-  mgmtClassCard: LandingPageStatsCard &#x3D; {
-    cardTitle: &#x27;Management Class count&#x27;,
-    cardData: new BehaviorSubject(&#x27;&#x27;),
-  };
-  packageCard: LandingPageStatsCard &#x3D; {
-    cardTitle: &#x27;Package count&#x27;,
-    cardData: new BehaviorSubject(&#x27;&#x27;),
-  };
-  fileCard: LandingPageStatsCard &#x3D; {
-    cardTitle: &#x27;File count&#x27;,
-    cardData: new BehaviorSubject(&#x27;&#x27;),
-  };
   menuCard: LandingPageStatsCard &#x3D; {
     cardTitle: &#x27;Menu count&#x27;,
     cardData: new BehaviorSubject(&#x27;&#x27;),
   };
   templateCard: LandingPageStatsCard &#x3D; {
+    // Cobbler 4.x unified templates and snippets into a single &quot;template&quot; item
+    // collection, so a separate snippet count is no longer meaningful.
     cardTitle: &#x27;Template count&#x27;,
     cardData: new BehaviorSubject(&#x27;&#x27;),
   };
-  snippetCard: LandingPageStatsCard &#x3D; {
-    cardTitle: &#x27;Snippet count&#x27;,
+  distroGroupCard: LandingPageStatsCard &#x3D; {
+    cardTitle: &#x27;Distro group count&#x27;,
+    cardData: new BehaviorSubject(&#x27;&#x27;),
+  };
+  profileGroupCard: LandingPageStatsCard &#x3D; {
+    cardTitle: &#x27;Profile group count&#x27;,
+    cardData: new BehaviorSubject(&#x27;&#x27;),
+  };
+  systemGroupCard: LandingPageStatsCard &#x3D; {
+    cardTitle: &#x27;System group count&#x27;,
     cardData: new BehaviorSubject(&#x27;&#x27;),
   };
   landingPageCards: LandingPageStatsCard[] &#x3D; [
@@ -354,12 +350,11 @@ export class AppManageComponent implements OnInit, OnDestroy {
     this.systemCard,
     this.repoCard,
     this.imageCard,
-    this.mgmtClassCard,
-    this.packageCard,
-    this.fileCard,
     this.menuCard,
     this.templateCard,
-    this.snippetCard,
+    this.distroGroupCard,
+    this.profileGroupCard,
+    this.systemGroupCard,
   ];
 
   ngOnInit() {
@@ -439,51 +434,6 @@ export class AppManageComponent implements OnInit, OnDestroy {
         },
       });
     this.cobblerApiService
-      .get_item_names(&#x27;mgmtclass&#x27;)
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe({
-        next: (value) &#x3D;&gt; {
-          this.mgmtClassCard.cardData.next(value.length.toString());
-        },
-        error: (error) &#x3D;&gt; {
-          // HTML encode the error message since it originates from XML
-          this._snackBar.open(
-            Utils.toHTML(error.message),
-            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-          );
-        },
-      });
-    this.cobblerApiService
-      .get_item_names(&#x27;package&#x27;)
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe({
-        next: (value) &#x3D;&gt; {
-          this.packageCard.cardData.next(value.length.toString());
-        },
-        error: (error) &#x3D;&gt; {
-          // HTML encode the error message since it originates from XML
-          this._snackBar.open(
-            Utils.toHTML(error.message),
-            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-          );
-        },
-      });
-    this.cobblerApiService
-      .get_item_names(&#x27;file&#x27;)
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe({
-        next: (value) &#x3D;&gt; {
-          this.fileCard.cardData.next(value.length.toString());
-        },
-        error: (error) &#x3D;&gt; {
-          // HTML encode the error message since it originates from XML
-          this._snackBar.open(
-            Utils.toHTML(error.message),
-            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-          );
-        },
-      });
-    this.cobblerApiService
       .get_item_names(&#x27;menu&#x27;)
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
@@ -499,7 +449,7 @@ export class AppManageComponent implements OnInit, OnDestroy {
         },
       });
     this.cobblerApiService
-      .get_autoinstall_templates(this.userService.token)
+      .get_item_names(&#x27;template&#x27;)
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
         next: (value) &#x3D;&gt; {
@@ -514,11 +464,41 @@ export class AppManageComponent implements OnInit, OnDestroy {
         },
       });
     this.cobblerApiService
-      .get_autoinstall_snippets(this.userService.token)
+      .get_item_names(&#x27;distro_group&#x27;)
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
         next: (value) &#x3D;&gt; {
-          this.snippetCard.cardData.next(value.length.toString());
+          this.distroGroupCard.cardData.next(value.length.toString());
+        },
+        error: (error) &#x3D;&gt; {
+          // HTML encode the error message since it originates from XML
+          this._snackBar.open(
+            Utils.toHTML(error.message),
+            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+          );
+        },
+      });
+    this.cobblerApiService
+      .get_item_names(&#x27;profile_group&#x27;)
+      .pipe(takeUntil(this.ngUnsubscribe))
+      .subscribe({
+        next: (value) &#x3D;&gt; {
+          this.profileGroupCard.cardData.next(value.length.toString());
+        },
+        error: (error) &#x3D;&gt; {
+          // HTML encode the error message since it originates from XML
+          this._snackBar.open(
+            Utils.toHTML(error.message),
+            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+          );
+        },
+      });
+    this.cobblerApiService
+      .get_item_names(&#x27;system_group&#x27;)
+      .pipe(takeUntil(this.ngUnsubscribe))
+      .subscribe({
+        next: (value) &#x3D;&gt; {
+          this.systemGroupCard.cardData.next(value.length.toString());
         },
         error: (error) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML

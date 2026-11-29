@@ -203,13 +203,17 @@
 </div>
                         <div>    <code>MatInputModule</code>
 </div>
-                        <div>    <code>MatOptionModule</code>
-</div>
-                        <div>    <code>MatSelectModule</code>
-</div>
                         <div>    <code>MatTooltipModule</code>
 </div>
                         <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="../components/MultiSelectComponent.html" target="_self" >MultiSelectComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/HelpButtonComponent.html" target="_self" >HelpButtonComponent</a></code>
+</div>
+                        <div>        <code><a href="../interfaces/Template.html" target="_self" >NgTemplateOutlet</a></code>
+</div>
+                        <div>        <code><a href="../components/OptionGroupComponent.html" target="_self" >OptionGroupComponent</a></code>
 </div>
                 </td>
             </tr>
@@ -273,16 +277,22 @@
                                         <code>MatInputModule</code>
                                 </li>
                                 <li>
-                                        <code>MatOptionModule</code>
-                                </li>
-                                <li>
-                                        <code>MatSelectModule</code>
-                                </li>
-                                <li>
                                         <code>MatTooltipModule</code>
                                 </li>
                                 <li>
                                             <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/MultiSelectComponent.html" target="_self" >MultiSelectComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/HelpButtonComponent.html" target="_self" >HelpButtonComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../interfaces/Template.html" target="_self" >NgTemplateOutlet</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/OptionGroupComponent.html" target="_self" >OptionGroupComponent</a></code>
                                 </li>
                                 <li>
                                             <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
@@ -319,12 +329,18 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#builtIn" >builtIn</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#cobblerApiService" >cobblerApiService</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#content" >content</a>
+                                    <span class="modifier">Protected</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#CobblerInputChoices" >CobblerInputChoices</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -333,11 +349,22 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#groupedTemplateEditableInputData" >groupedTemplateEditableInputData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#isEditMode" >isEditMode</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#name" >name</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Static</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#NESTED_ATTRIBUTE_PATHS" >NESTED_ATTRIBUTE_PATHS</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -356,7 +383,27 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#saving" >saving</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#template" >template</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#templateEditableInputData" >templateEditableInputData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                 <a href="#templateFormGroup" >templateFormGroup</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#templateReadonlyFormGroup" >templateReadonlyFormGroup</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#templateReadonlyInputData" >templateReadonlyInputData</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -391,6 +438,10 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#getInheritObservable" >getInheritObservable</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#ngOnDestroy" >ngOnDestroy</a>
                             </li>
                             <li>
@@ -419,6 +470,27 @@
 
 
 
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#editTooltip" >editTooltip</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#deleteTooltip" >deleteTooltip</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 </section>
 
     <section data-compodoc="block-constructor">
@@ -432,7 +504,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:62</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="249" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:249</a></div>
                             </td>
                         </tr>
 
@@ -469,8 +541,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="127"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:127</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="410"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:410</a></div>
                         </td>
                     </tr>
 
@@ -506,8 +578,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="145"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:145</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="429"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:429</a></div>
                         </td>
                     </tr>
 
@@ -543,8 +615,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="122"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:122</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="401"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:401</a></div>
                         </td>
                     </tr>
 
@@ -556,6 +628,73 @@
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
 
                         </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getInheritObservable"></a>
+                    <span class="name">
+                        <span ><b>getInheritObservable</b></span>
+                        <a href="#getInheritObservable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getInheritObservable(valueControl: <a href="https://angular.dev/api/forms/AbstractControl" target="_blank">AbstractControl</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="290"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:290</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>valueControl</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/forms/AbstractControl" target="_blank" >AbstractControl</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -580,8 +719,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="72"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:72</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="285"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:285</a></div>
                         </td>
                     </tr>
 
@@ -617,8 +756,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="68"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:68</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="266"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:266</a></div>
                         </td>
                     </tr>
 
@@ -654,8 +793,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="77"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:77</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="306"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:306</a></div>
                         </td>
                     </tr>
 
@@ -691,8 +830,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="97"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:97</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="376"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:376</a></div>
                         </td>
                     </tr>
 
@@ -728,8 +867,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="181"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:181</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="475"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:475</a></div>
                         </td>
                     </tr>
 
@@ -778,7 +917,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:58</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="233" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:233</a></div>
                         </td>
                     </tr>
 
@@ -810,7 +949,38 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:48</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="builtIn"></a>
+                    <span class="name">
+                        <span ><b>builtIn</b></span>
+                        <a href="#builtIn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="231" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:231</a></div>
                         </td>
                     </tr>
 
@@ -842,7 +1012,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:47</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:57</a></div>
                         </td>
                     </tr>
 
@@ -853,22 +1023,29 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="content"></a>
+                    <a name="CobblerInputChoices"></a>
                     <span class="name">
-                        <span ><b>content</b></span>
-                        <a href="#content"><span class="icon ion-ios-link"></span></a>
+                            <span class="modifier">Protected</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>CobblerInputChoices</b></span>
+                        <a href="#CobblerInputChoices"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                        <i>Type : </i>    <code>unknown</code>
 
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>CobblerInputChoices</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:57</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:63</a></div>
                         </td>
                     </tr>
 
@@ -900,7 +1077,40 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:50</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupedTemplateEditableInputData"></a>
+                    <span class="name">
+                        <span ><b>groupedTemplateEditableInputData</b></span>
+                        <a href="#groupedTemplateEditableInputData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/GroupedInputData.html" target="_self" >GroupedInputData</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>Utils.groupInputData(
+    this.templateEditableInputData,
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="214" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:214</a></div>
                         </td>
                     </tr>
 
@@ -931,7 +1141,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:62</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="236" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:236</a></div>
                         </td>
                     </tr>
 
@@ -957,7 +1167,47 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:56</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="230" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:230</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="NESTED_ATTRIBUTE_PATHS"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Static</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>NESTED_ATTRIBUTE_PATHS</b></span>
+                        <a href="#NESTED_ATTRIBUTE_PATHS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Record&lt;string, {}&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    uri_schema: [&#x27;uri&#x27;, &#x27;schema&#x27;],
+    uri_authority: [&#x27;uri&#x27;, &#x27;authority&#x27;],
+    uri_path: [&#x27;uri&#x27;, &#x27;path&#x27;],
+    uri_query: [&#x27;uri&#x27;, &#x27;query&#x27;],
+    uri_fragment: [&#x27;uri&#x27;, &#x27;fragment&#x27;],
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="221" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:221</a></div>
                         </td>
                     </tr>
 
@@ -989,7 +1239,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:53</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:66</a></div>
                         </td>
                     </tr>
 
@@ -1021,7 +1271,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:45</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:55</a></div>
                         </td>
                     </tr>
 
@@ -1053,7 +1303,182 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:49</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saving"></a>
+                    <span class="name">
+                        <span ><b>saving</b></span>
+                        <a href="#saving"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="237" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:237</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="template"></a>
+                    <span class="name">
+                        <span ><b>template</b></span>
+                        <a href="#template"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Template.html" target="_self" >Template</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="232" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:232</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="templateEditableInputData"></a>
+                    <span class="name">
+                        <span ><b>templateEditableInputData</b></span>
+                        <a href="#templateEditableInputData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/CobblerInputData.html" target="_self" >Array&lt;CobblerInputData&gt;</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    ...cobblerItemEditableData,
+    {
+      formControlName: &#x27;owners&#x27;,
+      inputType: CobblerInputChoices.MULTI_SELECT,
+      label: $localize&#x60;:@@template.edit.label.owners:Owners&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: [],
+      inherited: true,
+      hint: $localize&#x60;:@@template.edit.hint.owners:Cobbler user accounts allowed to manage this item. Cosmetic only — not validated against real users. Supports &lt;&lt;inherit&gt;&gt;.&#x60;,
+    },
+    {
+      formControlName: &#x27;template_type&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.template_type:Template Type&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.template_type:The template language used to render the content, e.g. &quot;jinja2&quot; or &quot;cheetah&quot;. Must be one of the template providers available on the server.&#x60;,
+    },
+    {
+      formControlName: &#x27;tags&#x27;,
+      inputType: CobblerInputChoices.MULTI_SELECT,
+      label: $localize&#x60;:@@template.edit.label.tags:Tags&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: [],
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.tags:Arbitrary labels for this template. Some well-known values (e.g. &quot;active&quot;, &quot;default&quot;, &quot;pxe&quot;, &quot;grub&quot;) mark a template for a special purpose inside Cobbler.&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_schema&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_schema:Schema&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_schema:Where the template is sourced from: &quot;file&quot;, &quot;environment&quot;, or &quot;importlib&quot;.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_authority&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_authority:Authority&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_authority:The host or authority component of the template&#x27;s URI, if any.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_path&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_path:Path&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_path:Path to the template source, relative to the autoinstall templates directory for &quot;file&quot;-schema templates, or an environment variable name for &quot;environment&quot;-schema templates.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_query&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_query:Query&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_query:Optional query component of the template&#x27;s URI.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_fragment&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_fragment:Fragment&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_fragment:Optional fragment component of the template&#x27;s URI.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:125</a></div>
                         </td>
                     </tr>
 
@@ -1079,14 +1504,125 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>this._formBuilder.group({
-    content: new FormControl({ value: &#x27;&#x27;, disabled: true }),
-  })</code>
+                        <i>Default value : </i><code>this._formBuilder.group({})</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:59</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="235" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:235</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="templateReadonlyFormGroup"></a>
+                    <span class="name">
+                        <span ><b>templateReadonlyFormGroup</b></span>
+                        <a href="#templateReadonlyFormGroup"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this._formBuilder.group({})</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="234" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:234</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="templateReadonlyInputData"></a>
+                    <span class="name">
+                        <span ><b>templateReadonlyInputData</b></span>
+                        <a href="#templateReadonlyInputData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/CobblerInputData.html" target="_self" >Array&lt;CobblerInputData&gt;</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    {
+      formControlName: &#x27;name&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.name:Name&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.name:The item&#x27;s name. Used as the primary identifier across the Cobbler API and CLI.&#x60;,
+    },
+    {
+      formControlName: &#x27;uid&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.uid:UID&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.uid:The internal unique identifier assigned by Cobbler. Never reused, even after deletion.&#x60;,
+    },
+    {
+      formControlName: &#x27;mtime&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.mtime:Last modified time&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.mtime:Timestamp of the last change to this item via the Cobbler API.&#x60;,
+    },
+    {
+      formControlName: &#x27;ctime&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.ctime:Creation time&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.ctime:Timestamp of when this item was first created in Cobbler.&#x60;,
+    },
+    {
+      formControlName: &#x27;built_in&#x27;,
+      inputType: CobblerInputChoices.CHECKBOX,
+      label: $localize&#x60;:@@template.edit.label.built_in:Built-in?&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: false,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.built_in:Whether this template ships with Cobbler itself (sourced via importlib). Built-in templates cannot be edited, deleted, or have their content changed.&#x60;,
+    },
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:73</a></div>
                         </td>
                     </tr>
 
@@ -1118,7 +1654,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:56</a></div>
                         </td>
                     </tr>
 
@@ -1127,12 +1663,63 @@
     </table>
 </section>
 
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="editTooltip"></a>
+                        <span class="name"><b>editTooltip</b><a href="#editTooltip"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>editTooltip()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="239" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:239</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="deleteTooltip"></a>
+                        <span class="name"><b>deleteTooltip</b><a href="#deleteTooltip"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>deleteTooltip()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="245" class="link-to-prism">projects/cobbler-frontend/src/app/items/template/edit/template-edit.component.ts:245</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
 </div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject, OnDestroy, OnInit } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { NgTemplateOutlet } from &#x27;@angular/common&#x27;;
+import { Component, inject, OnDestroy, OnInit } from &#x27;@angular/core&#x27;;
 import {
+  AbstractControl,
   FormBuilder,
   FormControl,
   FormsModule,
@@ -1140,22 +1727,28 @@ import {
 } from &#x27;@angular/forms&#x27;;
 import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
 import { MatCheckboxModule } from &#x27;@angular/material/checkbox&#x27;;
-import { MatOptionModule } from &#x27;@angular/material/core&#x27;;
 import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
 import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
 import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
-import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
 import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
 import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
 import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
-import { CobblerApiService } from &#x27;cobbler-api&#x27;;
+import { CobblerApiService, Template } from &#x27;cobbler-api&#x27;;
 import { Subject } from &#x27;rxjs&#x27;;
-import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { finalize, switchMap, takeUntil } from &#x27;rxjs/operators&#x27;;
 import { DialogBoxConfirmCancelEditComponent } from &#x27;../../../common/dialog-box-confirm-cancel-edit/dialog-box-confirm-cancel-edit.component&#x27;;
 import { DialogItemCopyComponent } from &#x27;../../../common/dialog-item-copy/dialog-item-copy.component&#x27;;
+import { HelpButtonComponent } from &#x27;../../../common/help-button/help-button.component&#x27;;
+import { MultiSelectComponent } from &#x27;../../../common/multi-select/multi-select.component&#x27;;
+import { OptionGroupComponent } from &#x27;../../../common/option-group/option-group.component&#x27;;
 import { UserService } from &#x27;../../../services/user.service&#x27;;
-import Utils from &#x27;../../../utils&#x27;;
+import Utils, {
+  CobblerInputChoices,
+  CobblerInputData,
+  GroupedInputData,
+} from &#x27;../../../utils&#x27;;
+import { cobblerItemEditableData } from &#x27;../../metadata&#x27;;
 
 @Component({
   selector: &#x27;cobbler-template-edit&#x27;,
@@ -1166,10 +1759,12 @@ import Utils from &#x27;../../../utils&#x27;;
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatOptionModule,
-    MatSelectModule,
     MatTooltipModule,
     ReactiveFormsModule,
+    MultiSelectComponent,
+    HelpButtonComponent,
+    NgTemplateOutlet,
+    OptionGroupComponent,
   ],
   templateUrl: &#x27;./template-edit.component.html&#x27;,
   styleUrl: &#x27;./template-edit.component.scss&#x27;,
@@ -1182,24 +1777,227 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
   private router &#x3D; inject(Router);
   readonly dialog &#x3D; inject&lt;MatDialog&gt;(MatDialog);
 
+  // Bring Enum to HTML scope
+  protected readonly CobblerInputChoices &#x3D; CobblerInputChoices;
+
   // Unsubscribe
   private ngUnsubscribe &#x3D; new Subject&lt;void&gt;();
 
+  // Form data
+  //
+  // Template extends BaseItem directly (not InheritableItem), so it has no
+  // depth/is_subobject fields — the shared cobblerItemReadonlyData can&#x27;t be
+  // reused as-is here.
+  templateReadonlyInputData: Array&lt;CobblerInputData&gt; &#x3D; [
+    {
+      formControlName: &#x27;name&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.name:Name&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.name:The item&#x27;s name. Used as the primary identifier across the Cobbler API and CLI.&#x60;,
+    },
+    {
+      formControlName: &#x27;uid&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.uid:UID&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.uid:The internal unique identifier assigned by Cobbler. Never reused, even after deletion.&#x60;,
+    },
+    {
+      formControlName: &#x27;mtime&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.mtime:Last modified time&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.mtime:Timestamp of the last change to this item via the Cobbler API.&#x60;,
+    },
+    {
+      formControlName: &#x27;ctime&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@item.edit.label.ctime:Creation time&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@item.edit.hint.ctime:Timestamp of when this item was first created in Cobbler.&#x60;,
+    },
+    {
+      formControlName: &#x27;built_in&#x27;,
+      inputType: CobblerInputChoices.CHECKBOX,
+      label: $localize&#x60;:@@template.edit.label.built_in:Built-in?&#x60;,
+      disabled: false,
+      readonly: true,
+      defaultValue: false,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.built_in:Whether this template ships with Cobbler itself (sourced via importlib). Built-in templates cannot be edited, deleted, or have their content changed.&#x60;,
+    },
+  ];
+  templateEditableInputData: Array&lt;CobblerInputData&gt; &#x3D; [
+    ...cobblerItemEditableData,
+    {
+      formControlName: &#x27;owners&#x27;,
+      inputType: CobblerInputChoices.MULTI_SELECT,
+      label: $localize&#x60;:@@template.edit.label.owners:Owners&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: [],
+      inherited: true,
+      hint: $localize&#x60;:@@template.edit.hint.owners:Cobbler user accounts allowed to manage this item. Cosmetic only — not validated against real users. Supports &lt;&lt;inherit&gt;&gt;.&#x60;,
+    },
+    {
+      formControlName: &#x27;template_type&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.template_type:Template Type&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.template_type:The template language used to render the content, e.g. &quot;jinja2&quot; or &quot;cheetah&quot;. Must be one of the template providers available on the server.&#x60;,
+    },
+    {
+      formControlName: &#x27;tags&#x27;,
+      inputType: CobblerInputChoices.MULTI_SELECT,
+      label: $localize&#x60;:@@template.edit.label.tags:Tags&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: [],
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.tags:Arbitrary labels for this template. Some well-known values (e.g. &quot;active&quot;, &quot;default&quot;, &quot;pxe&quot;, &quot;grub&quot;) mark a template for a special purpose inside Cobbler.&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_schema&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_schema:Schema&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_schema:Where the template is sourced from: &quot;file&quot;, &quot;environment&quot;, or &quot;importlib&quot;.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_authority&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_authority:Authority&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_authority:The host or authority component of the template&#x27;s URI, if any.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_path&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_path:Path&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_path:Path to the template source, relative to the autoinstall templates directory for &quot;file&quot;-schema templates, or an environment variable name for &quot;environment&quot;-schema templates.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_query&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_query:Query&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_query:Optional query component of the template&#x27;s URI.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+    {
+      formControlName: &#x27;uri_fragment&#x27;,
+      inputType: CobblerInputChoices.TEXT,
+      label: $localize&#x60;:@@template.edit.label.uri_fragment:Fragment&#x60;,
+      disabled: true,
+      readonly: false,
+      defaultValue: &#x27;&#x27;,
+      inherited: false,
+      hint: $localize&#x60;:@@template.edit.hint.uri_fragment:Optional fragment component of the template&#x27;s URI.&#x60;,
+      group: $localize&#x60;:@@option-group.uri:URI&#x60;,
+    },
+  ];
+
+  groupedTemplateEditableInputData: GroupedInputData &#x3D; Utils.groupInputData(
+    this.templateEditableInputData,
+  );
+
+  // Cobbler 4.0.0 keeps &#x60;uri&#x60; as a single nested option object server-side, so the flat
+  // form control names above must be written back via their real nested &#x60;attribute&#x60; path
+  // in &#x60;modify_template&#x60;.
+  private static readonly NESTED_ATTRIBUTE_PATHS: Record&lt;string, string[]&gt; &#x3D; {
+    uri_schema: [&#x27;uri&#x27;, &#x27;schema&#x27;],
+    uri_authority: [&#x27;uri&#x27;, &#x27;authority&#x27;],
+    uri_path: [&#x27;uri&#x27;, &#x27;path&#x27;],
+    uri_query: [&#x27;uri&#x27;, &#x27;query&#x27;],
+    uri_fragment: [&#x27;uri&#x27;, &#x27;fragment&#x27;],
+  };
+
   // Form
   name: string;
-  content: string;
+  builtIn: boolean &#x3D; false;
+  template: Template;
   private readonly _formBuilder &#x3D; inject(FormBuilder);
-  templateFormGroup &#x3D; this._formBuilder.group({
-    content: new FormControl({ value: &#x27;&#x27;, disabled: true }),
-  });
+  templateReadonlyFormGroup &#x3D; this._formBuilder.group({});
+  templateFormGroup &#x3D; this._formBuilder.group({});
   isEditMode: boolean &#x3D; false;
+  saving: boolean &#x3D; false;
+
+  get editTooltip(): string {
+    return this.builtIn
+      ? $localize&#x60;:@@template.edit.edit-tooltip-builtin:Built-in templates cannot be edited&#x60;
+      : $localize&#x60;:@@template.edit.edit-tooltip:Edit&#x60;;
+  }
+
+  get deleteTooltip(): string {
+    return this.builtIn
+      ? $localize&#x60;:@@template.edit.delete-tooltip-builtin:Built-in templates cannot be deleted&#x60;
+      : $localize&#x60;:@@template.edit.delete-tooltip:Delete&#x60;;
+  }
 
   constructor() {
-    this.name &#x3D; this.route.snapshot.paramMap.get(&#x27;name&#x27;);
+    Utils.fillupItemFormGroup(
+      this.templateReadonlyFormGroup,
+      this.templateFormGroup,
+      this.templateReadonlyInputData,
+      this.templateEditableInputData,
+    );
+    // &#x60;content&#x60; is serialized by the server too, but the editor loads it via get_template_content()
+    // so it isn&#x27;t part of the generic CobblerInputData system.
+    this.templateFormGroup.addControl(
+      &#x27;content&#x27;,
+      new FormControl({ value: &#x27;&#x27;, disabled: true }),
+    );
   }
 
   ngOnInit(): void {
-    this.refreshData();
+    // Copying navigates to the copy&#x27;s URL, which reuses this component: reload on every name change.
+    Utils.routeParamChanges(this.route, &#x27;name&#x27;)
+      .pipe(takeUntil(this.ngUnsubscribe))
+      .subscribe((name) &#x3D;&gt; {
+        this.name &#x3D; name;
+        this.isEditMode &#x3D; false;
+        this.templateFormGroup.disable();
+        this.templateFormGroup.markAsPristine();
+        this.refreshData();
+      });
+    // Observables for inherited properties
+    this.templateFormGroup
+      .get(&#x27;owners_inherited&#x27;)
+      .valueChanges.subscribe(
+        this.getInheritObservable(this.templateFormGroup.get(&#x27;owners&#x27;)),
+      );
   }
 
   ngOnDestroy(): void {
@@ -1207,15 +2005,81 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
     this.ngUnsubscribe.complete();
   }
 
+  getInheritObservable(
+    valueControl: AbstractControl,
+  ): (value: boolean) &#x3D;&gt; void {
+    return (value: boolean): void &#x3D;&gt; {
+      if (!this.isEditMode) {
+        // If we are not in edit-mode we want to discard processing the event
+        return;
+      }
+      if (value) {
+        valueControl.disable();
+      } else {
+        valueControl.enable();
+      }
+    };
+  }
+
   refreshData(): void {
     this.cobblerApiService
-      .read_autoinstall_template(this.name, this.userService.token)
+      .get_template_handle(this.name)
+      .pipe(
+        switchMap((uid) &#x3D;&gt;
+          this.cobblerApiService.get_template(
+            uid,
+            false,
+            false,
+            this.userService.token,
+          ),
+        ),
+        takeUntil(this.ngUnsubscribe),
+      )
       .subscribe({
         next: (value) &#x3D;&gt; {
-          this.content &#x3D; value;
-          this.templateFormGroup.controls.content.setValue(
-            Utils.toHTML(this.content),
+          this.template &#x3D; value;
+          this.builtIn &#x3D; value.built_in;
+          this.templateReadonlyFormGroup.patchValue({
+            name: this.template.name,
+            uid: this.template.uid,
+            mtime: Utils.floatToDate(this.template.mtime).toString(),
+            ctime: Utils.floatToDate(this.template.ctime).toString(),
+            built_in: this.template.built_in,
+          });
+          this.templateFormGroup.patchValue({
+            comment: this.template.comment,
+            template_type: this.template.template_type,
+            tags: this.template.tags,
+            uri_schema: this.template.uri.schema,
+            uri_authority: this.template.uri.authority,
+            uri_path: this.template.uri.path,
+            uri_query: this.template.uri.query,
+            uri_fragment: this.template.uri.fragment,
+          });
+          Utils.patchFormGroupInherited(
+            this.templateFormGroup,
+            this.template.owners,
+            &#x27;owners&#x27;,
+            [],
           );
+          this.cobblerApiService
+            .get_template_content(value.uid, this.userService.token)
+            .pipe(takeUntil(this.ngUnsubscribe))
+            .subscribe({
+              next: (content) &#x3D;&gt; {
+                this.templateFormGroup.patchValue({
+                  // Raw content: the template may contain markup (AutoYaST XML, heredocs).
+                  content,
+                });
+              },
+              error: (error) &#x3D;&gt; {
+                // HTML encode the error message since it originates from XML
+                this._snackBar.open(
+                  Utils.toHTML(error.message),
+                  $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+                );
+              },
+            });
         },
         error: (error) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML
@@ -1229,7 +2093,7 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
 
   removeTemplate(): void {
     this.cobblerApiService
-      .remove_autoinstall_template(this.name, this.userService.token)
+      .remove_template(this.template.uid, this.userService.token)
       .subscribe({
         next: (value) &#x3D;&gt; {
           if (value) {
@@ -1255,6 +2119,10 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
   editTemplate(): void {
     this.isEditMode &#x3D; true;
     this.templateFormGroup.enable();
+    // Inherit inputs
+    if (Utils.isInherited(this.template.owners)) {
+      this.templateFormGroup.get(&#x27;owners&#x27;).disable();
+    }
   }
 
   cancelEdit(): void {
@@ -1271,6 +2139,7 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
       }
       this.isEditMode &#x3D; false;
       this.templateFormGroup.disable();
+      this.templateFormGroup.markAsPristine();
       this.refreshData();
     });
   }
@@ -1286,19 +2155,29 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
 
     dialogRef.afterClosed().subscribe((newItemName) &#x3D;&gt; {
       if (newItemName &#x3D;&#x3D;&#x3D; undefined) {
-        // Cancel means we don&#x27;t need to rename the file
+        // Cancel means we don&#x27;t need to copy the template
         return;
       }
       this.cobblerApiService
-        .write_autoinstall_template(
-          newItemName,
-          this.content,
-          this.userService.token,
-        )
+        .get_template_handle(this.name)
         .pipe(takeUntil(this.ngUnsubscribe))
         .subscribe({
-          next: (value) &#x3D;&gt; {
-            this.router.navigate([&#x27;/items&#x27;, &#x27;template&#x27;, newItemName]);
+          next: (handle) &#x3D;&gt; {
+            this.cobblerApiService
+              .copy_template(handle, newItemName, this.userService.token)
+              .pipe(takeUntil(this.ngUnsubscribe))
+              .subscribe({
+                next: () &#x3D;&gt; {
+                  this.router.navigate([&#x27;/items&#x27;, &#x27;template&#x27;, newItemName]);
+                },
+                error: (error) &#x3D;&gt; {
+                  // HTML encode the error message since it originates from XML
+                  this._snackBar.open(
+                    Utils.toHTML(error.message),
+                    $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+                  );
+                },
+              });
           },
           error: (error) &#x3D;&gt; {
             // HTML encode the error message since it originates from XML
@@ -1312,20 +2191,58 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
   }
 
   saveTemplate(): void {
+    if (this.saving) {
+      // A save is already in flight; a second modify/save sequence would race it on the server.
+      return;
+    }
+    this.saving &#x3D; true;
+    const dirtyValues &#x3D; Utils.deduplicateDirtyValues(
+      this.templateFormGroup,
+      Utils.getDirtyValues(this.templateFormGroup),
+    );
     this.cobblerApiService
-      .write_autoinstall_template(
-        this.name,
-        this.templateFormGroup.controls.content.value,
-        this.userService.token,
+      .get_template_handle(this.name)
+      .pipe(
+        switchMap((handle) &#x3D;&gt; {
+          // The backend writes the content to disk when the content setter runs, so it must come
+          // after any uri.* change. Everything runs sequentially to keep this order.
+          const orderedEntries &#x3D; [...dirtyValues.entries()].sort(
+            ([a], [b]) &#x3D;&gt; Number(a &#x3D;&#x3D;&#x3D; &#x27;content&#x27;) - Number(b &#x3D;&#x3D;&#x3D; &#x27;content&#x27;),
+          );
+          return Utils.modifySequentially(
+            new Map(orderedEntries),
+            (attribute, value) &#x3D;&gt;
+              this.cobblerApiService.modify_template(
+                handle,
+                TemplateEditComponent.NESTED_ATTRIBUTE_PATHS[attribute] ?? [
+                  attribute,
+                ],
+                value,
+                this.userService.token,
+              ),
+          ).pipe(
+            switchMap(() &#x3D;&gt;
+              this.cobblerApiService.save_template(
+                handle,
+                true,
+                true,
+                &#x27;bypass&#x27;,
+                this.userService.token,
+              ),
+            ),
+          );
+        }),
+        finalize(() &#x3D;&gt; (this.saving &#x3D; false)),
+        takeUntil(this.ngUnsubscribe),
       )
       .subscribe({
-        next: (value) &#x3D;&gt; {
+        next: () &#x3D;&gt; {
           this.isEditMode &#x3D; false;
           this.templateFormGroup.disable();
+          this.templateFormGroup.markAsPristine();
           this.refreshData();
         },
         error: (error) &#x3D;&gt; {
-          // HTML encode the error message since it originates from XML
           this._snackBar.open(
             Utils.toHTML(error.message),
             $localize&#x60;:@@snackbar.action.close:Close&#x60;,
@@ -1369,10 +2286,9 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
       &lt;button
         mat-icon-button
         data-testid&#x3D;&quot;item-edit-toggle&quot;
-        [disabled]&#x3D;&quot;isEditMode&quot;
+        [disabled]&#x3D;&quot;isEditMode || builtIn&quot;
         (click)&#x3D;&quot;this.editTemplate()&quot;
-        matTooltip&#x3D;&quot;Edit&quot;
-        i18n-matTooltip&#x3D;&quot;@@button.edit.tooltip&quot;
+        [matTooltip]&#x3D;&quot;editTooltip&quot;
       &gt;
         &lt;mat-icon&gt;edit&lt;/mat-icon&gt;
       &lt;/button&gt;
@@ -1380,10 +2296,9 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
     &lt;span class&#x3D;&quot;title-cell-button&quot;&gt;
       &lt;button
         mat-icon-button
-        [disabled]&#x3D;&quot;isEditMode&quot;
+        [disabled]&#x3D;&quot;isEditMode || builtIn&quot;
         (click)&#x3D;&quot;this.removeTemplate()&quot;
-        matTooltip&#x3D;&quot;Delete&quot;
-        i18n-matTooltip&#x3D;&quot;@@button.delete.tooltip&quot;
+        [matTooltip]&#x3D;&quot;deleteTooltip&quot;
       &gt;
         &lt;mat-icon&gt;delete&lt;/mat-icon&gt;
       &lt;/button&gt;
@@ -1403,7 +2318,52 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
   &lt;/div&gt;
 &lt;/div&gt;
 
+&lt;form class&#x3D;&quot;form-replicate&quot; [formGroup]&#x3D;&quot;templateReadonlyFormGroup&quot;&gt;
+  @for (input of templateReadonlyInputData; track input) {
+    @switch (input.inputType) {
+      @case (CobblerInputChoices.TEXT) {
+        &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
+          &lt;mat-label&gt;{{ input.label }}&lt;/mat-label&gt;
+          &lt;input
+            matInput
+            type&#x3D;&quot;{{ input.inputType }}&quot;
+            formControlName&#x3D;&quot;{{ input.formControlName }}&quot;
+            readonly&#x3D;&quot;{{ input.readonly }}&quot;
+          /&gt;
+        &lt;/mat-form-field&gt;
+      }
+      @case (CobblerInputChoices.CHECKBOX) {
+        &lt;mat-checkbox
+          class&#x3D;&quot;form-field-full-width&quot;
+          formControlName&#x3D;&quot;{{ input.formControlName }}&quot;
+          [disableRipple]&#x3D;&quot;true&quot;
+          (click)&#x3D;&quot;$event.preventDefault()&quot;
+        &gt;
+          {{ input.label }}
+        &lt;/mat-checkbox&gt;
+      }
+    }
+  }
+&lt;/form&gt;
+
 &lt;form class&#x3D;&quot;form-replicate&quot; [formGroup]&#x3D;&quot;templateFormGroup&quot;&gt;
+  @for (input of groupedTemplateEditableInputData.ungrouped; track input) {
+    &lt;ng-container
+      *ngTemplateOutlet&#x3D;&quot;editableFieldTemplate; context: { $implicit: input }&quot;
+    &gt;&lt;/ng-container&gt;
+  }
+  @for (group of groupedTemplateEditableInputData.groups; track group.label) {
+    &lt;cobbler-option-group [label]&#x3D;&quot;group.label&quot;&gt;
+      @for (input of group.items; track input) {
+        &lt;ng-container
+          *ngTemplateOutlet&#x3D;&quot;
+            editableFieldTemplate;
+            context: { $implicit: input }
+          &quot;
+        &gt;&lt;/ng-container&gt;
+      }
+    &lt;/cobbler-option-group&gt;
+  }
   &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
     &lt;mat-label i18n&#x3D;&quot;@@template.edit.field.content.label&quot;
       &gt;Template Content&lt;/mat-label
@@ -1414,12 +2374,48 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
     &lt;button
       mat-button
       data-testid&#x3D;&quot;item-save-button&quot;
+      [disabled]&#x3D;&quot;saving&quot;
       (click)&#x3D;&quot;saveTemplate()&quot;
       i18n&#x3D;&quot;@@template.edit.button.save&quot;
     &gt;
       Save Template
     &lt;/button&gt;
   }
+
+  &lt;ng-template #editableFieldTemplate let-input&gt;
+    @switch (input.inputType) {
+      @case (CobblerInputChoices.TEXT) {
+        &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
+          &lt;mat-label&gt;{{ input.label }}&lt;/mat-label&gt;
+          &lt;input
+            matInput
+            type&#x3D;&quot;{{ input.inputType }}&quot;
+            formControlName&#x3D;&quot;{{ input.formControlName }}&quot;
+            readonly&#x3D;&quot;{{ input.readonly }}&quot;
+          /&gt;
+          @if (input.hint) {
+            &lt;cobbler-help-button matSuffix [hint]&#x3D;&quot;input.hint&quot; /&gt;
+          }
+        &lt;/mat-form-field&gt;
+      }
+      @case (CobblerInputChoices.MULTI_SELECT) {
+        &lt;ng-container class&#x3D;&quot;form-field-full-width&quot;&gt;
+          &lt;cobbler-multi-select
+            label&#x3D;&quot;{{ input.label }}&quot;
+            formControlName&#x3D;&quot;{{ input.formControlName }}&quot;
+            [hint]&#x3D;&quot;input.hint&quot;
+          &gt;&lt;/cobbler-multi-select&gt;
+          @if (input.inherited) {
+            &lt;mat-checkbox
+              formControlName&#x3D;&quot;{{ input.formControlName }}_inherited&quot;
+              i18n&#x3D;&quot;@@edit.inherited-checkbox&quot;
+              &gt;Inherited&lt;/mat-checkbox
+            &gt;
+          }
+        &lt;/ng-container&gt;
+      }
+    }
+  &lt;/ng-template&gt;
 &lt;/form&gt;
 </code></pre>
     </div>
@@ -1485,8 +2481,8 @@ export class TemplateEditComponent implements OnInit, OnDestroy {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="title-table">  <div class="title-row">    <h1 class="title title-cell-text" i18n="@@item.header.name">      Name: {{ name }}    </h1>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.refreshData()"        matTooltip="Refresh data"        i18n-matTooltip="@@button.refresh.tooltip"      >        <mat-icon>refresh</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.copyTemplate()"        matTooltip="Copy"        i18n-matTooltip="@@button.copy.tooltip"      >        <mat-icon>content_copy</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        data-testid="item-edit-toggle"        [disabled]="isEditMode"        (click)="this.editTemplate()"        matTooltip="Edit"        i18n-matTooltip="@@button.edit.tooltip"      >        <mat-icon>edit</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.removeTemplate()"        matTooltip="Delete"        i18n-matTooltip="@@button.delete.tooltip"      >        <mat-icon>delete</mat-icon>      </button>    </span>    @if (isEditMode) {      <span class="title-cell-button">        <button          mat-icon-button          (click)="this.cancelEdit()"          matTooltip="Cancel edit"          i18n-matTooltip="@@button.cancel-edit.tooltip"        >          <mat-icon>cancel</mat-icon>        </button>      </span>    }  </div></div><form class="form-replicate" [formGroup]="templateFormGroup">  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@template.edit.field.content.label"      >Template Content</mat-label    >    <textarea matInput formControlName="content"></textarea>  </mat-form-field>  @if (isEditMode) {    <button      mat-button      data-testid="item-save-button"      (click)="saveTemplate()"      i18n="@@template.edit.button.save"    >      Save Template    </button>  }</form></div>'
-    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxSelectComponent', 'selector': 'cobbler-dialog-box-select'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'FileCreateComponent', 'selector': 'cobbler-file-create'},{'name': 'FileEditComponent', 'selector': 'cobbler-file-edit'},{'name': 'FileOverviewComponent', 'selector': 'cobbler-file-overview'},{'name': 'FileShellComponent', 'selector': 'cobbler-file-shell'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManagementClassCreateComponent', 'selector': 'cobbler-management-class-create'},{'name': 'ManagementClassEditComponent', 'selector': 'cobbler-management-class-edit'},{'name': 'ManagementClassOverviewComponent', 'selector': 'cobbler-management-class-overview'},{'name': 'ManagementClassShellComponent', 'selector': 'cobbler-management-class-shell'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PackageCreateComponent', 'selector': 'cobbler-package-create'},{'name': 'PackageEditComponent', 'selector': 'cobbler-package-edit'},{'name': 'PackageOverviewComponent', 'selector': 'cobbler-package-overview'},{'name': 'PackageShellComponent', 'selector': 'cobbler-package-shell'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'SnippetCreateComponent', 'selector': 'cobbler-snippet-create'},{'name': 'SnippetEditComponent', 'selector': 'cobbler-snippet-edit'},{'name': 'SnippetOverviewComponent', 'selector': 'cobbler-snippet-overview'},{'name': 'SnippetShellComponent', 'selector': 'cobbler-snippet-shell'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
+        var COMPONENT_TEMPLATE = '<div><div class="title-table">  <div class="title-row">    <h1 class="title title-cell-text" i18n="@@item.header.name">      Name: {{ name }}    </h1>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.refreshData()"        matTooltip="Refresh data"        i18n-matTooltip="@@button.refresh.tooltip"      >        <mat-icon>refresh</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.copyTemplate()"        matTooltip="Copy"        i18n-matTooltip="@@button.copy.tooltip"      >        <mat-icon>content_copy</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        data-testid="item-edit-toggle"        [disabled]="isEditMode || builtIn"        (click)="this.editTemplate()"        [matTooltip]="editTooltip"      >        <mat-icon>edit</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode || builtIn"        (click)="this.removeTemplate()"        [matTooltip]="deleteTooltip"      >        <mat-icon>delete</mat-icon>      </button>    </span>    @if (isEditMode) {      <span class="title-cell-button">        <button          mat-icon-button          (click)="this.cancelEdit()"          matTooltip="Cancel edit"          i18n-matTooltip="@@button.cancel-edit.tooltip"        >          <mat-icon>cancel</mat-icon>        </button>      </span>    }  </div></div><form class="form-replicate" [formGroup]="templateReadonlyFormGroup">  @for (input of templateReadonlyInputData; track input) {    @switch (input.inputType) {      @case (CobblerInputChoices.TEXT) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />        </mat-form-field>      }      @case (CobblerInputChoices.CHECKBOX) {        <mat-checkbox          class="form-field-full-width"          formControlName="{{ input.formControlName }}"          [disableRipple]="true"          (click)="$event.preventDefault()"        >          {{ input.label }}        </mat-checkbox>      }    }  }</form><form class="form-replicate" [formGroup]="templateFormGroup">  @for (input of groupedTemplateEditableInputData.ungrouped; track input) {    <ng-container      *ngTemplateOutlet="editableFieldTemplate; context: { $implicit: input }"    ></ng-container>  }  @for (group of groupedTemplateEditableInputData.groups; track group.label) {    <cobbler-option-group [label]="group.label">      @for (input of group.items; track input) {        <ng-container          *ngTemplateOutlet="            editableFieldTemplate;            context: { $implicit: input }          "        ></ng-container>      }    </cobbler-option-group>  }  <mat-form-field class="form-field-full-width">    <mat-label i18n="@@template.edit.field.content.label"      >Template Content</mat-label    >    <textarea matInput formControlName="content"></textarea>  </mat-form-field>  @if (isEditMode) {    <button      mat-button      data-testid="item-save-button"      [disabled]="saving"      (click)="saveTemplate()"      i18n="@@template.edit.button.save"    >      Save Template    </button>  }  <ng-template #editableFieldTemplate let-input>    @switch (input.inputType) {      @case (CobblerInputChoices.TEXT) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />          @if (input.hint) {            <cobbler-help-button matSuffix [hint]="input.hint" />          }        </mat-form-field>      }      @case (CobblerInputChoices.MULTI_SELECT) {        <ng-container class="form-field-full-width">          <cobbler-multi-select            label="{{ input.label }}"            formControlName="{{ input.formControlName }}"            [hint]="input.hint"          ></cobbler-multi-select>          @if (input.inherited) {            <mat-checkbox              formControlName="{{ input.formControlName }}_inherited"              i18n="@@edit.inherited-checkbox"              >Inherited</mat-checkbox            >          }        </ng-container>      }    }  </ng-template></form></div>'
+    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroGroupCreateComponent', 'selector': 'cobbler-distro-group-create'},{'name': 'DistroGroupEditComponent', 'selector': 'cobbler-distro-group-edit'},{'name': 'DistroGroupOverviewComponent', 'selector': 'cobbler-distro-group-overview'},{'name': 'DistroGroupShellComponent', 'selector': 'cobbler-distro-group-shell'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'ItemReferenceComponent', 'selector': 'cobbler-item-reference'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileGroupCreateComponent', 'selector': 'cobbler-profile-group-create'},{'name': 'ProfileGroupEditComponent', 'selector': 'cobbler-profile-group-edit'},{'name': 'ProfileGroupOverviewComponent', 'selector': 'cobbler-profile-group-overview'},{'name': 'ProfileGroupShellComponent', 'selector': 'cobbler-profile-group-shell'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemGroupCreateComponent', 'selector': 'cobbler-system-group-create'},{'name': 'SystemGroupEditComponent', 'selector': 'cobbler-system-group-edit'},{'name': 'SystemGroupOverviewComponent', 'selector': 'cobbler-system-group-overview'},{'name': 'SystemGroupShellComponent', 'selector': 'cobbler-system-group-shell'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'TemplateEditComponent'};
 </script>

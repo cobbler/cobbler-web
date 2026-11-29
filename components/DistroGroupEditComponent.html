@@ -114,12 +114,12 @@
   <li class="breadcrumb-item">Components</li>
   <li class="breadcrumb-item"
   >
-  FileEditComponent</li>
+  DistroGroupEditComponent</li>
 </ol>
 
 <div class="io-file io-file-path" data-compodoc="entity-file-path">
     <span class="icon ion-ios-document" aria-hidden="true"></span>
-    <code>projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts</code>
+    <code>projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts</code>
 </div>
 
 <ul class="nav nav-tabs" role="tablist">
@@ -180,7 +180,7 @@
 
             <tr>
                 <td class="col-md-3">selector</td>
-                <td class="col-md-9"><code>cobbler-file-edit</code></td>
+                <td class="col-md-9"><code>cobbler-distro-group-edit</code></td>
             </tr>
 
             <tr>
@@ -215,7 +215,9 @@
 </div>
                         <div>        <code><a href="../components/KeyValueEditorComponent.html" target="_self" >KeyValueEditorComponent</a></code>
 </div>
-                        <div>        <code><a href="../components/MultiSelectComponent.html" target="_self" >MultiSelectComponent</a></code>
+                        <div>        <code><a href="../components/MultiSelectStrictComponent.html" target="_self" >MultiSelectStrictComponent</a></code>
+</div>
+                        <div>        <code><a href="../components/ItemReferenceComponent.html" target="_self" >ItemReferenceComponent</a></code>
 </div>
                         <div>        <code><a href="../components/HelpButtonComponent.html" target="_self" >HelpButtonComponent</a></code>
 </div>
@@ -224,7 +226,7 @@
 
             <tr>
                 <td class="col-md-3">styleUrls</td>
-                <td class="col-md-9"><code>./file-edit.component.scss</code></td>
+                <td class="col-md-9"><code>./distro-group-edit.component.scss</code></td>
             </tr>
 
 
@@ -232,14 +234,14 @@
 
             <tr>
                 <td class="col-md-3">templateUrl</td>
-                <td class="col-md-9"><code>./file-edit.component.html</code></td>
+                <td class="col-md-9"><code>./distro-group-edit.component.html</code></td>
             </tr>
 
 
 
             <tr>
                 <td class="col-md-3">styleUrl</td>
-                <td class="col-md-9"><code>./file-edit.component.scss</code></td>
+                <td class="col-md-9"><code>./distro-group-edit.component.scss</code></td>
             </tr>
 
 
@@ -299,7 +301,10 @@
                                             <code><a href="../components/KeyValueEditorComponent.html" target="_self" >KeyValueEditorComponent</a></code>
                                 </li>
                                 <li>
-                                            <code><a href="../components/MultiSelectComponent.html" target="_self" >MultiSelectComponent</a></code>
+                                            <code><a href="../components/MultiSelectStrictComponent.html" target="_self" >MultiSelectStrictComponent</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/ItemReferenceComponent.html" target="_self" >ItemReferenceComponent</a></code>
                                 </li>
                                 <li>
                                             <code><a href="../components/HelpButtonComponent.html" target="_self" >HelpButtonComponent</a></code>
@@ -355,23 +360,23 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#file" >file</a>
+                                <a href="#distroGroup" >distroGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#fileEditableInputData" >fileEditableInputData</a>
+                                <a href="#distroGroupEditableInputData" >distroGroupEditableInputData</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#fileFormGroup" >fileFormGroup</a>
+                                <a href="#distroGroupFormGroup" >distroGroupFormGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#fileReadonlyFormGroup" >fileReadonlyFormGroup</a>
+                                <a href="#distroGroupReadonlyFormGroup" >distroGroupReadonlyFormGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#fileReadonlyInputData" >fileReadonlyInputData</a>
+                                <a href="#distroGroupReadonlyInputData" >distroGroupReadonlyInputData</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
@@ -398,6 +403,10 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#saving" >saving</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
                                     <span class="modifier">Private</span>
                                 <a href="#userService" >userService</a>
                             </li>
@@ -421,11 +430,11 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#copyFile" >copyFile</a>
+                                <a href="#copyDistroGroup" >copyDistroGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#editFile" >editFile</a>
+                                <a href="#editDistroGroup" >editDistroGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -441,11 +450,11 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#removeFile" >removeFile</a>
+                                <a href="#removeDistroGroup" >removeDistroGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#saveFile" >saveFile</a>
+                                <a href="#saveDistroGroup" >saveDistroGroup</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -474,7 +483,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:149</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:106</a></div>
                             </td>
                         </tr>
 
@@ -512,7 +521,7 @@
                     <tr>
                         <td class="col-md-4">
                             <div class="io-line">Defined in <a href="" data-line="235"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:235</a></div>
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:235</a></div>
                         </td>
                     </tr>
 
@@ -532,24 +541,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="copyFile"></a>
+                    <a name="copyDistroGroup"></a>
                     <span class="name">
-                        <span ><b>copyFile</b></span>
-                        <a href="#copyFile"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>copyDistroGroup</b></span>
+                        <a href="#copyDistroGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>copyFile(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>copyDistroGroup(uid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="268"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:268</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="272"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:272</a></div>
                         </td>
                     </tr>
 
@@ -611,16 +620,16 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="editFile"></a>
+                    <a name="editDistroGroup"></a>
                     <span class="name">
-                        <span ><b>editFile</b></span>
-                        <a href="#editFile"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>editDistroGroup</b></span>
+                        <a href="#editDistroGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>editFile()</code>
+<code>editDistroGroup()</code>
                 </td>
             </tr>
 
@@ -628,7 +637,7 @@
                     <tr>
                         <td class="col-md-4">
                             <div class="io-line">Defined in <a href="" data-line="230"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:230</a></div>
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:230</a></div>
                         </td>
                     </tr>
 
@@ -664,8 +673,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="165"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:165</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:130</a></div>
                         </td>
                     </tr>
 
@@ -701,8 +710,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="161"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:161</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:117</a></div>
                         </td>
                     </tr>
 
@@ -738,8 +747,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="170"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:170</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:135</a></div>
                         </td>
                     </tr>
 
@@ -759,16 +768,16 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="removeFile"></a>
+                    <a name="removeDistroGroup"></a>
                     <span class="name">
-                        <span ><b>removeFile</b></span>
-                        <a href="#removeFile"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>removeDistroGroup</b></span>
+                        <a href="#removeDistroGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>removeFile()</code>
+<code>removeDistroGroup()</code>
                 </td>
             </tr>
 
@@ -776,7 +785,7 @@
                     <tr>
                         <td class="col-md-4">
                             <div class="io-line">Defined in <a href="" data-line="205"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:205</a></div>
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:205</a></div>
                         </td>
                     </tr>
 
@@ -796,24 +805,24 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="saveFile"></a>
+                    <a name="saveDistroGroup"></a>
                     <span class="name">
-                        <span ><b>saveFile</b></span>
-                        <a href="#saveFile"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>saveDistroGroup</b></span>
+                        <a href="#saveDistroGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>saveFile()</code>
+<code>saveDistroGroup()</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="314"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:314</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="322"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:322</a></div>
                         </td>
                     </tr>
 
@@ -849,8 +858,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="253"
-                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:253</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="254"
+                                    class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:254</a></div>
                         </td>
                     </tr>
 
@@ -899,7 +908,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="146" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:146</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:102</a></div>
                         </td>
                     </tr>
 
@@ -931,7 +940,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:57</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:59</a></div>
                         </td>
                     </tr>
 
@@ -963,7 +972,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:56</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:58</a></div>
                         </td>
                     </tr>
 
@@ -996,7 +1005,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:62</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:64</a></div>
                         </td>
                     </tr>
 
@@ -1028,7 +1037,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:59</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:61</a></div>
                         </td>
                     </tr>
 
@@ -1039,22 +1048,22 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="file"></a>
+                    <a name="distroGroup"></a>
                     <span class="name">
-                        <span ><b>file</b></span>
-                        <a href="#file"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>distroGroup</b></span>
+                        <a href="#distroGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="../interfaces/File.html" target="_self" >File</a></code>
+                        <i>Type : </i>        <code><a href="../interfaces/DistroGroup.html" target="_self" >DistroGroup</a></code>
 
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="145" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:145</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="101" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:101</a></div>
                         </td>
                     </tr>
 
@@ -1065,10 +1074,10 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="fileEditableInputData"></a>
+                    <a name="distroGroupEditableInputData"></a>
                     <span class="name">
-                        <span ><b>fileEditableInputData</b></span>
-                        <a href="#fileEditableInputData"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>distroGroupEditableInputData</b></span>
+                        <a href="#distroGroupEditableInputData"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
@@ -1083,81 +1092,35 @@
                         <i>Default value : </i><code>[
     ...cobblerItemEditableData,
     {
-      formControlName: &#x27;is_dir&#x27;,
-      inputType: CobblerInputChoices.CHECKBOX,
-      label: $localize&#x60;:@@file.edit.label.is_dir:Is Directory?&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.is_dir:When checked, this item represents a directory rather than a single file.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: false,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;action&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.action:Action&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.action:Action to perform on the file: &quot;create&quot; to create it, &quot;remove&quot; to delete it.&#x60;,
+      formControlName: &#x27;parent&#x27;,
+      inputType: CobblerInputChoices.ITEM_REFERENCE,
+      label: $localize&#x60;:@@distro-group.edit.label.parent:Parent&#x60;,
       disabled: true,
       readonly: false,
       defaultValue: &#x27;&#x27;,
       inherited: false,
+      options: [],
+      itemRoute: [&#x27;/items&#x27;, &#x27;distro-group&#x27;],
+      hint: $localize&#x60;:@@distro-group.edit.hint.parent:UID of the parent distro group.&#x60;,
     },
     {
-      formControlName: &#x27;group&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.group:Group&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.group:Unix group name or GID that owns the file.&#x60;,
+      formControlName: &#x27;members&#x27;,
+      inputType: CobblerInputChoices.MULTI_SELECT_STRICT_DROPDOWN,
+      label: $localize&#x60;:@@distro-group.edit.label.members:Members&#x60;,
       disabled: true,
       readonly: false,
-      defaultValue: &#x27;&#x27;,
+      defaultValue: [],
       inherited: false,
-    },
-    {
-      formControlName: &#x27;mode&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.mode:Mode&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.mode:Unix file permissions in octal notation, e.g. &quot;0644&quot; for a regular file.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;owner&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.owner:Owner&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.owner:Unix user name or UID that owns the file.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;path&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.path:Path&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.path:Absolute path where the file will be placed on the managed system.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;template&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.template:Template&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.template:Path to the template used to generate the file content.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
+      options: [],
+      itemRoute: [&#x27;/items&#x27;, &#x27;distro&#x27;],
+      hint: $localize&#x60;:@@distro-group.edit.hint.members:The distros that belong to this group.&#x60;,
     },
   ]</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:69</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:71</a></div>
                         </td>
                     </tr>
 
@@ -1168,10 +1131,10 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="fileFormGroup"></a>
+                    <a name="distroGroupFormGroup"></a>
                     <span class="name">
-                        <span ><b>fileFormGroup</b></span>
-                        <a href="#fileFormGroup"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>distroGroupFormGroup</b></span>
+                        <a href="#distroGroupFormGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
@@ -1188,7 +1151,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="148" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:148</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:104</a></div>
                         </td>
                     </tr>
 
@@ -1199,10 +1162,10 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="fileReadonlyFormGroup"></a>
+                    <a name="distroGroupReadonlyFormGroup"></a>
                     <span class="name">
-                        <span ><b>fileReadonlyFormGroup</b></span>
-                        <a href="#fileReadonlyFormGroup"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>distroGroupReadonlyFormGroup</b></span>
+                        <a href="#distroGroupReadonlyFormGroup"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
@@ -1219,7 +1182,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="147" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:147</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="103" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:103</a></div>
                         </td>
                     </tr>
 
@@ -1230,10 +1193,10 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="fileReadonlyInputData"></a>
+                    <a name="distroGroupReadonlyInputData"></a>
                     <span class="name">
-                        <span ><b>fileReadonlyInputData</b></span>
-                        <a href="#fileReadonlyInputData"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>distroGroupReadonlyInputData</b></span>
+                        <a href="#distroGroupReadonlyInputData"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
@@ -1250,7 +1213,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:68</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:70</a></div>
                         </td>
                     </tr>
 
@@ -1281,7 +1244,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:149</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:105</a></div>
                         </td>
                     </tr>
 
@@ -1307,7 +1270,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="144" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:144</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="100" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:100</a></div>
                         </td>
                     </tr>
 
@@ -1339,7 +1302,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:65</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:67</a></div>
                         </td>
                     </tr>
 
@@ -1371,7 +1334,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:54</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:56</a></div>
                         </td>
                     </tr>
 
@@ -1403,7 +1366,38 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:58</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saving"></a>
+                    <span class="name">
+                        <span ><b>saving</b></span>
+                        <a href="#saving"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:106</a></div>
                         </td>
                     </tr>
 
@@ -1435,7 +1429,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">projects/cobbler-frontend/src/app/items/file/edit/file-edit.component.ts:55</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">projects/cobbler-frontend/src/app/items/distro-group/edit/distro-group-edit.component.ts:57</a></div>
                         </td>
                     </tr>
 
@@ -1463,16 +1457,17 @@ import { MatInput } from &#x27;@angular/material/input&#x27;;
 import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
 import { MatTooltip } from &#x27;@angular/material/tooltip&#x27;;
 import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
-import { CobblerApiService, File } from &#x27;cobbler-api&#x27;;
-import { combineLatest, Observable, Subject } from &#x27;rxjs&#x27;;
-import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { CobblerApiService, DistroGroup } from &#x27;cobbler-api&#x27;;
+import { forkJoin, Subject } from &#x27;rxjs&#x27;;
+import { switchMap, takeUntil, finalize } from &#x27;rxjs/operators&#x27;;
 import { DialogBoxConfirmCancelEditComponent } from &#x27;../../../common/dialog-box-confirm-cancel-edit/dialog-box-confirm-cancel-edit.component&#x27;;
 import { DialogItemCopyComponent } from &#x27;../../../common/dialog-item-copy/dialog-item-copy.component&#x27;;
 import { UserService } from &#x27;../../../services/user.service&#x27;;
 import Utils, { CobblerInputChoices, CobblerInputData } from &#x27;../../../utils&#x27;;
 import { DialogBoxItemRenderedComponent } from &#x27;../../../common/dialog-box-item-rendered/dialog-box-item-rendered.component&#x27;;
 import { KeyValueEditorComponent } from &#x27;../../../common/key-value-editor/key-value-editor.component&#x27;;
-import { MultiSelectComponent } from &#x27;../../../common/multi-select/multi-select.component&#x27;;
+import { ItemReferenceComponent } from &#x27;../../../common/item-reference/item-reference.component&#x27;;
+import { MultiSelectStrictComponent } from &#x27;../../../common/multi-select-strict/multi-select-strict.component&#x27;;
 import {
   cobblerItemEditableData,
   cobblerItemReadonlyData,
@@ -1480,7 +1475,7 @@ import {
 import { HelpButtonComponent } from &#x27;../../../common/help-button/help-button.component&#x27;;
 
 @Component({
-  selector: &#x27;cobbler-file-edit&#x27;,
+  selector: &#x27;cobbler-distro-group-edit&#x27;,
   imports: [
     FormsModule,
     MatButton,
@@ -1494,13 +1489,14 @@ import { HelpButtonComponent } from &#x27;../../../common/help-button/help-butto
     MatTooltip,
     ReactiveFormsModule,
     KeyValueEditorComponent,
-    MultiSelectComponent,
+    MultiSelectStrictComponent,
+    ItemReferenceComponent,
     HelpButtonComponent,
   ],
-  templateUrl: &#x27;./file-edit.component.html&#x27;,
-  styleUrl: &#x27;./file-edit.component.scss&#x27;,
+  templateUrl: &#x27;./distro-group-edit.component.html&#x27;,
+  styleUrl: &#x27;./distro-group-edit.component.scss&#x27;,
 })
-export class FileEditComponent implements OnInit, OnDestroy {
+export class DistroGroupEditComponent implements OnInit, OnDestroy {
   private route &#x3D; inject(ActivatedRoute);
   private userService &#x3D; inject(UserService);
   private cobblerApiService &#x3D; inject(CobblerApiService);
@@ -1515,101 +1511,64 @@ export class FileEditComponent implements OnInit, OnDestroy {
   private ngUnsubscribe &#x3D; new Subject&lt;void&gt;();
 
   // Form data
-  fileReadonlyInputData &#x3D; cobblerItemReadonlyData;
-  fileEditableInputData: Array&lt;CobblerInputData&gt; &#x3D; [
+  distroGroupReadonlyInputData &#x3D; cobblerItemReadonlyData;
+  distroGroupEditableInputData: Array&lt;CobblerInputData&gt; &#x3D; [
     ...cobblerItemEditableData,
     {
-      formControlName: &#x27;is_dir&#x27;,
-      inputType: CobblerInputChoices.CHECKBOX,
-      label: $localize&#x60;:@@file.edit.label.is_dir:Is Directory?&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.is_dir:When checked, this item represents a directory rather than a single file.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: false,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;action&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.action:Action&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.action:Action to perform on the file: &quot;create&quot; to create it, &quot;remove&quot; to delete it.&#x60;,
+      formControlName: &#x27;parent&#x27;,
+      inputType: CobblerInputChoices.ITEM_REFERENCE,
+      label: $localize&#x60;:@@distro-group.edit.label.parent:Parent&#x60;,
       disabled: true,
       readonly: false,
       defaultValue: &#x27;&#x27;,
       inherited: false,
+      options: [],
+      itemRoute: [&#x27;/items&#x27;, &#x27;distro-group&#x27;],
+      hint: $localize&#x60;:@@distro-group.edit.hint.parent:UID of the parent distro group.&#x60;,
     },
     {
-      formControlName: &#x27;group&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.group:Group&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.group:Unix group name or GID that owns the file.&#x60;,
+      formControlName: &#x27;members&#x27;,
+      inputType: CobblerInputChoices.MULTI_SELECT_STRICT_DROPDOWN,
+      label: $localize&#x60;:@@distro-group.edit.label.members:Members&#x60;,
       disabled: true,
       readonly: false,
-      defaultValue: &#x27;&#x27;,
+      defaultValue: [],
       inherited: false,
-    },
-    {
-      formControlName: &#x27;mode&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.mode:Mode&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.mode:Unix file permissions in octal notation, e.g. &quot;0644&quot; for a regular file.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;owner&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.owner:Owner&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.owner:Unix user name or UID that owns the file.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;path&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.path:Path&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.path:Absolute path where the file will be placed on the managed system.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
-    },
-    {
-      formControlName: &#x27;template&#x27;,
-      inputType: CobblerInputChoices.TEXT,
-      label: $localize&#x60;:@@file.edit.label.template:Template&#x60;,
-      hint: $localize&#x60;:@@file.edit.hint.template:Path to the template used to generate the file content.&#x60;,
-      disabled: true,
-      readonly: false,
-      defaultValue: &#x27;&#x27;,
-      inherited: false,
+      options: [],
+      itemRoute: [&#x27;/items&#x27;, &#x27;distro&#x27;],
+      hint: $localize&#x60;:@@distro-group.edit.hint.members:The distros that belong to this group.&#x60;,
     },
   ];
 
   // Form
   name: string;
-  file: File;
+  distroGroup: DistroGroup;
   private readonly _formBuilder &#x3D; inject(FormBuilder);
-  fileReadonlyFormGroup &#x3D; this._formBuilder.group({});
-  fileFormGroup &#x3D; this._formBuilder.group({});
+  distroGroupReadonlyFormGroup &#x3D; this._formBuilder.group({});
+  distroGroupFormGroup &#x3D; this._formBuilder.group({});
   isEditMode: boolean &#x3D; false;
+  saving: boolean &#x3D; false;
 
   constructor() {
-    this.name &#x3D; this.route.snapshot.paramMap.get(&#x27;name&#x27;);
     Utils.fillupItemFormGroup(
-      this.fileReadonlyFormGroup,
-      this.fileFormGroup,
-      this.fileReadonlyInputData,
-      this.fileEditableInputData,
+      this.distroGroupReadonlyFormGroup,
+      this.distroGroupFormGroup,
+      this.distroGroupReadonlyInputData,
+      this.distroGroupEditableInputData,
     );
   }
 
   ngOnInit(): void {
-    this.refreshData();
+    // Copying navigates to the copy&#x27;s URL, which reuses this component: reload on every name change.
+    Utils.routeParamChanges(this.route, &#x27;name&#x27;)
+      .pipe(takeUntil(this.ngUnsubscribe))
+      .subscribe((name) &#x3D;&gt; {
+        this.name &#x3D; name;
+        this.isEditMode &#x3D; false;
+        this.distroGroupFormGroup.disable();
+        this.distroGroupFormGroup.markAsPristine();
+        this.refreshData();
+      });
   }
 
   ngOnDestroy(): void {
@@ -1619,27 +1578,62 @@ export class FileEditComponent implements OnInit, OnDestroy {
 
   refreshData(): void {
     this.cobblerApiService
-      .get_file(this.name, false, false, this.userService.token)
-      .pipe(takeUntil(this.ngUnsubscribe))
+      .get_distro_group_handle(this.name)
+      .pipe(
+        switchMap((uid) &#x3D;&gt;
+          forkJoin({
+            distroGroup: this.cobblerApiService.get_distro_group(
+              uid,
+              false,
+              false,
+              this.userService.token,
+            ),
+            distros: this.cobblerApiService.get_distros(),
+            distroGroups: this.cobblerApiService.get_distro_groups(),
+          }),
+        ),
+        takeUntil(this.ngUnsubscribe),
+      )
       .subscribe({
-        next: (value) &#x3D;&gt; {
-          this.file &#x3D; value;
-          this.fileReadonlyFormGroup.patchValue({
-            name: this.file.name,
-            uid: this.file.uid,
-            mtime: Utils.floatToDate(this.file.mtime).toString(),
-            ctime: Utils.floatToDate(this.file.ctime).toString(),
-            depth: this.file.depth,
-            is_subobject: this.file.is_subobject,
+        next: ({ distroGroup: value, distros, distroGroups }) &#x3D;&gt; {
+          this.distroGroup &#x3D; value;
+
+          // The members are stored as uids but need to be displayed as names.
+          const membersInput &#x3D; this.distroGroupEditableInputData.find(
+            (input) &#x3D;&gt; input.formControlName &#x3D;&#x3D;&#x3D; &#x27;members&#x27;,
+          );
+          if (membersInput) {
+            membersInput.options &#x3D; distros.map((distro) &#x3D;&gt; ({
+              value: distro.uid,
+              label: distro.name,
+            }));
+          }
+
+          const parentInput &#x3D; this.distroGroupEditableInputData.find(
+            (input) &#x3D;&gt; input.formControlName &#x3D;&#x3D;&#x3D; &#x27;parent&#x27;,
+          );
+          if (parentInput) {
+            // A group cannot be its own parent.
+            parentInput.options &#x3D; distroGroups
+              .filter((otherGroup) &#x3D;&gt; otherGroup.uid !&#x3D;&#x3D; value.uid)
+              .map((otherGroup) &#x3D;&gt; ({
+                value: otherGroup.uid,
+                label: otherGroup.name,
+              }));
+          }
+
+          this.distroGroupReadonlyFormGroup.patchValue({
+            name: this.distroGroup.name,
+            uid: this.distroGroup.uid,
+            mtime: Utils.floatToDate(this.distroGroup.mtime).toString(),
+            ctime: Utils.floatToDate(this.distroGroup.ctime).toString(),
+            depth: this.distroGroup.depth,
+            is_subobject: this.distroGroup.is_subobject,
           });
-          this.fileFormGroup.patchValue({
-            comment: this.file.comment,
-            action: this.file.action,
-            group: this.file.group,
-            mode: this.file.mode,
-            owner: this.file.owner,
-            path: this.file.path,
-            template: this.file.template,
+          this.distroGroupFormGroup.patchValue({
+            comment: this.distroGroup.comment,
+            parent: this.distroGroup.parent,
+            members: this.distroGroup.members,
           });
         },
         error: (error) &#x3D;&gt; {
@@ -1652,20 +1646,20 @@ export class FileEditComponent implements OnInit, OnDestroy {
       });
   }
 
-  removeFile(): void {
+  removeDistroGroup(): void {
     this.cobblerApiService
-      .remove_file(this.name, this.userService.token, false)
+      .remove_distro_group(this.distroGroup.uid, this.userService.token, false)
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
         next: (value) &#x3D;&gt; {
           if (value) {
-            this.router.navigate([&#x27;/items&#x27;, &#x27;file&#x27;]);
+            this.router.navigate([&#x27;/items&#x27;, &#x27;distro-group&#x27;]);
+          } else {
+            this._snackBar.open(
+              $localize&#x60;:@@error.delete-failed:Delete failed! Check server logs for more information.&#x60;,
+              $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+            );
           }
-          // HTML encode the error message since it originates from XML
-          this._snackBar.open(
-            $localize&#x60;:@@error.delete-failed:Delete failed! Check server logs for more information.&#x60;,
-            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-          );
         },
         error: (error) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML
@@ -1677,15 +1671,15 @@ export class FileEditComponent implements OnInit, OnDestroy {
       });
   }
 
-  editFile(): void {
+  editDistroGroup(): void {
     this.isEditMode &#x3D; true;
-    this.fileFormGroup.enable();
+    this.distroGroupFormGroup.enable();
   }
 
   cancelEdit(): void {
     const dialogRef &#x3D; this.dialog.open(DialogBoxConfirmCancelEditComponent, {
       data: {
-        name: this.file.name,
+        name: this.distroGroup.name,
       },
     });
 
@@ -1695,30 +1689,34 @@ export class FileEditComponent implements OnInit, OnDestroy {
         return;
       }
       this.isEditMode &#x3D; false;
-      this.fileFormGroup.disable();
+      this.distroGroupFormGroup.disable();
+      this.distroGroupFormGroup.markAsPristine();
       this.refreshData();
     });
   }
 
   showAsRendered(): void {
     this.cobblerApiService
-      .get_file_as_rendered(this.file.name, this.userService.token)
+      .get_distro_group_as_rendered(
+        this.distroGroup.uid,
+        this.userService.token,
+      )
       .subscribe((value) &#x3D;&gt; {
         this.dialog.open(DialogBoxItemRenderedComponent, {
           data: {
-            itemType: &#x27;File&#x27;,
-            uid: this.file.uid,
-            name: this.file.name,
+            itemType: &#x27;DistroGroup&#x27;,
+            uid: this.distroGroup.uid,
+            name: this.distroGroup.name,
             renderedData: value,
           },
         });
       });
   }
 
-  copyFile(uid: string, name: string): void {
+  copyDistroGroup(uid: string, name: string): void {
     const dialogRef &#x3D; this.dialog.open(DialogItemCopyComponent, {
       data: {
-        itemType: &#x27;File&#x27;,
+        itemType: &#x27;DistroGroup&#x27;,
         itemName: name,
         itemUid: uid,
       },
@@ -1726,20 +1724,24 @@ export class FileEditComponent implements OnInit, OnDestroy {
 
     dialogRef.afterClosed().subscribe((newItemName) &#x3D;&gt; {
       if (newItemName &#x3D;&#x3D;&#x3D; undefined) {
-        // Cancel means we don&#x27;t need to rename the file
+        // Cancel means we don&#x27;t need to rename the distro group
         return;
       }
       this.cobblerApiService
-        .get_file_handle(name, this.userService.token)
+        .get_distro_group_handle(name)
         .pipe(takeUntil(this.ngUnsubscribe))
         .subscribe({
-          next: (fileHandle) &#x3D;&gt; {
+          next: (distroGroupHandle) &#x3D;&gt; {
             this.cobblerApiService
-              .copy_file(fileHandle, newItemName, this.userService.token)
+              .copy_distro_group(
+                distroGroupHandle,
+                newItemName,
+                this.userService.token,
+              )
               .pipe(takeUntil(this.ngUnsubscribe))
               .subscribe({
                 next: () &#x3D;&gt; {
-                  this.router.navigate([&#x27;/items&#x27;, &#x27;file&#x27;, newItemName]);
+                  this.router.navigate([&#x27;/items&#x27;, &#x27;distro-group&#x27;, newItemName]);
                 },
                 error: (error) &#x3D;&gt; {
                   // HTML encode the error message since it originates from XML
@@ -1761,52 +1763,48 @@ export class FileEditComponent implements OnInit, OnDestroy {
     });
   }
 
-  saveFile(): void {
-    let dirtyValues &#x3D; Utils.deduplicateDirtyValues(
-      this.fileFormGroup,
-      Utils.getDirtyValues(this.fileFormGroup),
+  saveDistroGroup(): void {
+    if (this.saving) {
+      // A save is already in flight; a second modify/save sequence would race it on the server.
+      return;
+    }
+    this.saving &#x3D; true;
+    const dirtyValues &#x3D; Utils.deduplicateDirtyValues(
+      this.distroGroupFormGroup,
+      Utils.getDirtyValues(this.distroGroupFormGroup),
     );
     this.cobblerApiService
-      .get_file_handle(this.name, this.userService.token)
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe({
-        next: (fileHandle) &#x3D;&gt; {
-          let modifyObservables: Observable&lt;boolean&gt;[] &#x3D; [];
-          dirtyValues.forEach((value, key) &#x3D;&gt; {
-            modifyObservables.push(
-              this.cobblerApiService.modify_file(
-                fileHandle,
-                key,
-                value,
+      .get_distro_group_handle(this.name)
+      .pipe(
+        switchMap((distroGroupHandle) &#x3D;&gt;
+          Utils.modifySequentially(dirtyValues, (attribute, value) &#x3D;&gt;
+            this.cobblerApiService.modify_distro_group(
+              distroGroupHandle,
+              [attribute],
+              value,
+              this.userService.token,
+            ),
+          ).pipe(
+            switchMap(() &#x3D;&gt;
+              this.cobblerApiService.save_distro_group(
+                distroGroupHandle,
+                true,
+                true,
+                &#x27;bypass&#x27;,
                 this.userService.token,
               ),
-            );
-          });
-          combineLatest(modifyObservables).subscribe({
-            next: () &#x3D;&gt; {
-              this.cobblerApiService
-                .save_file(fileHandle, this.userService.token)
-                .subscribe({
-                  next: () &#x3D;&gt; {
-                    this.isEditMode &#x3D; false;
-                    this.fileFormGroup.disable();
-                    this.refreshData();
-                  },
-                  error: (error) &#x3D;&gt; {
-                    this._snackBar.open(
-                      Utils.toHTML(error.message),
-                      $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                    );
-                  },
-                });
-            },
-            error: (error) &#x3D;&gt; {
-              this._snackBar.open(
-                Utils.toHTML(error.message),
-                $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-              );
-            },
-          });
+            ),
+          ),
+        ),
+        finalize(() &#x3D;&gt; (this.saving &#x3D; false)),
+        takeUntil(this.ngUnsubscribe),
+      )
+      .subscribe({
+        next: () &#x3D;&gt; {
+          this.isEditMode &#x3D; false;
+          this.distroGroupFormGroup.disable();
+          this.distroGroupFormGroup.markAsPristine();
+          this.refreshData();
         },
         error: (error) &#x3D;&gt; {
           this._snackBar.open(
@@ -1841,7 +1839,9 @@ export class FileEditComponent implements OnInit, OnDestroy {
       &lt;button
         mat-icon-button
         [disabled]&#x3D;&quot;isEditMode&quot;
-        (click)&#x3D;&quot;this.copyFile(this.file.uid, this.file.name)&quot;
+        (click)&#x3D;&quot;
+          this.copyDistroGroup(this.distroGroup.uid, this.distroGroup.name)
+        &quot;
         matTooltip&#x3D;&quot;Copy&quot;
         i18n-matTooltip&#x3D;&quot;@@button.copy.tooltip&quot;
       &gt;
@@ -1864,7 +1864,7 @@ export class FileEditComponent implements OnInit, OnDestroy {
         mat-icon-button
         data-testid&#x3D;&quot;item-edit-toggle&quot;
         [disabled]&#x3D;&quot;isEditMode&quot;
-        (click)&#x3D;&quot;this.editFile()&quot;
+        (click)&#x3D;&quot;this.editDistroGroup()&quot;
         matTooltip&#x3D;&quot;Edit&quot;
         i18n-matTooltip&#x3D;&quot;@@button.edit.tooltip&quot;
       &gt;
@@ -1875,7 +1875,7 @@ export class FileEditComponent implements OnInit, OnDestroy {
       &lt;button
         mat-icon-button
         [disabled]&#x3D;&quot;isEditMode&quot;
-        (click)&#x3D;&quot;this.removeFile()&quot;
+        (click)&#x3D;&quot;this.removeDistroGroup()&quot;
         matTooltip&#x3D;&quot;Delete&quot;
         i18n-matTooltip&#x3D;&quot;@@button.delete.tooltip&quot;
       &gt;
@@ -1897,8 +1897,8 @@ export class FileEditComponent implements OnInit, OnDestroy {
   &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;form class&#x3D;&quot;form-replicate&quot; [formGroup]&#x3D;&quot;fileReadonlyFormGroup&quot;&gt;
-  @for (input of fileReadonlyInputData; track input) {
+&lt;form class&#x3D;&quot;form-replicate&quot; [formGroup]&#x3D;&quot;distroGroupReadonlyFormGroup&quot;&gt;
+  @for (input of distroGroupReadonlyInputData; track input) {
     @switch (input.inputType) {
       @case (CobblerInputChoices.TEXT) {
         &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
@@ -1936,8 +1936,8 @@ export class FileEditComponent implements OnInit, OnDestroy {
   }
 &lt;/form&gt;
 
-&lt;form class&#x3D;&quot;form-replicate&quot; [formGroup]&#x3D;&quot;fileFormGroup&quot;&gt;
-  @for (input of fileEditableInputData; track input) {
+&lt;form class&#x3D;&quot;form-replicate&quot; [formGroup]&#x3D;&quot;distroGroupFormGroup&quot;&gt;
+  @for (input of distroGroupEditableInputData; track input) {
     @switch (input.inputType) {
       @case (CobblerInputChoices.TEXT) {
         &lt;mat-form-field class&#x3D;&quot;form-field-full-width&quot;&gt;
@@ -1982,19 +1982,30 @@ export class FileEditComponent implements OnInit, OnDestroy {
           }
         &lt;/div&gt;
       }
-      @case (CobblerInputChoices.MULTI_SELECT) {
+      @case (CobblerInputChoices.ITEM_REFERENCE) {
         &lt;ng-container class&#x3D;&quot;form-field-full-width&quot;&gt;
-          &lt;cobbler-multi-select
+          &lt;cobbler-item-reference
             label&#x3D;&quot;{{ input.label }}&quot;
             formControlName&#x3D;&quot;{{ input.formControlName }}&quot;
-          &gt;&lt;/cobbler-multi-select&gt;
-          @if (input.hint) {
-            &lt;cobbler-help-button [hint]&#x3D;&quot;input.hint&quot; /&gt;
-          }
+            [options]&#x3D;&quot;input.options&quot;
+            [itemRoute]&#x3D;&quot;input.itemRoute&quot;
+            [hint]&#x3D;&quot;input.hint&quot;
+          &gt;&lt;/cobbler-item-reference&gt;
+        &lt;/ng-container&gt;
+      }
+      @case (CobblerInputChoices.MULTI_SELECT_STRICT_DROPDOWN) {
+        &lt;ng-container class&#x3D;&quot;form-field-full-width&quot;&gt;
+          &lt;cobbler-multi-select-strict
+            label&#x3D;&quot;{{ input.label }}&quot;
+            formControlName&#x3D;&quot;{{ input.formControlName }}&quot;
+            [options]&#x3D;&quot;input.options&quot;
+            [itemRoute]&#x3D;&quot;input.itemRoute&quot;
+            [hint]&#x3D;&quot;input.hint&quot;
+          &gt;&lt;/cobbler-multi-select-strict&gt;
           @if (input.inherited) {
             &lt;mat-checkbox
               formControlName&#x3D;&quot;{{ input.formControlName }}_inherited&quot;
-              i18n
+              i18n&#x3D;&quot;@@edit.inherited-checkbox&quot;
               &gt;Inherited&lt;/mat-checkbox
             &gt;
           }
@@ -2010,7 +2021,7 @@ export class FileEditComponent implements OnInit, OnDestroy {
           @if (input.inherited) {
             &lt;mat-checkbox
               formControlName&#x3D;&quot;{{ input.formControlName }}_inherited&quot;
-              i18n
+              i18n&#x3D;&quot;@@edit.inherited-checkbox&quot;
               &gt;Inherited&lt;/mat-checkbox
             &gt;
           }
@@ -2023,10 +2034,11 @@ export class FileEditComponent implements OnInit, OnDestroy {
       &lt;button
         mat-button
         data-testid&#x3D;&quot;item-save-button&quot;
-        (click)&#x3D;&quot;saveFile()&quot;
-        i18n&#x3D;&quot;@@file.edit.button.save&quot;
+        [disabled]&#x3D;&quot;saving&quot;
+        (click)&#x3D;&quot;saveDistroGroup()&quot;
+        i18n&#x3D;&quot;@@distro-group.edit.button.save&quot;
       &gt;
-        Save File
+        Save Distro Group
       &lt;/button&gt;
     &lt;/div&gt;
   }
@@ -2036,7 +2048,7 @@ export class FileEditComponent implements OnInit, OnDestroy {
 
     <div class="tab-pane fade " id="styleData">
                 <p class="comment">
-                    <code>./file-edit.component.scss</code>
+                    <code>./distro-group-edit.component.scss</code>
                 </p>
                 <pre class="line-numbers"><code class="language-scss">.title-table {
   display: table;
@@ -2095,10 +2107,10 @@ export class FileEditComponent implements OnInit, OnDestroy {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="title-table">  <div class="title-row">    <h1 class="title title-cell-text" i18n="@@item.header.name">      Name: {{ name }}    </h1>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.refreshData()"        matTooltip="Refresh data"        i18n-matTooltip="@@button.refresh.tooltip"      >        <mat-icon>refresh</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.copyFile(this.file.uid, this.file.name)"        matTooltip="Copy"        i18n-matTooltip="@@button.copy.tooltip"      >        <mat-icon>content_copy</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.showAsRendered()"        matTooltip="Show rendered data"        i18n-matTooltip="@@button.show-rendered.tooltip"      >        <mat-icon>info</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        data-testid="item-edit-toggle"        [disabled]="isEditMode"        (click)="this.editFile()"        matTooltip="Edit"        i18n-matTooltip="@@button.edit.tooltip"      >        <mat-icon>edit</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.removeFile()"        matTooltip="Delete"        i18n-matTooltip="@@button.delete.tooltip"      >        <mat-icon>delete</mat-icon>      </button>    </span>    @if (isEditMode) {      <span class="title-cell-button">        <button          mat-icon-button          (click)="this.cancelEdit()"          matTooltip="Cancel edit"          i18n-matTooltip="@@button.cancel-edit.tooltip"        >          <mat-icon>cancel</mat-icon>        </button>      </span>    }  </div></div><form class="form-replicate" [formGroup]="fileReadonlyFormGroup">  @for (input of fileReadonlyInputData; track input) {    @switch (input.inputType) {      @case (CobblerInputChoices.TEXT) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />        </mat-form-field>      }      @case (CobblerInputChoices.NUMBER) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />        </mat-form-field>      }      @case (CobblerInputChoices.CHECKBOX) {        <mat-checkbox          class="form-field-full-width"          formControlName="{{ input.formControlName }}"          [disableRipple]="true"          (click)="$event.preventDefault()"        >          {{ input.label }}        </mat-checkbox>      }    }  }</form><form class="form-replicate" [formGroup]="fileFormGroup">  @for (input of fileEditableInputData; track input) {    @switch (input.inputType) {      @case (CobblerInputChoices.TEXT) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />          @if (input.hint) {            <cobbler-help-button matSuffix [hint]="input.hint" />          }        </mat-form-field>      }      @case (CobblerInputChoices.NUMBER) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />          @if (input.hint) {            <cobbler-help-button matSuffix [hint]="input.hint" />          }        </mat-form-field>      }      @case (CobblerInputChoices.CHECKBOX) {        <div class="cobbler-field-row">          <mat-checkbox            class="form-field-full-width"            formControlName="{{ input.formControlName }}"            [disableRipple]="true"            (click)="$event.preventDefault()"          >            {{ input.label }}          </mat-checkbox>          @if (input.hint) {            <cobbler-help-button [hint]="input.hint" />          }        </div>      }      @case (CobblerInputChoices.MULTI_SELECT) {        <ng-container class="form-field-full-width">          <cobbler-multi-select            label="{{ input.label }}"            formControlName="{{ input.formControlName }}"          ></cobbler-multi-select>          @if (input.hint) {            <cobbler-help-button [hint]="input.hint" />          }          @if (input.inherited) {            <mat-checkbox              formControlName="{{ input.formControlName }}_inherited"              i18n              >Inherited</mat-checkbox            >          }        </ng-container>      }      @case (CobblerInputChoices.KEY_VALUE) {        <ng-container class="form-field-full-width">          <cobbler-key-value-editor            label="{{ input.label }}"            formControlName="{{ input.formControlName }}"            [hint]="input.hint"          ></cobbler-key-value-editor>          @if (input.inherited) {            <mat-checkbox              formControlName="{{ input.formControlName }}_inherited"              i18n              >Inherited</mat-checkbox            >          }        </ng-container>      }    }  }  @if (isEditMode) {    <div>      <button        mat-button        data-testid="item-save-button"        (click)="saveFile()"        i18n="@@file.edit.button.save"      >        Save File      </button>    </div>  }</form></div>'
-    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxSelectComponent', 'selector': 'cobbler-dialog-box-select'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'FileCreateComponent', 'selector': 'cobbler-file-create'},{'name': 'FileEditComponent', 'selector': 'cobbler-file-edit'},{'name': 'FileOverviewComponent', 'selector': 'cobbler-file-overview'},{'name': 'FileShellComponent', 'selector': 'cobbler-file-shell'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManagementClassCreateComponent', 'selector': 'cobbler-management-class-create'},{'name': 'ManagementClassEditComponent', 'selector': 'cobbler-management-class-edit'},{'name': 'ManagementClassOverviewComponent', 'selector': 'cobbler-management-class-overview'},{'name': 'ManagementClassShellComponent', 'selector': 'cobbler-management-class-shell'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PackageCreateComponent', 'selector': 'cobbler-package-create'},{'name': 'PackageEditComponent', 'selector': 'cobbler-package-edit'},{'name': 'PackageOverviewComponent', 'selector': 'cobbler-package-overview'},{'name': 'PackageShellComponent', 'selector': 'cobbler-package-shell'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'SnippetCreateComponent', 'selector': 'cobbler-snippet-create'},{'name': 'SnippetEditComponent', 'selector': 'cobbler-snippet-edit'},{'name': 'SnippetOverviewComponent', 'selector': 'cobbler-snippet-overview'},{'name': 'SnippetShellComponent', 'selector': 'cobbler-snippet-shell'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
+        var COMPONENT_TEMPLATE = '<div><div class="title-table">  <div class="title-row">    <h1 class="title title-cell-text" i18n="@@item.header.name">      Name: {{ name }}    </h1>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.refreshData()"        matTooltip="Refresh data"        i18n-matTooltip="@@button.refresh.tooltip"      >        <mat-icon>refresh</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="          this.copyDistroGroup(this.distroGroup.uid, this.distroGroup.name)        "        matTooltip="Copy"        i18n-matTooltip="@@button.copy.tooltip"      >        <mat-icon>content_copy</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.showAsRendered()"        matTooltip="Show rendered data"        i18n-matTooltip="@@button.show-rendered.tooltip"      >        <mat-icon>info</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        data-testid="item-edit-toggle"        [disabled]="isEditMode"        (click)="this.editDistroGroup()"        matTooltip="Edit"        i18n-matTooltip="@@button.edit.tooltip"      >        <mat-icon>edit</mat-icon>      </button>    </span>    <span class="title-cell-button">      <button        mat-icon-button        [disabled]="isEditMode"        (click)="this.removeDistroGroup()"        matTooltip="Delete"        i18n-matTooltip="@@button.delete.tooltip"      >        <mat-icon>delete</mat-icon>      </button>    </span>    @if (isEditMode) {      <span class="title-cell-button">        <button          mat-icon-button          (click)="this.cancelEdit()"          matTooltip="Cancel edit"          i18n-matTooltip="@@button.cancel-edit.tooltip"        >          <mat-icon>cancel</mat-icon>        </button>      </span>    }  </div></div><form class="form-replicate" [formGroup]="distroGroupReadonlyFormGroup">  @for (input of distroGroupReadonlyInputData; track input) {    @switch (input.inputType) {      @case (CobblerInputChoices.TEXT) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />        </mat-form-field>      }      @case (CobblerInputChoices.NUMBER) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />        </mat-form-field>      }      @case (CobblerInputChoices.CHECKBOX) {        <mat-checkbox          class="form-field-full-width"          formControlName="{{ input.formControlName }}"          [disableRipple]="true"          (click)="$event.preventDefault()"        >          {{ input.label }}        </mat-checkbox>      }    }  }</form><form class="form-replicate" [formGroup]="distroGroupFormGroup">  @for (input of distroGroupEditableInputData; track input) {    @switch (input.inputType) {      @case (CobblerInputChoices.TEXT) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />          @if (input.hint) {            <cobbler-help-button matSuffix [hint]="input.hint" />          }        </mat-form-field>      }      @case (CobblerInputChoices.NUMBER) {        <mat-form-field class="form-field-full-width">          <mat-label>{{ input.label }}</mat-label>          <input            matInput            type="{{ input.inputType }}"            formControlName="{{ input.formControlName }}"            readonly="{{ input.readonly }}"          />          @if (input.hint) {            <cobbler-help-button matSuffix [hint]="input.hint" />          }        </mat-form-field>      }      @case (CobblerInputChoices.CHECKBOX) {        <div class="cobbler-field-row">          <mat-checkbox            class="form-field-full-width"            formControlName="{{ input.formControlName }}"            [disableRipple]="true"            (click)="$event.preventDefault()"          >            {{ input.label }}          </mat-checkbox>          @if (input.hint) {            <cobbler-help-button [hint]="input.hint" />          }        </div>      }      @case (CobblerInputChoices.ITEM_REFERENCE) {        <ng-container class="form-field-full-width">          <cobbler-item-reference            label="{{ input.label }}"            formControlName="{{ input.formControlName }}"            [options]="input.options"            [itemRoute]="input.itemRoute"            [hint]="input.hint"          ></cobbler-item-reference>        </ng-container>      }      @case (CobblerInputChoices.MULTI_SELECT_STRICT_DROPDOWN) {        <ng-container class="form-field-full-width">          <cobbler-multi-select-strict            label="{{ input.label }}"            formControlName="{{ input.formControlName }}"            [options]="input.options"            [itemRoute]="input.itemRoute"            [hint]="input.hint"          ></cobbler-multi-select-strict>          @if (input.inherited) {            <mat-checkbox              formControlName="{{ input.formControlName }}_inherited"              i18n="@@edit.inherited-checkbox"              >Inherited</mat-checkbox            >          }        </ng-container>      }      @case (CobblerInputChoices.KEY_VALUE) {        <ng-container class="form-field-full-width">          <cobbler-key-value-editor            label="{{ input.label }}"            formControlName="{{ input.formControlName }}"            [hint]="input.hint"          ></cobbler-key-value-editor>          @if (input.inherited) {            <mat-checkbox              formControlName="{{ input.formControlName }}_inherited"              i18n="@@edit.inherited-checkbox"              >Inherited</mat-checkbox            >          }        </ng-container>      }    }  }  @if (isEditMode) {    <div>      <button        mat-button        data-testid="item-save-button"        [disabled]="saving"        (click)="saveDistroGroup()"        i18n="@@distro-group.edit.button.save"      >        Save Distro Group      </button>    </div>  }</form></div>'
+    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'cobbler-root'},{'name': 'AppEventsComponent', 'selector': 'cobbler-app-events'},{'name': 'AppManageComponent', 'selector': 'cobbler-app-manage'},{'name': 'BuildISOComponent', 'selector': 'cobbler-build-iso'},{'name': 'CheckSysComponent', 'selector': 'cobbler-check-sys'},{'name': 'DialogBoxConfirmCancelEditComponent', 'selector': 'cobbler-dialog-box-confirm-cancel-edit'},{'name': 'DialogBoxConfirmLogoutComponent', 'selector': 'cobbler-dialog-box-confirm-logout'},{'name': 'DialogBoxItemRenderedComponent', 'selector': 'cobbler-dialog-box-item-rendered'},{'name': 'DialogBoxTextConfirmComponent', 'selector': 'cobbler-dialog-box-text-confirm'},{'name': 'DialogItemCopyComponent', 'selector': 'cobbler-dialog-item-copy'},{'name': 'DialogItemRenameComponent', 'selector': 'cobbler-dialog-item-rename'},{'name': 'DialogKeyValueInputComponent', 'selector': 'cobbler-dialog-key-value-input'},{'name': 'DialogTextInputComponent', 'selector': 'cobbler-dialog-text-input'},{'name': 'DistroCreateComponent', 'selector': 'cobbler-distro-create'},{'name': 'DistroEditComponent', 'selector': 'cobbler-distro-edit'},{'name': 'DistroGroupCreateComponent', 'selector': 'cobbler-distro-group-create'},{'name': 'DistroGroupEditComponent', 'selector': 'cobbler-distro-group-edit'},{'name': 'DistroGroupOverviewComponent', 'selector': 'cobbler-distro-group-overview'},{'name': 'DistroGroupShellComponent', 'selector': 'cobbler-distro-group-shell'},{'name': 'DistroShellComponent', 'selector': 'cobbler-distro-shell'},{'name': 'DistrosOverviewComponent', 'selector': 'cobbler-distro-overview'},{'name': 'HardlinkComponent', 'selector': 'cobbler-hardlink'},{'name': 'HelpButtonComponent', 'selector': 'cobbler-help-button'},{'name': 'ImageCreateComponent', 'selector': 'cobbler-image-create'},{'name': 'ImageEditComponent', 'selector': 'cobbler-image-edit'},{'name': 'ImageOverviewComponent', 'selector': 'cobbler-image-overview'},{'name': 'ImageShellComponent', 'selector': 'cobbler-image-shell'},{'name': 'ImportDVDComponent', 'selector': 'cobbler-import-dvd'},{'name': 'ItemReferenceComponent', 'selector': 'cobbler-item-reference'},{'name': 'KeyValueEditorComponent', 'selector': 'cobbler-key-value-editor'},{'name': 'LogInFormComponent', 'selector': 'cobbler-login'},{'name': 'ManageMenuComponent', 'selector': 'cobbler-manage-menu'},{'name': 'MenuCreateComponent', 'selector': 'cobbler-menu-create'},{'name': 'MenuEditComponent', 'selector': 'cobbler-menu-edit'},{'name': 'MenuOverviewComponent', 'selector': 'cobbler-menu-overview'},{'name': 'MenuShellComponent', 'selector': 'cobbler-menu-shell'},{'name': 'MkloadersComponent', 'selector': 'cobbler-mkloaders'},{'name': 'MultiSelectComponent', 'selector': 'cobbler-multi-select'},{'name': 'MultiSelectStrictComponent', 'selector': 'cobbler-multi-select-strict'},{'name': 'NavbarComponent', 'selector': 'cobbler-navbar'},{'name': 'NetworkInterfaceCreateComponent', 'selector': 'cobbler-network-interface-create'},{'name': 'NetworkInterfaceEditComponent', 'selector': 'cobbler-network-interface-edit'},{'name': 'NetworkInterfaceOverviewComponent', 'selector': 'cobbler-network-interface-overview'},{'name': 'NetworkInterfaceShellComponent', 'selector': 'cobbler-network-interface-shell'},{'name': 'NotFoundComponent', 'selector': 'cobbler-not-found'},{'name': 'OptionGroupComponent', 'selector': 'cobbler-option-group'},{'name': 'PreferencesComponent', 'selector': 'cobbler-preferences'},{'name': 'ProfileCreateComponent', 'selector': 'cobbler-profile-create'},{'name': 'ProfileEditComponent', 'selector': 'cobbler-profile-edit'},{'name': 'ProfileGroupCreateComponent', 'selector': 'cobbler-profile-group-create'},{'name': 'ProfileGroupEditComponent', 'selector': 'cobbler-profile-group-edit'},{'name': 'ProfileGroupOverviewComponent', 'selector': 'cobbler-profile-group-overview'},{'name': 'ProfileGroupShellComponent', 'selector': 'cobbler-profile-group-shell'},{'name': 'ProfileOverviewComponent', 'selector': 'cobbler-profile-overview'},{'name': 'ProfileShellComponent', 'selector': 'cobbler-profile-shell-overview'},{'name': 'ProfileShellEditComponent', 'selector': 'cobbler-profile-shell-edit'},{'name': 'ReplicateComponent', 'selector': 'cobbler-replicate'},{'name': 'RepositoryCreateComponent', 'selector': 'cobbler-repository-create'},{'name': 'RepositoryEditComponent', 'selector': 'cobbler-repository-edit'},{'name': 'RepositoryOverviewComponent', 'selector': 'cobbler-repository-overview'},{'name': 'RepositoryShellComponent', 'selector': 'cobbler-repository-shell'},{'name': 'RepoSyncComponent', 'selector': 'cobbler-repo-sync'},{'name': 'SettingsViewComponent', 'selector': 'cobbler-settings-view'},{'name': 'SignaturesComponent', 'selector': 'cobbler-signatures'},{'name': 'StatusComponent', 'selector': 'cobbler-status'},{'name': 'SyncComponent', 'selector': 'cobbler-sync'},{'name': 'SystemCreateComponent', 'selector': 'cobbler-system-create'},{'name': 'SystemEditComponent', 'selector': 'cobbler-system-edit'},{'name': 'SystemGroupCreateComponent', 'selector': 'cobbler-system-group-create'},{'name': 'SystemGroupEditComponent', 'selector': 'cobbler-system-group-edit'},{'name': 'SystemGroupOverviewComponent', 'selector': 'cobbler-system-group-overview'},{'name': 'SystemGroupShellComponent', 'selector': 'cobbler-system-group-shell'},{'name': 'SystemOverviewComponent', 'selector': 'cobbler-system-overview'},{'name': 'SystemShellComponent', 'selector': 'cobbler-systems'},{'name': 'SystemShellEditComponent', 'selector': 'cobbler-system-shell-edit'},{'name': 'TemplateCreateComponent', 'selector': 'cobbler-template-create'},{'name': 'TemplateEditComponent', 'selector': 'cobbler-template-edit'},{'name': 'TemplateOverviewComponent', 'selector': 'cobbler-template-overview'},{'name': 'TemplateShellComponent', 'selector': 'cobbler-template-shell'},{'name': 'TextAutocompleteComponent', 'selector': 'cobbler-text-autocomplete'},{'name': 'UnauthorizedComponent', 'selector': 'cobbler-unauthorized'},{'name': 'ValidateAutoinstallsComponent', 'selector': 'cobbler-validate-autoinstalls'},{'name': 'ViewableTreeComponent', 'selector': 'cobbler-viewable-tree'},{'name': 'ViewAutoinstallComponent', 'selector': 'cobbler-view-autoinstall'}];
     var DIRECTIVES = [];
-    var ACTUAL_COMPONENT = {'name': 'FileEditComponent'};
+    var ACTUAL_COMPONENT = {'name': 'DistroGroupEditComponent'};
 </script>
 <script src="../js/tree.js"></script>
 
@@ -2144,7 +2156,7 @@ export class FileEditComponent implements OnInit, OnDestroy {
        <script>
             var COMPODOC_CURRENT_PAGE_DEPTH = 1;
             var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
-            var COMPODOC_CURRENT_PAGE_URL = 'FileEditComponent.html';
+            var COMPODOC_CURRENT_PAGE_URL = 'DistroGroupEditComponent.html';
             var MAX_SEARCH_RESULTS = 15;
        </script>
 

@@ -286,8 +286,8 @@ export interface AncestorRecord {
 /**
  * Creates the full prerequisite chain for &#x60;config&#x60; via direct XML-RPC calls (root-first, e.g.
  * Distro before Profile before System), bypassing the UI entirely. Returns the created chain
- * (for cleanup, in creation order) and the immediate parent&#x27;s name (to feed the UI create-dialog
- * of the type actually under test).
+ * (for cleanup, in creation order) and the immediate parent&#x27;s uid and name (the uid feeds XML-RPC
+ * creates, the name is what the UI create dialog&#x27;s parent mat-select shows as option label).
  */
 export async function createAncestorChain(
   backend: CobblerXmlRpcClient,
@@ -295,6 +295,7 @@ export async function createAncestorChain(
   workerIndex: number,
 ): Promise&lt;{
   chain: AncestorRecord[];
+  immediateParentUid: string | undefined;
   immediateParentName: string | undefined;
 }&gt; {
   const ancestorConfigs: ItemConfig[] &#x3D; [];
@@ -306,17 +307,23 @@ export async function createAncestorChain(
   }
 
   const chain: AncestorRecord[] &#x3D; [];
+  let parentUid: string | undefined;
   let parentName: string | undefined;
   for (const ancestor of ancestorConfigs) {
     const name &#x3D; e2eName(workerIndex, ancestor.type);
-    await backend.createItem(
+    const uid &#x3D; await backend.createItem(
       ancestor.xmlrpcType,
-      ancestor.createFields({ name, parentName }),
+      ancestor.createFields({ name, parentUid }),
     );
     chain.push({ xmlrpcType: ancestor.xmlrpcType, name });
+    parentUid &#x3D; uid;
     parentName &#x3D; name;
   }
-  return { chain, immediateParentName: parentName };
+  return {
+    chain,
+    immediateParentUid: parentUid,
+    immediateParentName: parentName,
+  };
 }
 
 /** Best-effort teardown of a chain created by &#x60;createAncestorChain&#x60;, nearest-first. */

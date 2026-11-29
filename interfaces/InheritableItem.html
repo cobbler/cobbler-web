@@ -1,0 +1,982 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>Cobbler Frontend Docs</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">Cobbler Frontend Docs</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  InheritableItem</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>projects/cobbler-api/src/lib/custom-types/items.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Mirrors <code>cobbler.items.abstract.inheritable_item.InheritableItem</code>.</p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../interfaces/BaseItem.html" target="_self" >BaseItem</a></code>
+            </p>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../interfaces/BootableItem.html" target="_self" >BootableItem</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../interfaces/GroupItem.html" target="_self" >GroupItem</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../interfaces/BaseItem.html" target="_self" >BaseItem</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#children" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">children</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#depth" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">depth</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#is_subobject" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">is_subobject</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#parent" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">parent</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#comment" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">comment</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#ctime" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">ctime</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#mtime" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">mtime</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#name" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">name</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#owners" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">owners</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#uid" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">uid</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="children"></a>
+                                <span class="name "><b>children</b>
+                                    <a href="#children">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>children:     <code>Array&lt;string&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Array&lt;string&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:47</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="depth"></a>
+                                <span class="name "><b>depth</b>
+                                    <a href="#depth">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>depth:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:44</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="is_subobject"></a>
+                                <span class="name "><b>is_subobject</b>
+                                    <a href="#is_subobject">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>is_subobject:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:46</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="parent"></a>
+                                <span class="name "><b>parent</b>
+                                    <a href="#parent">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>parent:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:45</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="comment"></a>
+                                <span class="name "><b>comment</b>
+                                    <a href="#comment">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>comment:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:36</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="ctime"></a>
+                                <span class="name "><b>ctime</b>
+                                    <a href="#ctime">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>ctime:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:32</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="mtime"></a>
+                                <span class="name "><b>mtime</b>
+                                    <a href="#mtime">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>mtime:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:33</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="name"></a>
+                                <span class="name "><b>name</b>
+                                    <a href="#name">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>name:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:35</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="owners"></a>
+                                <span class="name "><b>owners</b>
+                                    <a href="#owners">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>owners:     <code>Array&lt;string&gt; | string</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Array&lt;string&gt; | string</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:37</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="uid"></a>
+                                <span class="name "><b>uid</b>
+                                    <a href="#uid">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>uid:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">projects/cobbler-api/src/lib/custom-types/items.ts:34</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  BaudRates,
+  Bootloader,
+  ImageTypes,
+  MirrorType,
+  NetworkInterfaceType,
+  RepoArchs,
+  RepoBreeds,
+  Value,
+} from &#x27;./enums&#x27;;
+import {
+  AptOption,
+  DnsInterfaceOption,
+  DnsOption,
+  Ipv4Option,
+  Ipv6Option,
+  PowerOption,
+  TftpOption,
+  UriOption,
+  VirtOption,
+} from &#x27;./options&#x27;;
+import { KernelOptionsDict } from &#x27;./types&#x27;;
+
+/**
+ * Mirrors &#x60;&#x60;cobbler.items.abstract.base_item.BaseItem&#x60;&#x60;.
+ *
+ * Note: the Python attributes &#x60;&#x60;_inmemory&#x60;&#x60;, &#x60;&#x60;_in_transaction&#x60;&#x60;, &#x60;&#x60;_cache&#x60;&#x60;, &#x60;&#x60;_has_initialized&#x60;&#x60; and
+ * &#x60;&#x60;_supported_boot_loaders&#x60;&#x60; are explicitly excluded from &#x60;&#x60;to_dict()&#x60;&#x60; by &#x60;&#x60;BaseItem._is_dict_key()&#x60;&#x60;, so they never
+ * appear on the wire and are therefore not modelled here.
+ */
+export interface BaseItem {
+  ctime: number;
+  mtime: number;
+  uid: string;
+  name: string;
+  comment: string;
+  owners: Array&lt;string&gt; | string;
+}
+
+/**
+ * Mirrors &#x60;&#x60;cobbler.items.abstract.inheritable_item.InheritableItem&#x60;&#x60;.
+ */
+export interface InheritableItem extends BaseItem {
+  depth: number;
+  parent: string;
+  is_subobject: boolean;
+  children: Array&lt;string&gt;;
+}
+
+/**
+ * Mirrors &#x60;&#x60;cobbler.items.abstract.bootable_item.BootableItem&#x60;&#x60;, which derives from &#x60;&#x60;InheritableItem&#x60;&#x60; in Python.
+ *
+ * The four struct-backed fields below arrive as XML-RPC &#x60;&#x60;&lt;struct&gt;&#x60;&#x60; values. The &#x60;&#x60;typescript-xmlrpc&#x60;&#x60; deserializer
+ * turns those into a native &#x60;&#x60;Map&#x60;&#x60;, which &#x60;&#x60;CobblerApiService.rebuildItem()&#x60;&#x60; recursively converts back into a plain
+ * object, so at runtime these are plain objects. They may alternatively be the literal string &#x60;&#x60;&quot;&lt;&lt;inherit&gt;&gt;&quot;&#x60;&#x60;.
+ */
+export interface BootableItem extends InheritableItem {
+  kernel_options: KernelOptionsDict | string;
+  kernel_options_post: KernelOptionsDict | string;
+  autoinstall_meta: Record&lt;string, unknown&gt; | string;
+  template_files: Record&lt;string, string&gt;;
+}
+
+export interface GroupItem extends InheritableItem {
+  members: Array&lt;string&gt;;
+}
+
+export interface Distro extends BootableItem {
+  tree_build_time: number;
+  arch: string;
+  boot_loaders: Bootloader | Array&lt;Bootloader&gt;;
+  breed: string;
+  initrd: string;
+  kernel: string;
+  os_version: string;
+  redhat_management_key: string | Value.INHERITED;
+  redhat_management_org: string | Value.INHERITED;
+  redhat_management_user: string | Value.INHERITED;
+  redhat_management_password: string | Value.INHERITED;
+  source_repos: Array&lt;[string, string]&gt;;
+  source_tree_path: string;
+  remote_boot_iso: string;
+  remote_boot_kernel: string;
+  remote_grub_kernel: string;
+  remote_boot_initrd: string;
+  remote_grub_initrd: string;
+}
+
+export interface DistroGroup extends GroupItem {}
+
+export interface Profile extends BootableItem {
+  autoinstall: string;
+  boot_loaders: Bootloader | Array&lt;Bootloader&gt;;
+  dhcp_tag: string;
+  distro: string;
+  dns: DnsOption;
+  enable_ipxe: string | boolean;
+  enable_menu: string | boolean;
+  filename: string;
+  tftp: TftpOption;
+  proxy: string | Value.INHERITED;
+  redhat_management_key: string | Value.INHERITED;
+  redhat_management_org: string | Value.INHERITED;
+  redhat_management_user: string | Value.INHERITED;
+  redhat_management_password: string | Value.INHERITED;
+  repos: Array&lt;string&gt; | string;
+  server: string | Value.INHERITED;
+  menu: string;
+  display_name: string;
+  virt: VirtOption;
+  virt_bridge: string | Value.INHERITED;
+}
+
+export interface ProfileGroup extends GroupItem {}
+
+export interface NetworkInterface extends BaseItem {
+  bonding_opts: string;
+  bridge_opts: string;
+  connected_mode: boolean;
+  dhcp_tag: string;
+  dns: DnsInterfaceOption;
+  interface_master: string;
+  interface_type: NetworkInterfaceType;
+  ipv4: Ipv4Option;
+  ipv6: Ipv6Option;
+  ipv6_static_routes: Array&lt;string&gt;;
+  mac_address: string;
+  management: boolean;
+  static: boolean;
+  virt_bridge: string | Value.INHERITED;
+  system_uid: string;
+}
+
+export interface System extends BootableItem {
+  ipv6_autoconfiguration: boolean;
+  repos_enabled: boolean;
+  autoinstall: string | Value.INHERITED;
+  boot_loaders: Array&lt;Bootloader&gt;;
+  dns: DnsOption;
+  enable_ipxe: boolean | string;
+  gateway: string;
+  hostname: string;
+  image: string;
+  ipv6_default_device: string;
+  netboot_enabled: boolean;
+  tftp: TftpOption;
+  filename: string;
+  power: PowerOption;
+  profile: string;
+  proxy: string | Value.INHERITED;
+  redhat_management_key: string | Value.INHERITED;
+  redhat_management_org: string | Value.INHERITED;
+  redhat_management_user: string | Value.INHERITED;
+  redhat_management_password: string | Value.INHERITED;
+  server: string | Value.INHERITED;
+  status: string;
+  virt: VirtOption;
+  serial_device: number;
+  serial_baud_rate: BaudRates;
+  display_name: string;
+  owners: Array&lt;string&gt; | string;
+}
+
+export interface SystemGroup extends GroupItem {}
+
+export interface Repo extends BootableItem {
+  breed: RepoBreeds;
+  arch: RepoArchs;
+  environment: Record&lt;string, unknown&gt;;
+  yumopts: Record&lt;string, string&gt;;
+  rsyncopts: Record&lt;string, any&gt;;
+  mirror_type: MirrorType;
+  apt: AptOption;
+  createrepo_flags: string | Value.INHERITED;
+  keep_updated: boolean;
+  mirror: string;
+  mirror_locally: boolean;
+  priority: number;
+  proxy: string | Value.INHERITED;
+  rpm_list: Array&lt;string&gt;;
+  os_version: string;
+}
+
+export interface Image extends BootableItem {
+  arch: string;
+  autoinstall: string | Value.INHERITED;
+  breed: string;
+  file: string;
+  image_type: ImageTypes;
+  network_count: number;
+  os_version: string;
+  boot_loaders: Array&lt;Bootloader&gt;;
+  menu: string;
+  display_name: string;
+  virt: VirtOption;
+  virt_bridge: string | Value.INHERITED;
+}
+
+export interface Menu extends BootableItem {
+  display_name: string;
+}
+
+export interface Template extends BaseItem {
+  template_type: string;
+  /**
+   * A nested XML-RPC &#x60;&#x60;&lt;struct&gt;&#x60;&#x60;; recursively converted into a plain object (see the note on {@link BootableItem}).
+   */
+  uri: UriOption;
+  built_in: boolean;
+  tags: Array&lt;string&gt;;
+  /**
+   * The template body. The Python attribute is name-mangled to &#x60;&#x60;_Template__content&#x60;&#x60;; &#x60;&#x60;BaseItem&#x60;&#x60; unmangles it
+   * (&#x60;&#x60;_dict_key_to_attribute_name()&#x60;&#x60;), so it is serialized like any other field. The frontend still loads it
+   * separately via &#x60;&#x60;CobblerApiService.get_template_content(uid, token)&#x60;&#x60;.
+   */
+  content: string;
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'InheritableItem.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

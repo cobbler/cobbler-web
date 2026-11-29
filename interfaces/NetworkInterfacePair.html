@@ -295,7 +295,7 @@ import { MatTooltip } from &#x27;@angular/material/tooltip&#x27;;
 import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
 import { CobblerApiService, NetworkInterface, System } from &#x27;cobbler-api&#x27;;
 import { Subject } from &#x27;rxjs&#x27;;
-import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { switchMap, takeUntil } from &#x27;rxjs/operators&#x27;;
 import { DialogConfirmCancelData } from &#x27;../../../common/dialog-box-confirm-cancel-edit/dialog-box-confirm-cancel-edit.component&#x27;;
 import { DialogItemRenameComponent } from &#x27;../../../common/dialog-item-rename/dialog-item-rename.component&#x27;;
 import { UserService } from &#x27;../../../services/user.service&#x27;;
@@ -304,7 +304,7 @@ import { TemplateCreateComponent } from &#x27;../../template/create/template-cre
 import { NetworkInterfaceCreateComponent } from &#x27;../create/network-interface-create.component&#x27;;
 import { MatPaginator, MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
 
-interface NetworkInterfacePair {
+export interface NetworkInterfacePair {
   interfaceName: string;
   networkInterface: NetworkInterface;
 }
@@ -345,6 +345,11 @@ export class NetworkInterfaceOverviewComponent
   ];
   dataSource &#x3D; new MatTableDataSource&lt;NetworkInterfacePair&gt;([]);
   systemName: string;
+  /**
+   * UID of the system the listed interfaces belong to. Resolved by retrieveInterfaces() and handed
+   * to the create dialog, because new_network_interface() attaches the new interface by system UID.
+   */
+  systemUid: string;
 
   @ViewChild(MatTable) table: MatTable&lt;System&gt;;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -368,29 +373,58 @@ export class NetworkInterfaceOverviewComponent
 
   private retrieveInterfaces(): void {
     this.cobblerApiService
-      .get_system(this.systemName, false, false, this.userService.token)
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe((cobblerSystem) &#x3D;&gt; {
-        const result &#x3D; new Array&lt;NetworkInterfacePair&gt;();
-        cobblerSystem.interfaces.forEach(
-          (networkInterfaceMap, networkInterfaceName) &#x3D;&gt; {
-            const networkInterfaceObject &#x3D; Object.fromEntries(
-              networkInterfaceMap,
-            ) as NetworkInterface;
-            result.push({
-              interfaceName: networkInterfaceName,
-              networkInterface: networkInterfaceObject,
+      .get_system_handle(this.systemName)
+      .pipe(
+        switchMap((uid) &#x3D;&gt;
+          this.cobblerApiService.get_system(
+            uid,
+            false,
+            false,
+            this.userService.token,
+          ),
+        ),
+        takeUntil(this.ngUnsubscribe),
+      )
+      .subscribe({
+        next: (cobblerSystem) &#x3D;&gt; {
+          this.systemUid &#x3D; cobblerSystem.uid;
+          this.cobblerApiService
+            .find_network_interface(
+              { system_uid: cobblerSystem.uid },
+              true,
+              false,
+              this.userService.token,
+            )
+            .pipe(takeUntil(this.ngUnsubscribe))
+            .subscribe((networkInterfaces) &#x3D;&gt; {
+              this.dataSource.data &#x3D; networkInterfaces.map(
+                (networkInterface) &#x3D;&gt; ({
+                  interfaceName: networkInterface.name,
+                  networkInterface: networkInterface,
+                }),
+              );
             });
-          },
-        );
-        this.dataSource.data &#x3D; result;
+        },
+        error: (error) &#x3D;&gt; {
+          // HTML encode the error message since it originates from XML
+          this._snackBar.open(
+            Utils.toHTML(error.message),
+            $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+          );
+        },
       });
   }
 
   addNetworkInterface(): void {
+    if (!this.systemUid) {
+      // retrieveInterfaces() hasn&#x27;t resolved the system&#x27;s uid yet. Bail out instead of opening
+      // the dialog with an undefined systemUid, which new_network_interface() would otherwise
+      // silently misinterpret as a missing &#x60;token&#x60; argument.
+      return;
+    }
     const dialogRef &#x3D; this.dialog.open(NetworkInterfaceCreateComponent, {
       width: &#x27;40%&#x27;,
-      data: { systemName: this.systemName },
+      data: { systemUid: this.systemUid },
     });
     dialogRef.afterClosed().subscribe((result) &#x3D;&gt; {
       if (typeof result &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
@@ -415,62 +449,41 @@ export class NetworkInterfaceOverviewComponent
     ]);
   }
 
-  renameInterface(name: string): void {
+  renameInterface(networkInterfacePair: NetworkInterfacePair): void {
+    // An XML-RPC item handle is simply the item&#x27;s UID. Resolving one from a plain interface name
+    // via get_network_interface_handle() is not possible here, because interface names are only
+    // unique per system (two systems both owning an &quot;eth0&quot; is the normal case) and the backend then
+    // aborts with &quot;ambiguous match for given collection and name&quot;. retrieveInterfaces() already
+    // resolved every row unambiguously via system_uid, so its UID is used directly.
+    const networkInterfaceUid &#x3D; networkInterfacePair.networkInterface.uid;
     const dialogRef &#x3D; this.dialog.open(DialogItemRenameComponent, {
       data: {
         itemType: &#x27;NetworkInterface&#x27;,
-        itemName: name,
-        itemUid: &#x27;&#x27;,
+        itemName: networkInterfacePair.interfaceName,
+        itemUid: networkInterfaceUid,
       },
     });
 
     dialogRef.afterClosed().subscribe((newItemName) &#x3D;&gt; {
       if (newItemName &#x3D;&#x3D;&#x3D; undefined) {
-        // Cancel means we don&#x27;t need to rename the system
+        // Cancel means we don&#x27;t need to rename the interface
         return;
       }
+      // Since Cobbler 4.0.0 a network interface is a top-level item with its own collection, so it
+      // is renamed through rename_network_interface(). The previous implementation called
+      // modify_system(handle, [&#x27;rename_interface&#x27;], ...); that RPC operation does not exist, so the
+      // backend just set a throwaway attribute on the System object and reported success while the
+      // interface kept its old name.
       this.cobblerApiService
-        .get_system_handle(this.systemName, this.userService.token)
+        .rename_network_interface(
+          networkInterfaceUid,
+          newItemName,
+          this.userService.token,
+        )
         .pipe(takeUntil(this.ngUnsubscribe))
         .subscribe({
-          next: (systemHandle) &#x3D;&gt; {
-            const interfaceMap &#x3D; new Map&lt;string, string&gt;();
-            interfaceMap.set(&#x27;interface&#x27;, name);
-            interfaceMap.set(&#x27;rename_interface&#x27;, newItemName);
-            this.cobblerApiService
-              .modify_system(
-                systemHandle,
-                &#x27;rename_interface&#x27;,
-                interfaceMap,
-                this.userService.token,
-              )
-              .pipe(takeUntil(this.ngUnsubscribe))
-              .subscribe({
-                next: (value) &#x3D;&gt; {
-                  this.cobblerApiService
-                    .save_system(systemHandle, this.userService.token)
-                    .pipe(takeUntil(this.ngUnsubscribe))
-                    .subscribe({
-                      next: () &#x3D;&gt; {
-                        this.retrieveInterfaces();
-                      },
-                      error: (error) &#x3D;&gt; {
-                        // HTML encode the error message since it originates from XML
-                        this._snackBar.open(
-                          Utils.toHTML(error.message),
-                          $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                        );
-                      },
-                    });
-                },
-                error: (error) &#x3D;&gt; {
-                  // HTML encode the error message since it originates from XML
-                  this._snackBar.open(
-                    Utils.toHTML(error.message),
-                    $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                  );
-                },
-              });
+          next: () &#x3D;&gt; {
+            this.retrieveInterfaces();
           },
           error: (error) &#x3D;&gt; {
             // HTML encode the error message since it originates from XML
@@ -483,53 +496,30 @@ export class NetworkInterfaceOverviewComponent
     });
   }
 
-  deleteInterface(interfaceName: string): void {
+  deleteInterface(networkInterfacePair: NetworkInterfacePair): void {
+    // Since Cobbler 4.0.0 a network interface is a top-level item with its own collection, so it is
+    // deleted through remove_network_interface(). The previous implementation called
+    // modify_system(handle, [&#x27;delete_interface&#x27;], ...); that RPC operation does not exist, so the
+    // backend just set a throwaway attribute on the System object and reported success while the
+    // interface stayed in place. The interface UID is passed instead of its name for the same
+    // ambiguity reason as in renameInterface().
     this.cobblerApiService
-      .get_system_handle(this.systemName, this.userService.token)
+      .remove_network_interface(
+        networkInterfacePair.networkInterface.uid,
+        this.userService.token,
+        false,
+      )
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe({
-        next: (systemHandle) &#x3D;&gt; {
-          this.cobblerApiService
-            .modify_system(
-              systemHandle,
-              &#x27;delete_interface&#x27;,
-              interfaceName,
-              this.userService.token,
-            )
-            .pipe(takeUntil(this.ngUnsubscribe))
-            .subscribe({
-              next: (value) &#x3D;&gt; {
-                if (value) {
-                  this.cobblerApiService
-                    .save_system(systemHandle, this.userService.token)
-                    .pipe(takeUntil(this.ngUnsubscribe))
-                    .subscribe({
-                      next: () &#x3D;&gt; {
-                        this.retrieveInterfaces();
-                      },
-                      error: (error) &#x3D;&gt; {
-                        // HTML encode the error message since it originates from XML
-                        this._snackBar.open(
-                          Utils.toHTML(error.message),
-                          $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                        );
-                      },
-                    });
-                } else {
-                  this._snackBar.open(
-                    $localize&#x60;:@@error.delete-failed:Delete failed! Check server logs for more information.&#x60;,
-                    $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                  );
-                }
-              },
-              error: (err) &#x3D;&gt; {
-                // HTML encode the error message since it originates from XML
-                this._snackBar.open(
-                  Utils.toHTML(err.message),
-                  $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                );
-              },
-            });
+        next: (value) &#x3D;&gt; {
+          if (value) {
+            this.retrieveInterfaces();
+          } else {
+            this._snackBar.open(
+              $localize&#x60;:@@error.delete-failed:Delete failed! Check server logs for more information.&#x60;,
+              $localize&#x60;:@@snackbar.action.close:Close&#x60;,
+            );
+          }
         },
         error: (err) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML

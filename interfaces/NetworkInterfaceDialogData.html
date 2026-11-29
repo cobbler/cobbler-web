@@ -170,8 +170,8 @@
                 <td class="col-md-9">
                     <ul class="index-list">
                         <li>
-                                <a href="#systemName" class="reference-link ">
-                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">systemName</span>
+                                <a href="#systemUid" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">systemUid</span>
                                 </a>
                         </li>
                     </ul>
@@ -189,9 +189,9 @@
                 <tbody>
                         <tr>
                             <td class="col-md-4">
-                                <a name="systemName"></a>
-                                <span class="name "><b>systemName</b>
-                                    <a href="#systemName">
+                                <a name="systemUid"></a>
+                                <span class="name "><b>systemUid</b>
+                                    <a href="#systemUid">
                                         <span class="icon ion-ios-link"></span>
                                     </a>
                                 </span>
@@ -199,7 +199,7 @@
                         </tr>
                         <tr>
                             <td class="col-md-4">
-                                <code>systemName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                <code>systemUid:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 </code>
                             </td>
                         </tr>
@@ -218,10 +218,18 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">projects/cobbler-frontend/src/app/items/network-interface/create/network-interface-create.component.ts:18</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">projects/cobbler-frontend/src/app/items/network-interface/create/network-interface-create.component.ts:23</a></div>
                                 </td>
                             </tr>
 
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>UID of the system the new interface is attached to. Since Cobbler 4.0.0 a network interface is
+a top-level item that references its system by UID, and <code>new_network_interface()</code> takes that
+UID (not the system name) as its first argument.</p>
+</div>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
     </section>
@@ -240,13 +248,18 @@ import {
 import { MatInputModule } from &#x27;@angular/material/input&#x27;;
 import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
 import { CobblerApiService } from &#x27;cobbler-api&#x27;;
-import { Subject } from &#x27;rxjs&#x27;;
-import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { combineLatest, Observable, Subject } from &#x27;rxjs&#x27;;
+import { switchMap, takeUntil } from &#x27;rxjs/operators&#x27;;
 import { UserService } from &#x27;../../../services/user.service&#x27;;
 import Utils from &#x27;../../../utils&#x27;;
 
 export interface NetworkInterfaceDialogData {
-  systemName: string;
+  /**
+   * UID of the system the new interface is attached to. Since Cobbler 4.0.0 a network interface is
+   * a top-level item that references its system by UID, and &#x60;new_network_interface()&#x60; takes that
+   * UID (not the system name) as its first argument.
+   */
+  systemUid: string;
 }
 
 @Component({
@@ -286,52 +299,75 @@ export class NetworkInterfaceCreateComponent implements OnDestroy {
     this.ngUnsubscribe.complete();
   }
 
+  /**
+   * Maps the flat form control names onto the real &#x60;NetworkInterface&#x60; attribute paths. Cobbler
+   * 4.0.0 moved the addresses into the nested &#x60;ipv4&#x60;/&#x60;ipv6&#x60; sub-objects, so they must be written
+   * through their nested path and not through a flat &#x60;ip_address&#x60;/&#x60;ipv6_address&#x60; attribute.
+   */
+  private static readonly ATTRIBUTE_PATHS: Record&lt;string, string[]&gt; &#x3D; {
+    mac_address: [&#x27;mac_address&#x27;],
+    ipv4_address: [&#x27;ipv4&#x27;, &#x27;address&#x27;],
+    ipv6_address: [&#x27;ipv6&#x27;, &#x27;address&#x27;],
+  };
+
   createNetworkInterface(): void {
+    // Since Cobbler 4.0.0 a network interface is a top-level item with its own collection, so it
+    // is created through new_network_interface()/modify_network_interface()/save_network_interface().
+    // The previous implementation called modify_system(handle, [&#x27;modify_interface&#x27;], ...); that RPC
+    // operation does not exist, so the backend just set a throwaway attribute on the System object
+    // and reported success while no interface was ever created.
     const interfaceName &#x3D;
-      this.networkInterfaceCreateFormGroup.get(&#x27;name&#x27;).value;
-    const networkInterfaceMap &#x3D; new Map&lt;string, string&gt;();
-    networkInterfaceMap.set(
-      &#x27;macaddress-&#x27; + interfaceName,
-      this.networkInterfaceCreateFormGroup.get(&#x27;mac_address&#x27;).value,
-    );
-    networkInterfaceMap.set(
-      &#x27;ip_address-&#x27; + interfaceName,
-      this.networkInterfaceCreateFormGroup.get(&#x27;ipv4_address&#x27;).value,
-    );
-    networkInterfaceMap.set(
-      &#x27;ipv6_address-&#x27; + interfaceName,
-      this.networkInterfaceCreateFormGroup.get(&#x27;ipv6_address&#x27;).value,
-    );
+      this.networkInterfaceCreateFormGroup.get(&#x27;name&#x27;)?.value;
     this.cobblerApiService
-      .get_system_handle(this.data.systemName, this.userService.token)
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe({
-        next: (systemHandle) &#x3D;&gt; {
-          this.cobblerApiService
-            .modify_system(
-              systemHandle,
-              &#x27;modify_interface&#x27;,
-              networkInterfaceMap,
+      .new_network_interface(this.data.systemUid, this.userService.token)
+      .pipe(
+        takeUntil(this.ngUnsubscribe),
+        switchMap((networkInterfaceHandle) &#x3D;&gt; {
+          // The name is always sent, even when empty: save_network_interface() then aborts with
+          // &quot;Name is required&quot; instead of silently persisting a nameless interface.
+          const modifyObservables: Observable&lt;boolean&gt;[] &#x3D; [
+            this.cobblerApiService.modify_network_interface(
+              networkInterfaceHandle,
+              [&#x27;name&#x27;],
+              interfaceName,
               this.userService.token,
-            )
-            .pipe(takeUntil(this.ngUnsubscribe))
-            .subscribe({
-              next: () &#x3D;&gt; {
-                this.cobblerApiService
-                  .save_system(systemHandle, this.userService.token)
-                  .pipe(takeUntil(this.ngUnsubscribe))
-                  .subscribe(() &#x3D;&gt; {
-                    this.dialogRef.close(interfaceName);
-                  });
-              },
-              error: (err) &#x3D;&gt; {
-                // HTML encode the error message since it originates from XML
-                this._snackBar.open(
-                  Utils.toHTML(err.message),
-                  $localize&#x60;:@@snackbar.action.close:Close&#x60;,
-                );
-              },
-            });
+            ),
+          ];
+          for (const [formControlName, attributePath] of Object.entries(
+            NetworkInterfaceCreateComponent.ATTRIBUTE_PATHS,
+          )) {
+            const value &#x3D;
+              this.networkInterfaceCreateFormGroup.get(formControlName)?.value;
+            if (!value) {
+              // Leave optional fields at their backend default instead of writing an empty string.
+              continue;
+            }
+            modifyObservables.push(
+              this.cobblerApiService.modify_network_interface(
+                networkInterfaceHandle,
+                attributePath,
+                value,
+                this.userService.token,
+              ),
+            );
+          }
+          return combineLatest(modifyObservables).pipe(
+            switchMap(() &#x3D;&gt;
+              this.cobblerApiService.save_network_interface(
+                networkInterfaceHandle,
+                true,
+                true,
+                &#x27;new&#x27;,
+                this.userService.token,
+              ),
+            ),
+          );
+        }),
+      )
+      .subscribe({
+        next: () &#x3D;&gt; {
+          this._snackBar.dismiss();
+          this.dialogRef.close(interfaceName);
         },
         error: (err) &#x3D;&gt; {
           // HTML encode the error message since it originates from XML

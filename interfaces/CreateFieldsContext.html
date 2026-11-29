@@ -176,8 +176,8 @@
                         </li>
                         <li>
                                     <span class="modifier">Optional</span>
-                                <a href="#parentName" class="reference-link ">
-                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">parentName</span>
+                                <a href="#parentUid" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">parentUid</span>
                                 </a>
                         </li>
                     </ul>
@@ -234,9 +234,9 @@
                 <tbody>
                         <tr>
                             <td class="col-md-4">
-                                <a name="parentName"></a>
-                                <span class="name "><b>parentName</b>
-                                    <a href="#parentName">
+                                <a name="parentUid"></a>
+                                <span class="name "><b>parentUid</b>
+                                    <a href="#parentUid">
                                         <span class="icon ion-ios-link"></span>
                                     </a>
                                 </span>
@@ -244,7 +244,7 @@
                         </tr>
                         <tr>
                             <td class="col-md-4">
-                                <code>parentName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                <code>parentUid:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
 </code>
                             </td>
                         </tr>
@@ -268,13 +268,16 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="4" class="link-to-prism">e2e/item-configs/types.ts:4</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">e2e/item-configs/types.ts:9</a></div>
                                 </td>
                             </tr>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-description"><p>Name of the prerequisite parent object, if <code>requiresParent</code> is set.</p>
+                            <div class="io-description"><p>Uid of the prerequisite parent object, if <code>requiresParent</code> is set. Cobbler 4.0.0&#39;s
+parent-reference fields (e.g. Profile.distro, System.profile) require the referenced item&#39;s
+uid, not its name - fed straight into both the direct XML-RPC create fields and the create
+dialog&#39;s form control value.</p>
 </div>
                         </td>
                     </tr>
@@ -287,16 +290,20 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">export interface CreateFieldsContext {
   name: string;
-  /** Name of the prerequisite parent object, if &#x60;requiresParent&#x60; is set. */
-  parentName?: string;
+  /**
+   * Uid of the prerequisite parent object, if &#x60;requiresParent&#x60; is set. Cobbler 4.0.0&#x27;s
+   * parent-reference fields (e.g. Profile.distro, System.profile) require the referenced item&#x27;s
+   * uid, not its name - fed straight into both the direct XML-RPC create fields and the create
+   * dialog&#x27;s form control value.
+   */
+  parentUid?: string;
 }
 
 export interface ItemConfig {
   /** Route segment under /items/&lt;type&gt;. */
   type: string;
   /** XML-RPC object type used in new_&lt;x&gt;/modify_&lt;x&gt;/save_&lt;x&gt;/remove_&lt;x&gt;/get_&lt;x&gt;_handle calls
-   *  — NOT always the same as the route segment (e.g. route &quot;repository&quot; is XML-RPC &quot;repo&quot;,
-   *  route &quot;management-class&quot; is XML-RPC &quot;mgmtclass&quot;). */
+   *  — NOT always the same as the route segment (e.g. route &quot;repository&quot; is XML-RPC &quot;repo&quot;). */
   xmlrpcType: string;
   /** Human-readable label used in test titles. */
   label: string;
@@ -314,7 +321,7 @@ export interface ItemConfig {
   /** If set, a prerequisite object of this type must exist first (created via XML-RPC, not the UI). */
   requiresParent?: {
     type: string;
-    /** formControlName on this type&#x27;s create dialog that references the parent by name. */
+    /** formControlName on this type&#x27;s create dialog that references the parent by uid. */
     formControlName: string;
   };
 }
